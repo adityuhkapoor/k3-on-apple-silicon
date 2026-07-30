@@ -19,7 +19,7 @@
   },
   "production_source_fingerprint": {
     "algorithm": "sha256 of ordered shasum output for production-path files",
-    "sha256": "127968fbf72d2ad965ae13de49ef6fb2f44855ca9805b2bf3274e6eeaa4f656a",
+    "sha256": "2b5882e311acd3e8920a61d9cdfc8718c5a85358fa96e1963d5cc71ddf525263",
     "file_count": 20
   },
   "checkpoint": {

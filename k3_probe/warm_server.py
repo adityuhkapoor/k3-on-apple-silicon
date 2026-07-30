@@ -25,6 +25,7 @@ USAGE:
 from __future__ import annotations
 
 import argparse
+import os
 import signal
 import socket
 import sys
@@ -128,6 +129,8 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=CACHE)
     parser.add_argument("--socket", default=warm_protocol.DEFAULT_SOCKET_PATH)
     parser.add_argument("--max-resident-gib", type=float, default=DEFAULT_MAX_RESIDENT_GIB)
+    parser.add_argument("--golden-nonce", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--expected-parent-pid", type=int, default=None, help=argparse.SUPPRESS)
     parser.add_argument(
         "--verbose-residency",
         action="store_true",
@@ -145,6 +148,21 @@ def main() -> None:
         args.max_resident_gib,
         verbose_residency=args.verbose_residency,
     )
+    if args.golden_nonce is not None:
+        parent = Path(args.socket).parent
+        if parent.stat().st_mode & 0o077:
+            raise SystemExit("golden socket directory must have mode 0700")
+        if args.expected_parent_pid != os.getppid():
+            raise SystemExit("golden verifier parent PID mismatch")
+        ctx.golden_handshake = {
+            "pid": os.getpid(),
+            "parent_pid": os.getppid(),
+            "executable": str(Path(sys.executable).resolve()),
+            "source_root": str(Path(__file__).resolve().parents[1]),
+            "nonce": args.golden_nonce,
+            "source_fingerprint": ctx.source_fingerprint,
+            "checkpoint_fingerprint": ctx.checkpoint_fingerprint,
+        }
     print(
         f"warm_server: ready -- resident={ctx.resident_gib:.2f} GiB, "
         f"load_time={ctx.load_time_s:.1f}s"

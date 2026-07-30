@@ -36,7 +36,7 @@ DEFAULT_SOCKET_PATH = "/tmp/k3_warm.sock"
 DEFAULT_TIMEOUT_S = 900.0
 _ENCODING = "utf-8"
 
-COMMANDS = ("ping", "generate", "sequence", "stats", "reset", "shutdown")
+COMMANDS = ("ping", "generate", "sequence", "golden_trace", "stats", "reset", "shutdown")
 
 
 def envelope(

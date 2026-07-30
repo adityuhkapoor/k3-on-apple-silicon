@@ -268,6 +268,7 @@ class WarmContext:
         routed_expert_capture_dir: Path | None = None,
         routed_expert_capture_layers: tuple[int, ...] = (),
         capture_sequence_index: int | None = None,
+        golden_trace_step: int | None = None,
     ) -> dict:
         """One full token step, embedding through LM head, threading each
         layer's own attention_state from self.attention_state_by_layer and
@@ -417,6 +418,40 @@ class WarmContext:
 
         logits, exit_info = apply_exit_path(hidden, block_residual, self.cache_dir)
         candidates = top_candidates(logits, self.tokenizer, TOP_CANDIDATES_N)
+        golden_observables = None
+        if golden_trace_step is not None:
+            from golden.runtime_capture import (
+                array_record,
+                execution_sites,
+                recurrent_state_root,
+                routes_root,
+            )
+
+            golden_observables = {
+                "logits": array_record(
+                    "logits", (golden_trace_step,), logits
+                ),
+                "final_hidden": array_record(
+                    "final_hidden", (golden_trace_step,), hidden
+                ),
+                "routes_sha256": routes_root(
+                    layer_records, step=golden_trace_step
+                ),
+                "kda_state_root_sha256": recurrent_state_root(
+                    self.attention_state_by_layer,
+                    state_kind="kda",
+                    step=golden_trace_step,
+                ),
+                "mla_state_root_sha256": recurrent_state_root(
+                    self.attention_state_by_layer,
+                    state_kind="mla",
+                    step=golden_trace_step,
+                ),
+                "execution_sites": execution_sites(
+                    layer_records,
+                    direct_grouped=direct_grouped_expert_ingestion,
+                ),
+            }
         final_hidden_sha256 = (
             hashlib.sha256(np.asarray(hidden).tobytes()).hexdigest()
             if include_output_digest
@@ -575,6 +610,7 @@ class WarmContext:
             ),
             "logits_sha256": logits_sha256,
             "final_hidden_sha256": final_hidden_sha256,
+            "golden_observables": golden_observables,
             "active_memory_gib": mx.get_active_memory() / GIB,
             "peak_memory_gib": mx.get_peak_memory() / GIB,
             "prefetch": prefetcher.summary() if prefetcher is not None else None,
@@ -589,13 +625,16 @@ class WarmContext:
 
 
 def _cmd_ping(ctx: WarmContext, _request: dict) -> dict:
-    return {
+    result = {
         "ready": True,
         "resident_gib": ctx.resident_gib,
         "load_time_s": ctx.load_time_s,
         "uptime_s": ctx.uptime_s(),
         "run_index": ctx.run_index,
     }
+    if hasattr(ctx, "golden_handshake"):
+        result["golden_handshake"] = dict(ctx.golden_handshake)
+    return result
 
 
 def _expert_cache_kwargs(request: dict) -> dict:
@@ -744,6 +783,90 @@ def _cmd_sequence(ctx: WarmContext, request: dict) -> dict:
     }
 
 
+def _execute_golden_trace(ctx: WarmContext, request: dict) -> dict:
+    """Transactional teacher-forced prefix followed by deterministic decode."""
+    raw_prefix = request.get("input_token_ids")
+    if (
+        not isinstance(raw_prefix, list)
+        or not raw_prefix
+        or any(isinstance(value, bool) or not isinstance(value, int) or value < 0
+               for value in raw_prefix)
+    ):
+        raise ValueError("input_token_ids must be a non-empty list of non-negative integers")
+    generated_count = int(request.get("num_generated_tokens", 3))
+    if generated_count <= 0:
+        raise ValueError("num_generated_tokens must be positive")
+    last_layer = int(request.get("last_layer", DEFAULT_LAST_LAYER))
+    if last_layer != DEFAULT_LAST_LAYER:
+        raise ValueError("golden_trace requires the complete model depth")
+
+    reset_result = ctx.reset()
+    reset_empty = not ctx.attention_state_by_layer
+    common = {
+        "last_layer": last_layer,
+        "top_k": 16,
+        "mla_latent": False,
+        "prefetch": False,
+        "prefetch_topk": 16,
+        "include_routes": True,
+        "external_expert_ingestion": _external_ingestion_enabled(request),
+        "direct_grouped_expert_ingestion": bool(
+            request.get("direct_grouped_expert_ingestion", False)
+        ),
+        "allocator_cache_policy": _allocator_cache_policy(request),
+    }
+
+    consumed = []
+    for token_id in raw_prefix[:-1]:
+        ctx._run_token_step(token_id, **common)
+        consumed.append(token_id)
+
+    token_id = raw_prefix[-1]
+    consumed.append(token_id)
+    steps = []
+    execution_sites = None
+    for step in range(generated_count):
+        record = ctx._run_token_step(
+            token_id, golden_trace_step=step, **common
+        )
+        observables = record["golden_observables"]
+        current_sites = observables.pop("execution_sites")
+        if execution_sites is None:
+            execution_sites = current_sites
+        elif execution_sites != current_sites:
+            raise RuntimeError("execution-site telemetry changed within one trace")
+        next_token = int(record["predicted_next_token_id"])
+        steps.append(
+            {
+                "step": step,
+                "token_id_in": token_id,
+                "token_id_out": next_token,
+                **observables,
+            }
+        )
+        token_id = next_token
+
+    return {
+        "input_token_ids": list(raw_prefix),
+        "consumed_prefix_token_ids": consumed,
+        "reset_confirmed": reset_empty,
+        "generated_steps": steps,
+        "execution_sites": execution_sites or [],
+        "fallback_used": any(
+            site["fallback_count"] != 0 for site in (execution_sites or [])
+        ),
+    }
+
+
+def _cmd_golden_trace(ctx: WarmContext, request: dict) -> dict:
+    """Run a trace transactionally; never retain half-updated recurrent state."""
+    try:
+        return _execute_golden_trace(ctx, request)
+    except BaseException:
+        ctx.reset()
+        raise
+
+
 def _cmd_stats(ctx: WarmContext, _request: dict) -> dict:
     cache_stats = dict(ctx.resident_cache.stats)
     cache_stats["bytes_resident_gib"] = cache_stats["bytes_resident"] / GIB
@@ -785,6 +908,7 @@ _HANDLERS = {
     "ping": _cmd_ping,
     "generate": _cmd_generate,
     "sequence": _cmd_sequence,
+    "golden_trace": _cmd_golden_trace,
     "stats": _cmd_stats,
     "reset": _cmd_reset,
     "shutdown": _cmd_shutdown,
