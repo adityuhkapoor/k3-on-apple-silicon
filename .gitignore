@@ -1,0 +1,14 @@
+.venv/
+.venv312/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.safetensors
+.DS_Store
+logs/
+build/
+dist/
+*.egg-info/
+*.so
+*.dylib
+*.o

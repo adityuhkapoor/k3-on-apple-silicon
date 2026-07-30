@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-30T10:15:00-04:00",
+  "status": "verified_direct_grouped_default_off_candidate",
+  "machine": {
+    "model": "Apple M5 Max",
+    "unified_memory_gib": 128,
+    "checkpoint_volume_free_gib": 300
+  },
+  "environment": {
+    "python": "3.12.13",
+    "mlx": "0.32.0",
+    "numpy": "2.5.1",
+    "pytest": "9.1.1",
+    "tiktoken": "0.13.0",
+    "safetensors": "0.8.0",
+    "mlx_device": "gpu:0",
+    "dependency_check": "No broken requirements found."
+  },
+  "production_source_fingerprint": {
+    "algorithm": "sha256 of ordered shasum output for production-path files",
+    "sha256": "127968fbf72d2ad965ae13de49ef6fb2f44855ca9805b2bf3274e6eeaa4f656a",
+    "file_count": 20
+  },
+  "checkpoint": {
+    "model": "moonshotai/Kimi-K3",
+    "shards": 96,
+    "valid_shards": 96,
+    "invalid_shards": 0,
+    "bytes": 1560936091448,
+    "tib": 1.419663104978099,
+    "tensor_count": 497220,
+    "evidence": "checkpoint_self_validation_2026-07-28.json"
+  },
+  "production_configuration": {
+    "layers": 93,
+    "routed_experts_per_layer": 16,
+    "resident_nonexpert_gib": 55.53728199005127,
+    "max_resident_guard_gib": 62,
+    "parallel_expert_read_workers": 16,
+    "cache_layer_bundles": true,
+    "coalesce_parallel_expert_reads": true,
+    "cache_expert_read_plans": true,
+    "overlap_static_moe": true,
+    "external_expert_ingestion": true,
+    "external_expert_buffer_pool_records": 16,
+    "external_expert_buffer_pool_gib": 0.26147544384002686,
+    "direct_grouped_expert_ingestion_default": false,
+    "direct_grouped_expert_buffer_gib": 0.26147544384002686,
+    "allocator_clear_policy": "once_per_token",
+    "expert_cache": false,
+    "cross_layer_prefetch": false
+  },
+  "autoregressive_generation": {
+    "kind": "fresh warm server, genuine attention state, greedy, full depth",
+    "num_steps": 4,
+    "token_chain": [
+      163584,
+      220,
+      41325,
+      378,
+      375
+    ],
+    "decoded_text": "[BOS] 如图，在",
+    "total_seconds": 24.02555204300006,
+    "mean_seconds_per_token": 6.006388010750015,
+    "tokens_per_second": 0.16648941064250866,
+    "step_seconds": [
+      1.322568625000713,
+      12.988444041999173,
+      6.220748291998461,
+      3.493791084001714
+    ],
+    "expert_read_seconds_total": 5.450358244961535,
+    "all_steps_full_depth": true,
+    "evidence": "warm_sequence_external_ingestion_2026-07-28.json"
+  },
+  "sustained_direct_grouped_generation": {
+    "kind": "fresh warm server, first configuration run, genuine recurrent attention, greedy, full depth, direct grouped expert ingestion",
+    "num_steps": 64,
+    "total_seconds": 228.7500342069834,
+    "mean_seconds_per_token": 3.5742192844841156,
+    "aggregate_tokens_per_second": 0.27978137892687654,
+    "median_seconds_per_token": 3.5440681670006597,
+    "median_latency_tokens_per_second": 0.2821616156571556,
+    "p90_seconds_per_token": 3.8153282500134083,
+    "p95_seconds_per_token": 3.8670791249896865,
+    "p99_seconds_per_token": 4.005063415999757,
+    "minimum_seconds_per_token": 3.032010333001381,
+    "maximum_seconds_per_token": 7.493258874994353,
+    "mean_expert_read_seconds_per_token": 1.3322778912988724,
+    "median_expert_read_seconds_per_token": 1.364618225961749,
+    "post_first_token_mean_seconds_per_token": 3.512012306856969,
+    "post_first_token_tokens_per_second": 0.2847370432180909,
+    "representative_throughput_headline": true,
+    "candidate_default_off": true,
+    "evidence": "direct_grouped_sequence64_fresh_2026-07-30.json"
+  },
+  "teacher_forced_quality_smoke": {
+    "kind": "Pride and Prejudice, 16 adjacent positions, full depth",
+    "positions": 16,
+    "perplexity": 3.9880409143787725,
+    "mean_logprob": -1.3833001114197765,
+    "top1_matches": 13,
+    "top1_match_fraction": 0.8125,
+    "residency_build_seconds": 121.69702774999314,
+    "post_startup_mean_seconds_per_token": 5.200634569467123,
+    "post_startup_median_seconds_per_token": 3.85027445799642,
+    "post_startup_min_seconds_per_token": 3.233477917005075,
+    "post_startup_max_seconds_per_token": 11.702924292003445,
+    "caveat": "Smoke test only; no complete trusted BF16/reference comparison.",
+    "evidence": "quality_perplexity_resident16_2026-07-28.json"
+  },
+  "memory": {
+    "resident_gib": 55.53728199005127,
+    "peak_gib": 59.19958543777466,
+    "final_active_gib_in_generation": 55.995285511016846
+  },
+  "startup": {
+    "compact_progress_seconds": 123.1671476660049,
+    "verbose_per_tensor_seconds": 124.4,
+    "evidence": "warm_start_logging_2026-07-28.json"
+  },
+  "verification": {
+    "tests_passed": 213,
+    "tests_failed": 0,
+    "python_modules_compile": true,
+    "exactness_gate": "accepted model-path changes match exact logits, hidden norms, and all layer routes"
+  },
+  "comparison_history": [
+    {
+      "label": "original cold non-resident single-token path",
+      "seconds_per_token_range": [
+        72.5,
+        80.2
+      ],
+      "comparison_caveat": "Different regime: streams non-expert weights and does not amortize residency startup."
+    },
+    {
+      "label": "pre-hot-path warm sequence",
+      "total_seconds": 50.71,
+      "mean_seconds_per_token": 12.6775
+    },
+    {
+      "label": "pre-external-ingestion production warm sequence",
+      "total_seconds": 29.920837585006666,
+      "mean_seconds_per_token": 7.4802093962516665
+    },
+    {
+      "label": "current direct-external-ingestion warm sequence",
+      "total_seconds": 24.02555204300006,
+      "mean_seconds_per_token": 6.006388010750015,
+      "speedup_vs_previous_production": 1.2453756538644953,
+      "speedup_vs_pre_hot_path": 2.1106695034204037,
+      "speedup_vs_cold_range": [
+        12.070482271581877,
+        13.352450733529194
+      ]
+    }
+  ],
+  "latest_accepted_optimization": {
+    "experiment": "native direct external-buffer expert ingestion with bounded 16-record reuse pool",
+    "all_identical": true,
+    "full_depth_pairs": 6,
+    "legacy_median_ms": 1839.0968750027241,
+    "external_median_ms": 1706.8919579978683,
+    "full_token_speedup": 1.0774535941688588,
+    "legacy_expert_read_median_ms": 766.0646055555844,
+    "external_expert_read_median_ms": 435.1337499792862,
+    "expert_read_speedup": 1.7605267474473114,
+    "system_allocations": 16,
+    "pool_hits": 8816,
+    "copied_arrays": 0,
+    "live_external_bytes_after_token": 0,
+    "pooled_bytes": 280756224,
+    "evidence": "external_expert_ingestion_full_depth_pool_2026-07-28.json"
+  },
+  "latest_bottleneck_analysis": {
+    "subject": "router timer attribution",
+    "historical_router_bucket_ms": 754.0769550178084,
+    "upstream_lazy_sync_ms": 693.205874042178,
+    "actual_router_core_ms": 60.02149195410311,
+    "actual_router_share_of_bucket": 0.079596,
+    "gate_matmul_sigmoid_ms": 54.17203599063214,
+    "cpu_selection_and_bookkeeping_ms": 5.849455963470973,
+    "lossless_profile": true,
+    "decision": "deprioritize router optimization; profile attention, Attention Residual, post-norm, and queued preceding-layer work",
+    "evidence": "router_full_depth_attribution_2026-07-28.json"
+  },
+  "latest_attention_analysis": {
+    "moe_layer_count": 92,
+    "kda_layers": 68,
+    "mla_layers": 24,
+    "measured_combined_attention_ms": 583.930162996694,
+    "internal_profile_samples": 8,
+    "kda_internal_barrier_median_ms": 1526.571594986308,
+    "kda_large_projection_share": 0.828,
+    "mla_internal_barrier_median_ms": 319.5936475021881,
+    "mla_output_gate_and_output_projection_share": 0.561,
+    "mla_score_softmax_value_share_at_context_1_to_4": 0.045,
+    "lossless_profile": true,
+    "caveat": "Internal barriers disable normal MLX fusion/overlap; substage rows rank targets but are not additive production latency.",
+    "decision": "prioritize lossless batching/fusion of KDA Q/K/V quantized projections, then KDA output-side projection path; MLA is secondary at short context",
+    "evidence": "kda_mla_internal_profile_2026-07-28.json"
+  },
+  "routed_expert_experiment_harness": {
+    "status": "validated_production_baseline_no_metal_candidate",
+    "captured_cases": 12,
+    "layers": [
+      33,
+      44,
+      47,
+      61
+    ],
+    "consecutive_sequence_indices": [
+      0,
+      1,
+      2
+    ],
+    "all_capture_hashes_unique": true,
+    "all_reference_outputs_exact": true,
+    "session_1_samples": 1200,
+    "session_1_median_ms": 0.9465205002925359,
+    "session_1_p90_ms": 1.0322954978619239,
+    "session_2_samples": 1200,
+    "session_2_median_ms": 0.9493750039837323,
+    "session_2_p90_ms": 0.9902121986669954,
+    "median_session_drift_fraction": 0.003016,
+    "barrier_stage_median_ms": {
+      "gate_up": 6.6470624988141935,
+      "activation": 0.8127494984364603,
+      "down": 1.4931459991203155,
+      "route_weight": 0.2917080018960405,
+      "ordered_combine": 0.2333965021534823,
+      "total": 10.890124998695683
+    },
+    "logical_quantized_matmuls_per_case": 48,
+    "actual_metal_dispatch_count": null,
+    "dispatch_count_caveat": "MLX exposes no counter and xctrace is absent from the installed Command Line Tools.",
+    "profiling_caveat": "Forced barriers inhibit normal MLX scheduling; isolated stage shares are not production latency shares.",
+    "metal_candidate_started": false,
+    "evidence": "experiments/ROUTED_EXPERT_BASELINE_2026-07-28.md"
+  },
+  "grouped_routed_expert_experiment": {
+    "status": "native_grouped_promoted_in_harness_rejected_full_depth",
+    "fused_metal_exact": false,
+    "fused_metal_rows_per_threadgroup_rejected": [
+      32,
+      64,
+      128
+    ],
+    "fused_metal_max_abs_difference": 4.76837158203125e-7,
+    "native_grouped_exact_cases": 12,
+    "native_grouped_session_1_speedup": 1.3860713582186726,
+    "native_grouped_session_2_speedup": 1.4356455496020153,
+    "native_grouped_session_1_median_ms": 0.698812506016111,
+    "native_grouped_session_2_median_ms": 0.7199579995358363,
+    "stacked_weight_overhead_per_layer_gib": 0.261474609375,
+    "full_depth_all_exact": true,
+    "full_depth_pairs": 4,
+    "full_depth_scalar_median_ms": 1951.6285624995362,
+    "full_depth_grouped_median_ms": 1976.6132085023855,
+    "full_depth_speedup": 0.9873598709674821,
+    "full_depth_scalar_tokens_per_second": 0.5123925828997175,
+    "full_depth_grouped_tokens_per_second": 0.50591587453656,
+    "production_integrated": false,
+    "decision": "retain scalar production; reject per-layer mx.stack integration",
+    "next_gate": "direct-stacked expert ingestion without per-layer materialization",
+    "evidence": "experiments/GROUPED_16_FULL_DEPTH_AB_2026-07-29.md"
+  },
+  "direct_grouped_expert_ingestion": {
+    "status": "verified_and_integrated_default_off",
+    "captured_cases_exact": 12,
+    "isolated_pread_scalar_median_ms": 7.08,
+    "isolated_direct_grouped_median_ms": 5.153,
+    "isolated_geometric_mean_speedup": 1.3595,
+    "full_depth_session_1_all_exact": true,
+    "full_depth_session_1_scalar_median_ms": 1496.93,
+    "full_depth_session_1_grouped_median_ms": 779.88,
+    "full_depth_session_1_speedup": 1.919,
+    "full_depth_session_2_all_exact": true,
+    "full_depth_session_2_scalar_median_ms": 907.12,
+    "full_depth_session_2_grouped_median_ms": 660.48,
+    "full_depth_session_2_speedup": 1.3734,
+    "full_depth_session_2_scalar_tokens_per_second": 1.1024,
+    "full_depth_session_2_grouped_tokens_per_second": 1.5141,
+    "recurrent_sequence_tokens": 3,
+    "recurrent_token_chain": [
+      163584,
+      220,
+      41325
+    ],
+    "recurrent_all_exact": true,
+    "recurrent_scalar_median_seconds": 13.392,
+    "recurrent_grouped_median_seconds": 11.46,
+    "recurrent_speedup": 1.1687,
+    "recurrent_scalar_tokens_per_second": 0.224,
+    "recurrent_grouped_tokens_per_second": 0.2618,
+    "grouped_buffer_bytes": 280756224,
+    "peak_memory_gib": 59.1996,
+    "failed_fills": 0,
+    "short_reads": 0,
+    "production_default": false,
+    "evidence": "experiments/DIRECT_GROUPED_INGESTION_RESULTS_2026-07-29.md",
+    "artifacts": [
+      "experiments/direct_grouped_ingestion_12cases_2026-07-29.json",
+      "experiments/direct_grouped_full_depth_ab_2026-07-29.json",
+      "experiments/direct_grouped_full_depth_ab_session2_2026-07-29.json",
+      "experiments/direct_grouped_sequence3_ab_2026-07-29.json"
+    ]
+  },
+  "july_29_rejected_experiments": {
+    "allocator_cache_retention_speedup": 0.981,
+    "kda_multistream_regression_fraction": 0.041,
+    "async_layer_eval_clean_repeat_speedup": 0.9892,
+    "mmap_record_speedup": 0.35,
+    "mmap_shard_per_operation_speedup": 0.0329,
+    "persistent_read_workers_speedup": 1.0077,
+    "decision": "leave production defaults unchanged for all rejected candidates",
+    "evidence": "experiments/DIRECT_GROUPED_INGESTION_RESULTS_2026-07-29.md"
+  },
+  "latest_tuning": {
+    "experiment": "local parallel expert reader sweep around production 16",
+    "all_identical": true,
+    "pairwise_results": [
+      {
+        "workers": [
+          12,
+          16
+        ],
+        "workers_12_median_ms": 1915.0174370006425,
+        "workers_16_median_ms": 1863.7238335031725,
+        "speedup_for_16": 1.0275221052472432,
+        "evidence": "parallel_expert_reads_12_vs_16_2026-07-28.json"
+      },
+      {
+        "workers": [
+          14,
+          16
+        ],
+        "workers_14_median_ms": 1933.0739374963741,
+        "workers_16_median_ms": 1893.6873540005763,
+        "speedup_for_16": 1.0207988839406834,
+        "evidence": "parallel_expert_reads_14_vs_16_2026-07-28.json"
+      },
+      {
+        "workers": [
+          15,
+          16
+        ],
+        "workers_15_median_ms": 1835.9403125032259,
+        "workers_16_median_ms": 1805.5576665028639,
+        "speedup_for_16": 1.0168272919575088,
+        "evidence": "parallel_expert_reads_15_vs_16_2026-07-28.json"
+      }
+    ],
+    "decision": "retain 16 workers",
+    "caveat": "Pairwise runs are internally interleaved; compare each pair's ratio, not absolute medians across processes."
+  }
+}

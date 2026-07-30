@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "resident_gib": 55.53728199005127,
+  "compact_progress_load_time_s": 123.1671476660049,
+  "verbose_per_tensor_load_time_s": 124.4,
+  "saved_s": 1.2328523339951,
+  "speedup": 1.010009589862442,
+  "controlled_interpretation": "Both measurements were made after the checkpoint had been repeatedly accessed. Compact GiB-granularity logging is the production default; --verbose-residency reproduces the control.",
+  "compact_log": "logs/warm_server_compact_startup_2026-07-28.log",
+  "verbose_log": "logs/warm_server_verbose_control_2026-07-28.log"
+}

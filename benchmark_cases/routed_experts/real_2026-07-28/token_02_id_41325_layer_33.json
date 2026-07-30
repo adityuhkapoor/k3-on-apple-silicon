@@ -1,0 +1,223 @@
+{
+  "capture_hash": "48490de15067981e9a625d8dc7c470024ead3e8ba4b61ec5d8b3efc0b1ee9397",
+  "checkpoint_fingerprint": "c911c8f06313a3781672aa9e872b30ccce80ea4fab30fbf41e1d5ab8d4fd15a2",
+  "expert_ids": [
+    653,
+    874,
+    829,
+    779,
+    741,
+    131,
+    100,
+    715,
+    267,
+    1,
+    592,
+    685,
+    80,
+    253,
+    329,
+    452
+  ],
+  "expert_references": [
+    {
+      "expert_id": 653,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.653.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.653.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.653.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.653.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.653.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.653.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 874,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.874.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.874.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.874.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.874.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.874.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.874.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 829,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.829.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.829.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.829.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.829.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.829.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.829.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 779,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.779.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.779.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.779.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.779.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.779.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.779.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 741,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.741.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.741.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.741.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.741.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.741.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.741.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 131,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.131.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.131.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.131.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.131.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.131.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.131.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 100,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.100.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.100.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.100.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.100.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.100.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.100.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 715,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.715.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.715.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.715.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.715.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.715.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.715.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 267,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.267.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.267.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.267.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.267.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.267.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.267.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 1,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.1.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.1.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.1.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.1.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.1.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.1.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 592,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.592.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.592.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.592.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.592.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.592.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.592.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 685,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.685.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.685.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.685.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.685.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.685.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.685.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 80,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.80.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.80.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.80.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.80.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.80.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.80.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 253,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.253.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.253.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.253.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.253.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.253.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.253.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 329,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.329.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.329.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.329.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.329.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.329.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.329.w3.weight_scale"
+      }
+    },
+    {
+      "expert_id": 452,
+      "shard_path": "model-00034-of-000096.safetensors",
+      "tensor_names": {
+        "w1_packed": "language_model.model.layers.33.block_sparse_moe.experts.452.w1.weight_packed",
+        "w1_scale": "language_model.model.layers.33.block_sparse_moe.experts.452.w1.weight_scale",
+        "w2_packed": "language_model.model.layers.33.block_sparse_moe.experts.452.w2.weight_packed",
+        "w2_scale": "language_model.model.layers.33.block_sparse_moe.experts.452.w2.weight_scale",
+        "w3_packed": "language_model.model.layers.33.block_sparse_moe.experts.452.w3.weight_packed",
+        "w3_scale": "language_model.model.layers.33.block_sparse_moe.experts.452.w3.weight_scale"
+      }
+    }
+  ],
+  "layer": 33,
+  "operator": "routed_experts",
+  "schema_version": 1,
+  "sequence_index": 2,
+  "source_fingerprint": "ca23c46389ef07b0c26c60e2310a5fe86337ce0d6e4934051d36e5ba0549833e",
+  "tensor_payload": "token_02_id_41325_layer_33.a22ba9014e785998448b.npz",
+  "token_index": 2
+}
