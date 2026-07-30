@@ -1,0 +1,218 @@
+{
+  "schema": "k3.perfect_draft_layer_major.v1",
+  "scope": "perfect-draft upper bound; genuine layer-major target execution; per-position MoE remains sequential",
+  "token_ids": [
+    163584,
+    220,
+    41325,
+    378,
+    375,
+    4068,
+    59,
+    136129
+  ],
+  "last_layer": 92,
+  "repeats": 1,
+  "results": {
+    "2": {
+      "exact": true,
+      "checks": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        }
+      ],
+      "baseline": {
+        "median_ms": 8944.473333001952,
+        "minimum_ms": 8944.473333001952,
+        "maximum_ms": 8944.473333001952,
+        "mean_ms": 8944.473333001952
+      },
+      "layer_major": {
+        "median_ms": 7185.615832990152,
+        "minimum_ms": 7185.615832990152,
+        "maximum_ms": 7185.615832990152,
+        "mean_ms": 7185.615832990152
+      },
+      "speedup": 1.244774775174682,
+      "baseline_tokens_per_second": 0.2236017622883066,
+      "candidate_tokens_per_second": 0.2783338333810896
+    },
+    "3": {
+      "exact": true,
+      "checks": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        }
+      ],
+      "baseline": {
+        "median_ms": 12082.777999996324,
+        "minimum_ms": 12082.777999996324,
+        "maximum_ms": 12082.777999996324,
+        "mean_ms": 12082.777999996324
+      },
+      "layer_major": {
+        "median_ms": 9847.564916999545,
+        "minimum_ms": 9847.564916999545,
+        "maximum_ms": 9847.564916999545,
+        "mean_ms": 9847.564916999545
+      },
+      "speedup": 1.2269812996244585,
+      "baseline_tokens_per_second": 0.24828727300964337,
+      "candidate_tokens_per_second": 0.30464384091758495
+    },
+    "4": {
+      "exact": true,
+      "checks": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        }
+      ],
+      "baseline": {
+        "median_ms": 15312.146083000698,
+        "minimum_ms": 15312.146083000698,
+        "maximum_ms": 15312.146083000698,
+        "mean_ms": 15312.146083000698
+      },
+      "layer_major": {
+        "median_ms": 11268.016624992015,
+        "minimum_ms": 11268.016624992015,
+        "maximum_ms": 11268.016624992015,
+        "mean_ms": 11268.016624992015
+      },
+      "speedup": 1.3589033982288385,
+      "baseline_tokens_per_second": 0.26123052760322973,
+      "candidate_tokens_per_second": 0.3549870516811413
+    },
+    "8": {
+      "exact": true,
+      "checks": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true
+        }
+      ],
+      "baseline": {
+        "median_ms": 29015.974541005562,
+        "minimum_ms": 29015.974541005562,
+        "maximum_ms": 29015.974541005562,
+        "mean_ms": 29015.974541005562
+      },
+      "layer_major": {
+        "median_ms": 16518.86850000301,
+        "minimum_ms": 16518.86850000301,
+        "maximum_ms": 16518.86850000301,
+        "mean_ms": 16518.86850000301
+      },
+      "speedup": 1.7565352336935351,
+      "baseline_tokens_per_second": 0.2757101950408162,
+      "candidate_tokens_per_second": 0.4842946718777102
+    }
+  },
+  "decision": "advance_to_position_major_moe"
+}

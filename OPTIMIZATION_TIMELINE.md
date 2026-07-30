@@ -131,6 +131,18 @@ are the underlying evidence.
 
 ## What "accepted" required
 
+## Exact layer-major target verification
+
+- Added a default-off, layers-outer/positions-inner execution scaffold for
+  already-proposed token windows. KDA and MLA recurrence remains sequential
+  within each layer.
+- Five clean width-8 full-depth pairs measured **0.22698 → 0.47563 tok/s
+  median**, a **2.09587x median paired speedup**.
+- All pairs matched exact tokens, logits, hidden state, expert routes and
+  weights, KDA state, and MLA state.
+- This remains a perfect-drafter upper bound. It does not include a real
+  drafter, acceptance behavior, partial rollback, or net generation speed.
+
 Every accepted change in this timeline was checked against the pre-change
 baseline using the observables captured by its evidence artifact: output logits
 or hashes, final-hidden hashes or norms, per-layer expert routes, and

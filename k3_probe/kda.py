@@ -93,6 +93,78 @@ def recurrent_kda_step(
     return output, recurrent
 
 
+@dataclass(frozen=True)
+class WindowExactTelemetry:
+    """Proof that a *_window_exact call ran exactly T sequential single-
+    position recurrence steps, not something batched or fused pretending to
+    be one. `window_length` is the number of leading positions in the input;
+    `sequential_recurrence_steps` is how many times the underlying
+    single-position step function was actually invoked, in order. Both are
+    always equal for a correct window-exact primitive -- they are kept as
+    two separate fields so a caller/test can independently verify neither
+    invariant was violated, rather than trusting one combined number.
+
+    Shared between kda.py's kda_window_exact and mla.py's mla_window_exact.
+    """
+
+    window_length: int
+    sequential_recurrence_steps: int
+
+
+def validate_window_hidden_states(hidden_states: mx.array) -> int:
+    """Validate `hidden_states` as an ordered (T, hidden_dim) window of
+    per-position hidden vectors and return T. Rejects anything that is not
+    an mx.array, is not 2D, or has zero positions. Shared by
+    kda_window_exact and mla.mla_window_exact so both primitives reject
+    malformed input identically.
+    """
+    if not isinstance(hidden_states, mx.array):
+        raise TypeError(
+            f"hidden_states must be an mlx.core.array, got {type(hidden_states).__name__}"
+        )
+    if hidden_states.ndim != 2:
+        raise ValueError(
+            f"hidden_states must be a 2D (T, hidden_dim) array, got ndim={hidden_states.ndim}"
+        )
+    window_length = hidden_states.shape[0]
+    if window_length == 0:
+        raise ValueError("hidden_states must contain at least one position (T >= 1)")
+    return window_length
+
+
+def kda_window_exact(
+    hidden_states: mx.array,
+    weights: dict[str, mx.array],
+    state: KDAState,
+) -> tuple[mx.array, KDAState, WindowExactTelemetry]:
+    """Exact multi-position KDA window: calls kda_step once per position, in
+    order, threading its returned KDAState into the next call and stacking
+    its per-position outputs in order.
+
+    This is layer-local scaffolding, not a batched or fused kernel: it does
+    not batch any projection, does not touch recurrent_kda_step's
+    arithmetic, and performs exactly the same computation as T sequential
+    kda_step calls made by hand -- this function only removes the loop
+    boilerplate and returns telemetry (WindowExactTelemetry) proving T
+    sequential steps actually ran. It is not a speedup and does not claim
+    losslessness beyond exact equivalence to repeated single-position
+    kda_step calls.
+    """
+    window_length = validate_window_hidden_states(hidden_states)
+    outputs = []
+    steps = 0
+    for t in range(window_length):
+        output, state = kda_step(hidden_states[t], weights, state)
+        outputs.append(output)
+        steps += 1
+    stacked = mx.stack(outputs, axis=0)
+    telemetry = WindowExactTelemetry(
+        window_length=window_length,
+        sequential_recurrence_steps=steps,
+    )
+    return stacked, state, telemetry
+
+
 def kda_step(
     hidden: mx.array,
     weights: dict[str, mx.array],

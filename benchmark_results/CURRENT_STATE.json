@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-30T10:15:00-04:00",
-  "status": "verified_direct_grouped_default_off_candidate",
+  "updated_at": "2026-07-30T12:38:30-04:00",
+  "status": "verified_perfect_draft_layer_major_default_off_candidate",
   "machine": {
     "model": "Apple M5 Max",
     "unified_memory_gib": 128,
@@ -19,7 +19,7 @@
   },
   "production_source_fingerprint": {
     "algorithm": "sha256 of ordered shasum output for production-path files",
-    "sha256": "2b5882e311acd3e8920a61d9cdfc8718c5a85358fa96e1963d5cc71ddf525263",
+    "sha256": "69e9c7758b86f04637d1dd4c9aaab6ac32df5af7f4e4b4f0dff7f7bfba55b6d4",
     "file_count": 20
   },
   "checkpoint": {

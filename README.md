@@ -37,6 +37,35 @@ See [the optimization progression](OPTIMIZATION_TIMELINE.md),
 [the current-state summary](benchmark_results/CURRENT_STATE.md), and its
 [machine-readable evidence index](benchmark_results/CURRENT_STATE.json).
 
+### Exact layer-major verification experiment
+
+A separate default-off experiment reorganizes an already-proposed token
+window from token-major execution to layers-outer, positions-inner execution.
+Position order remains sequential within each layer, preserving KDA and MLA
+recurrence. The implementation returns a non-mutating copy of the resulting
+per-layer attention state for a future caller to adopt; it does not implement
+draft generation, acceptance policy, partial-accept rollback, or production
+speculative decoding.
+
+On one fixed eight-token sequence, five uncontended full-depth A/B repeats
+measured:
+
+| Path | Median | Mean | p10–p90 |
+|---|---:|---:|---:|
+| Token-major target | 0.22698 tok/s | 0.22962 tok/s | 0.22457–0.23754 |
+| Layer-major target | **0.47563 tok/s** | **0.47723 tok/s** | **0.47158–0.48488** |
+
+The median paired-run speedup was **2.0959x**. Every repeat matched token IDs,
+full-logits hashes, final-hidden hashes, ordered expert-route/weight roots,
+and final KDA and MLA state roots.
+
+This is a perfect-drafter upper bound: it assumes zero drafting cost and 100%
+acceptance. It demonstrates target-verification headroom, not a 2.0959x
+generation speedup or real-world speculative-decoding throughput. The
+ordinary 64-token autoregressive result above remains the representative
+generation measurement. Raw samples and limitations are recorded in
+[`perfect_draft_layer_major_width8_sustained_median_5x_2026-07-30.json`](benchmark_results/experiments/perfect_draft_layer_major_width8_sustained_median_5x_2026-07-30.json).
+
 ## What changed
 
 The largest accepted improvements are:
@@ -171,3 +200,13 @@ Moonshot AI.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency notices
 and [SECURITY.md](SECURITY.md) for vulnerability reporting and the warm
 server's local-trust assumptions.
+
+## Related work
+
+The decision to investigate cross-tokenizer speculative verification was
+informed by [Deltafin](https://github.com/gavamedia/deltafin), a separate
+public K3-on-Apple-Silicon implementation. The MLX layer-major verifier and
+exactness harness in this repository were implemented independently; no
+Deltafin source is vendored here. The broader technique follows
+[speculative decoding](https://arxiv.org/abs/2211.17192) and
+[speculative sampling](https://arxiv.org/abs/2302.01318).

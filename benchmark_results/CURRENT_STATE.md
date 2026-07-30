@@ -45,6 +45,25 @@ It remains default-off pending a broader sustained workload/quality run.
 Details and rejected adjacent experiments are in
 `experiments/DIRECT_GROUPED_INGESTION_RESULTS_2026-07-29.md`.
 
+## Default-off layer-major verification experiment
+
+Five uncontended, full-depth width-8 A/B repeats compared ordinary
+token-major target execution with a layers-outer, positions-inner schedule:
+
+- Token-major: **0.22698 tok/s median**, **0.22962 mean**,
+  p10–p90 **0.22457–0.23754**.
+- Layer-major: **0.47563 tok/s median**, **0.47723 mean**,
+  p10–p90 **0.47158–0.48488**.
+- Median paired speedup: **2.09587x**.
+- Exact token IDs, logits hashes, hidden hashes, routes/weights, and final
+  KDA/MLA state roots in all five repeats.
+
+This is a perfect, zero-cost-drafter upper bound with 100% acceptance, not a
+production generation benchmark. No draft model, acceptance policy, or
+partial-accept rollback is integrated. The 64-token autoregressive result
+remains the representative generation headline. Evidence:
+`experiments/perfect_draft_layer_major_width8_sustained_median_5x_2026-07-30.json`.
+
 The 64-token result is the representative throughput headline. The
 1.514 tok/s fresh-BOS measurement is a hot single-token diagnostic and should
 not be presented as average or median generation throughput. See
@@ -60,7 +79,7 @@ trusted-reference quality verdict.
 ## Integrity
 
 - Checkpoint: 96/96 locally self-validating shards, 1.419663 TiB.
-- Repository suite: **213 passed, 0 failed, 31 intentional feature-gated
+- Repository suite: **559 passed, 0 failed, 31 intentional feature-gated
   skips**; all Python modules compile.
 - Direct expert ingestion: exact final logits/routes in six interleaved
   full-depth A/B pairs; steady median **1.839 → 1.707 s/token** (+7.75%).

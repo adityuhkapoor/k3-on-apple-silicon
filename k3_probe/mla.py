@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 import mlx.core as mx
 
-from kda import rms_norm
+from kda import WindowExactTelemetry, rms_norm, validate_window_hidden_states
 from quantized_linear import linear as _quantized_linear
 
 
@@ -81,6 +81,64 @@ def mla_step(
         attended = attended * gate
     output = _quantized_linear(attended, weights["o_proj"])
     return output, MLAState(keys=keys, values=values)
+
+
+def mla_window_exact(
+    hidden_states: mx.array,
+    weights: dict[str, mx.array],
+    state: MLAState,
+    *,
+    num_heads: int = 96,
+    kv_rank: int = 512,
+    rope_dim: int = 64,
+) -> tuple[mx.array, MLAState, WindowExactTelemetry]:
+    """Exact multi-position MLA window: calls mla_step once per position, in
+    order, threading its returned MLAState into the next call so the KV
+    cache is appended to in exactly the same order mla_step would produce
+    one token at a time, and stacking its per-position outputs in order.
+
+    See kda.kda_window_exact for the identical contract and scaffolding
+    caveats (no batched projections, no changed arithmetic, not a speedup).
+    This is the counterpart around mla.py's mla_step -- not mla_latent.py's
+    compressed-latent step variants; see mla_latent_window_exact below for
+    why those are intentionally left unsupported here.
+    """
+    window_length = validate_window_hidden_states(hidden_states)
+    outputs = []
+    steps = 0
+    for t in range(window_length):
+        output, state = mla_step(
+            hidden_states[t],
+            weights,
+            state,
+            num_heads=num_heads,
+            kv_rank=kv_rank,
+            rope_dim=rope_dim,
+        )
+        outputs.append(output)
+        steps += 1
+    stacked = mx.stack(outputs, axis=0)
+    telemetry = WindowExactTelemetry(
+        window_length=window_length,
+        sequential_recurrence_steps=steps,
+    )
+    return stacked, state, telemetry
+
+
+def mla_latent_window_exact(*_args, **_kwargs) -> None:
+    """Intentionally unsupported.
+
+    No window-exact wrapper is implemented for MLA's compressed-latent step
+    variants (mla_latent.py's mla_latent_step / mla_latent_absorbed_step).
+    This function exists only so that reaching for it fails loudly with an
+    explicit explanation, rather than the name silently not existing --
+    absence of a latent counterpart to mla_window_exact must not be read as
+    "not yet noticed"; it is a deliberate scope boundary of this scaffolding.
+    """
+    raise NotImplementedError(
+        "mla_latent_window_exact is not implemented -- only mla_window_exact "
+        "(built on mla.py's mla_step) exists in this window-exact scaffolding"
+    )
 
 
 def mla_step_profiled(

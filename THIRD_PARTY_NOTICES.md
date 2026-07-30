@@ -48,3 +48,10 @@ authoritative source and this table may lag upstream changes.
 prediction-accuracy comparison) reference third-party published research for
 context. No text from those papers is reproduced here beyond ordinary
 citation.
+
+The layer-major verification experiment was conceptually informed by the
+public [Deltafin](https://github.com/gavamedia/deltafin) K3 implementation
+and by speculative-decoding research
+([arXiv:2211.17192](https://arxiv.org/abs/2211.17192),
+[arXiv:2302.01318](https://arxiv.org/abs/2302.01318)). The implementation in
+this repository is independent and vendors no Deltafin code.

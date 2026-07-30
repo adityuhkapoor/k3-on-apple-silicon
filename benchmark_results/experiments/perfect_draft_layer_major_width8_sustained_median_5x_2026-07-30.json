@@ -1,0 +1,62 @@
+{
+  "schema": "k3.perfect_draft_layer_major.v1",
+  "scope": "perfect-draft upper bound; genuine layer-major target execution; per-position MoE remains sequential",
+  "token_ids": [163584, 220, 41325, 378, 375, 4068, 59, 136129],
+  "last_layer": 92,
+  "repeats": 5,
+  "results": {
+    "8": {
+      "exact": true,
+      "checks": [
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true},
+        {"token_id_in": true, "predicted_next_token_id": true, "final_hidden_sha256": true, "logits_sha256": true, "chosen_experts_by_layer": true, "routes_sha256": true}
+      ],
+      "state_checks": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      },
+      "baseline": {
+        "median_ms": 35244.88520799787,
+        "minimum_ms": 32772.664458010695,
+        "maximum_ms": 35676.063666003756,
+        "mean_ms": 34874.87275800377,
+        "samples_ms": [32772.664458010695, 35134.95129099465, 35244.88520799787, 35545.799167011864, 35676.063666003756],
+        "mean_tokens_per_second": 0.2296168816464003,
+        "median_tokens_per_second": 0.22698328999478817,
+        "p10_tokens_per_second": 0.22456869395096346,
+        "p90_tokens_per_second": 0.23754092585381173
+      },
+      "layer_major": {
+        "median_ms": 16819.637333013816,
+        "minimum_ms": 16335.000708000734,
+        "maximum_ms": 16967.364957992686,
+        "mean_ms": 16766.66725820396,
+        "samples_ms": [16335.000708000734, 16751.442792010494, 16819.637333013816, 16959.890500002075, 16967.364957992686],
+        "mean_tokens_per_second": 0.4772291525914068,
+        "median_tokens_per_second": 0.47563451230291925,
+        "p10_tokens_per_second": 0.471576482500821,
+        "p90_tokens_per_second": 0.4848758753828471
+      },
+      "paired_speedup": {
+        "samples": [2.006284850784178, 2.0974283664540265, 2.095460473384805, 2.09587433167729, 2.1026284136829454],
+        "mean": 2.079535287196649,
+        "median": 2.09587433167729,
+        "p10": 2.041955099824429,
+        "p90": 2.1005483947913777
+      },
+      "ratio_of_median_timings": 2.095460473384805
+    }
+  },
+  "decision": "advance_to_real_drafter_experiment",
+  "limitations": [
+    "Perfect, zero-cost drafter upper bound with 100% acceptance.",
+    "One eight-token sequence on one 128 GiB Apple M5 Max.",
+    "No draft model, acceptance policy, partial-accept rollback, or net generation throughput is measured."
+  ]
+}
