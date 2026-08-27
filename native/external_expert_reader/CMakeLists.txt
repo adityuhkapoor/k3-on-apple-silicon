@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 find_package(
-  Python 3.12
+  Python 3.10
   COMPONENTS Interpreter Development.Module
   REQUIRED)
 
@@ -33,6 +33,8 @@ nanobind_add_module(
   mlx
   bindings.cpp
   grouped_batch.cpp
+  indexed_batch.cpp
+  virtual_batch.cpp
   mmap_shard.cpp)
 
 target_link_libraries(_external_expert_reader PRIVATE mlx)

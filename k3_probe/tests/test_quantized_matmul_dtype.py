@@ -2,7 +2,7 @@
 
 Historical context: MLX 0.29.3's `mx.quantized_matmul(..., mode="mxfp4")`
 silently returned numerically garbage output for float16 activations (see
-METHODOLOGY.md, "MLX MXFP4/float16 trap"). The bug is fixed upstream in MLX
+HANDOFF.md, "MLX MXFP4/float16 trap"). The bug is fixed upstream in MLX
 0.29.4 and later; this project now runs MLX 0.32.0 under `.venv312`, where it
 does not occur (confirmed: relative L2 0.000316 under 0.32.0 versus 1.561588
 under 0.29.3 on the same repro). These tests are kept as a permanent
@@ -43,7 +43,7 @@ def test_mxfp4_bfloat16_activation_matches_dequantized_reference():
 
 
 def test_mxfp4_float32_activation_matches_dequantized_reference():
-    # METHODOLOGY.md's MLX MXFP4/float16 trap (historical, fixed in MLX 0.29.4+):
+    # HANDOFF.md's MLX MXFP4/float16 trap (historical, fixed in MLX 0.29.4+):
     # under the buggy MLX 0.29.3, float32 activations were exact (unlike
     # float16, which was ~4,500x too large). Weight dtype didn't matter to
     # the bug, so this deliberately mirrors the bfloat16 test above with only

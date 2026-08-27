@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_screen8_postreboot",
+  "elapsed_seconds": 0.12392012500001215,
+  "exit_code": 13,
+  "reason": "child exited 1",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-02T00:01:12.405910+00:00"
+}

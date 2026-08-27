@@ -1,0 +1,13 @@
+{
+  "schema": "k3.expert_union_trace_analysis.v1",
+  "source_trace": "benchmark_results/sequence_64tok_2026-07-28.json",
+  "window_width": 8,
+  "windows": 8,
+  "layers_per_window": 92,
+  "aggregate": {
+    "mean_unique_experts_per_layer": 67.4850543478261,
+    "mean_fill_reduction": 0.4727730129076087,
+    "minimum_window_mean_fill_reduction": 0.43410326086956524,
+    "maximum_window_mean_fill_reduction": 0.5280230978260869
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "exact": true,
+  "rows": [
+    {
+      "i": 6,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.008625,
+        "eval_ms": 1.249542,
+        "total_ms": 1.258167
+      },
+      "grouped": {
+        "construction_ms": 0.0375,
+        "eval_ms": 1.262542,
+        "total_ms": 1.3000420000000001
+      }
+    },
+    {
+      "i": 7,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.0335,
+        "eval_ms": 1.2545,
+        "total_ms": 1.288
+      },
+      "independent": {
+        "construction_ms": 0.012916,
+        "eval_ms": 1.351417,
+        "total_ms": 1.364333
+      }
+    },
+    {
+      "i": 8,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.010583,
+        "eval_ms": 1.304375,
+        "total_ms": 1.314958
+      },
+      "grouped": {
+        "construction_ms": 0.033,
+        "eval_ms": 0.805,
+        "total_ms": 0.8380000000000001
+      }
+    },
+    {
+      "i": 9,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.036875,
+        "eval_ms": 0.758375,
+        "total_ms": 0.79525
+      },
+      "independent": {
+        "construction_ms": 0.018791,
+        "eval_ms": 0.8355,
+        "total_ms": 0.854291
+      }
+    },
+    {
+      "i": 10,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.003834,
+        "eval_ms": 1.351125,
+        "total_ms": 1.3549589999999998
+      },
+      "grouped": {
+        "construction_ms": 0.028667,
+        "eval_ms": 0.724625,
+        "total_ms": 0.753292
+      }
+    },
+    {
+      "i": 11,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.021958,
+        "eval_ms": 0.695375,
+        "total_ms": 0.717333
+      },
+      "independent": {
+        "construction_ms": 0.005917,
+        "eval_ms": 0.700833,
+        "total_ms": 0.70675
+      }
+    },
+    {
+      "i": 12,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.012333,
+        "eval_ms": 1.146458,
+        "total_ms": 1.158791
+      },
+      "grouped": {
+        "construction_ms": 0.04025,
+        "eval_ms": 0.827292,
+        "total_ms": 0.867542
+      }
+    },
+    {
+      "i": 13,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.021792,
+        "eval_ms": 0.808708,
+        "total_ms": 0.8305
+      },
+      "independent": {
+        "construction_ms": 0.008667,
+        "eval_ms": 0.867666,
+        "total_ms": 0.876333
+      }
+    },
+    {
+      "i": 14,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.008333,
+        "eval_ms": 0.792417,
+        "total_ms": 0.8007500000000001
+      },
+      "grouped": {
+        "construction_ms": 0.0145,
+        "eval_ms": 0.830708,
+        "total_ms": 0.845208
+      }
+    },
+    {
+      "i": 15,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.023459,
+        "eval_ms": 0.828833,
+        "total_ms": 0.852292
+      },
+      "independent": {
+        "construction_ms": 0.005375,
+        "eval_ms": 0.719208,
+        "total_ms": 0.724583
+      }
+    },
+    {
+      "i": 16,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.007125,
+        "eval_ms": 0.684666,
+        "total_ms": 0.691791
+      },
+      "grouped": {
+        "construction_ms": 0.026042,
+        "eval_ms": 1.457916,
+        "total_ms": 1.4839579999999999
+      }
+    },
+    {
+      "i": 17,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.017625,
+        "eval_ms": 0.759291,
+        "total_ms": 0.776916
+      },
+      "independent": {
+        "construction_ms": 0.010292,
+        "eval_ms": 0.804375,
+        "total_ms": 0.8146669999999999
+      }
+    },
+    {
+      "i": 18,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.008208,
+        "eval_ms": 0.947084,
+        "total_ms": 0.955292
+      },
+      "grouped": {
+        "construction_ms": 0.020833,
+        "eval_ms": 0.744583,
+        "total_ms": 0.765416
+      }
+    },
+    {
+      "i": 19,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.02075,
+        "eval_ms": 0.744917,
+        "total_ms": 0.7656670000000001
+      },
+      "independent": {
+        "construction_ms": 0.006042,
+        "eval_ms": 0.68125,
+        "total_ms": 0.687292
+      }
+    },
+    {
+      "i": 20,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.003708,
+        "eval_ms": 0.659875,
+        "total_ms": 0.663583
+      },
+      "grouped": {
+        "construction_ms": 0.023917,
+        "eval_ms": 0.68475,
+        "total_ms": 0.7086669999999999
+      }
+    },
+    {
+      "i": 21,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.011792,
+        "eval_ms": 0.706875,
+        "total_ms": 0.7186670000000001
+      },
+      "independent": {
+        "construction_ms": 0.006208,
+        "eval_ms": 0.707208,
+        "total_ms": 0.7134159999999999
+      }
+    },
+    {
+      "i": 22,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.002459,
+        "eval_ms": 0.66575,
+        "total_ms": 0.6682089999999999
+      },
+      "grouped": {
+        "construction_ms": 0.011875,
+        "eval_ms": 0.725791,
+        "total_ms": 0.7376659999999999
+      }
+    },
+    {
+      "i": 23,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.011875,
+        "eval_ms": 0.718834,
+        "total_ms": 0.7307089999999999
+      },
+      "independent": {
+        "construction_ms": 0.009083,
+        "eval_ms": 0.73575,
+        "total_ms": 0.744833
+      }
+    },
+    {
+      "i": 24,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.001875,
+        "eval_ms": 0.705125,
+        "total_ms": 0.707
+      },
+      "grouped": {
+        "construction_ms": 0.025334,
+        "eval_ms": 0.695,
+        "total_ms": 0.7203339999999999
+      }
+    },
+    {
+      "i": 25,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.006042,
+        "eval_ms": 0.65525,
+        "total_ms": 0.661292
+      },
+      "independent": {
+        "construction_ms": 0.002875,
+        "eval_ms": 0.671541,
+        "total_ms": 0.674416
+      }
+    },
+    {
+      "i": 26,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.001917,
+        "eval_ms": 0.704666,
+        "total_ms": 0.706583
+      },
+      "grouped": {
+        "construction_ms": 0.020917,
+        "eval_ms": 0.668791,
+        "total_ms": 0.689708
+      }
+    },
+    {
+      "i": 27,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.005208,
+        "eval_ms": 0.683833,
+        "total_ms": 0.689041
+      },
+      "independent": {
+        "construction_ms": 0.0095,
+        "eval_ms": 0.67275,
+        "total_ms": 0.6822499999999999
+      }
+    },
+    {
+      "i": 28,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.002459,
+        "eval_ms": 0.722708,
+        "total_ms": 0.725167
+      },
+      "grouped": {
+        "construction_ms": 0.021334,
+        "eval_ms": 0.659208,
+        "total_ms": 0.680542
+      }
+    },
+    {
+      "i": 29,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.009875,
+        "eval_ms": 0.711584,
+        "total_ms": 0.721459
+      },
+      "independent": {
+        "construction_ms": 0.009333,
+        "eval_ms": 0.719333,
+        "total_ms": 0.728666
+      }
+    },
+    {
+      "i": 30,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.002709,
+        "eval_ms": 0.653,
+        "total_ms": 0.655709
+      },
+      "grouped": {
+        "construction_ms": 0.008834,
+        "eval_ms": 0.685791,
+        "total_ms": 0.694625
+      }
+    },
+    {
+      "i": 31,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.00825,
+        "eval_ms": 0.664292,
+        "total_ms": 0.672542
+      },
+      "independent": {
+        "construction_ms": 0.002791,
+        "eval_ms": 0.706542,
+        "total_ms": 0.709333
+      }
+    },
+    {
+      "i": 32,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.002333,
+        "eval_ms": 0.665291,
+        "total_ms": 0.667624
+      },
+      "grouped": {
+        "construction_ms": 0.01225,
+        "eval_ms": 0.685875,
+        "total_ms": 0.698125
+      }
+    },
+    {
+      "i": 33,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.005708,
+        "eval_ms": 0.712791,
+        "total_ms": 0.718499
+      },
+      "independent": {
+        "construction_ms": 0.006625,
+        "eval_ms": 0.756416,
+        "total_ms": 0.763041
+      }
+    },
+    {
+      "i": 34,
+      "order": [
+        "independent",
+        "grouped"
+      ],
+      "independent": {
+        "construction_ms": 0.002125,
+        "eval_ms": 0.668125,
+        "total_ms": 0.67025
+      },
+      "grouped": {
+        "construction_ms": 0.009041,
+        "eval_ms": 0.707917,
+        "total_ms": 0.716958
+      }
+    },
+    {
+      "i": 35,
+      "order": [
+        "grouped",
+        "independent"
+      ],
+      "grouped": {
+        "construction_ms": 0.004834,
+        "eval_ms": 0.682542,
+        "total_ms": 0.687376
+      },
+      "independent": {
+        "construction_ms": 0.002292,
+        "eval_ms": 0.648833,
+        "total_ms": 0.651125
+      }
+    }
+  ],
+  "resident_stats": {
+    "quantized_tensors": 8,
+    "plain_tensors": 6,
+    "hits": 0,
+    "misses": 1,
+    "quantize_ms_total": 33.57995700935135,
+    "bytes_resident": 471944192,
+    "grouped_kda_qkv_layers": 1
+  }
+}

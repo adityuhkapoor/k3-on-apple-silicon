@@ -1,0 +1,208 @@
+{
+  "assumptions": {
+    "nonexpert_quantization": "4-bit estimate from parsed checkpoint budget",
+    "mla_cache": "BF16 compressed KV (512 latent + 64 RoPE values) per full-attention layer per token",
+    "expert_cache": "same number of average-sized resident experts in each of 92 MoE layers",
+    "uniform_random_hit_rate_upper_baseline": "capacity / 896; not a prediction of real K3 routing"
+  },
+  "ssd_capacity": {
+    "checkpoint_bytes": 1560860324864,
+    "downloaded_probe_bytes_estimate": 19332127616,
+    "remaining_checkpoint_bytes_estimate": 1541528197248,
+    "current_free_ssd_bytes": 1853068423168,
+    "shortfall_bytes": 0,
+    "free_after_download_bytes": 311540225920
+  },
+  "fixed_memory": {
+    "quantized_nonexpert_gib": 26.637,
+    "bf16_nonexpert_gib": 106.547,
+    "kda_state_all_69_layers_gib": 0.4327239990234375,
+    "kda_state_per_layer_mib": 6.421875,
+    "attention_residual_generation_temporary_kib": 112.0,
+    "mla_cache_bytes_per_token_all_24_layers": 27648,
+    "workspace_allowance_gib": 4.0,
+    "mlx_recommended_working_set_gib": 107.52000427246094
+  },
+  "scenarios": [
+    {
+      "context_tokens": 4096,
+      "expert_slots_per_moe_layer": 16,
+      "expert_cache_gib": 24.055125000000004,
+      "uniform_random_hit_rate_upper_baseline": 0.017857142857142856,
+      "total_gib": 55.23042456054688,
+      "headroom_vs_mlx_recommended_gib": 52.28957971191406,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 4096,
+      "expert_slots_per_moe_layer": 24,
+      "expert_cache_gib": 36.082687500000006,
+      "uniform_random_hit_rate_upper_baseline": 0.026785714285714284,
+      "total_gib": 67.25798706054688,
+      "headroom_vs_mlx_recommended_gib": 40.262017211914056,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 4096,
+      "expert_slots_per_moe_layer": 32,
+      "expert_cache_gib": 48.11025000000001,
+      "uniform_random_hit_rate_upper_baseline": 0.03571428571428571,
+      "total_gib": 79.28554956054688,
+      "headroom_vs_mlx_recommended_gib": 28.234454711914054,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 4096,
+      "expert_slots_per_moe_layer": 48,
+      "expert_cache_gib": 72.16537500000001,
+      "uniform_random_hit_rate_upper_baseline": 0.05357142857142857,
+      "total_gib": 103.34067456054689,
+      "headroom_vs_mlx_recommended_gib": 4.1793297119140504,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 4096,
+      "expert_slots_per_moe_layer": 64,
+      "expert_cache_gib": 96.22050000000002,
+      "uniform_random_hit_rate_upper_baseline": 0.07142857142857142,
+      "total_gib": 127.39579956054689,
+      "headroom_vs_mlx_recommended_gib": -19.875795288085953,
+      "fits_mlx_recommended_working_set": false
+    },
+    {
+      "context_tokens": 32768,
+      "expert_slots_per_moe_layer": 16,
+      "expert_cache_gib": 24.055125000000004,
+      "uniform_random_hit_rate_upper_baseline": 0.017857142857142856,
+      "total_gib": 55.96870581054688,
+      "headroom_vs_mlx_recommended_gib": 51.55129846191406,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 32768,
+      "expert_slots_per_moe_layer": 24,
+      "expert_cache_gib": 36.082687500000006,
+      "uniform_random_hit_rate_upper_baseline": 0.026785714285714284,
+      "total_gib": 67.99626831054688,
+      "headroom_vs_mlx_recommended_gib": 39.523735961914056,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 32768,
+      "expert_slots_per_moe_layer": 32,
+      "expert_cache_gib": 48.11025000000001,
+      "uniform_random_hit_rate_upper_baseline": 0.03571428571428571,
+      "total_gib": 80.02383081054688,
+      "headroom_vs_mlx_recommended_gib": 27.496173461914054,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 32768,
+      "expert_slots_per_moe_layer": 48,
+      "expert_cache_gib": 72.16537500000001,
+      "uniform_random_hit_rate_upper_baseline": 0.05357142857142857,
+      "total_gib": 104.07895581054689,
+      "headroom_vs_mlx_recommended_gib": 3.4410484619140504,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 32768,
+      "expert_slots_per_moe_layer": 64,
+      "expert_cache_gib": 96.22050000000002,
+      "uniform_random_hit_rate_upper_baseline": 0.07142857142857142,
+      "total_gib": 128.1340808105469,
+      "headroom_vs_mlx_recommended_gib": -20.614076538085953,
+      "fits_mlx_recommended_working_set": false
+    },
+    {
+      "context_tokens": 131072,
+      "expert_slots_per_moe_layer": 16,
+      "expert_cache_gib": 24.055125000000004,
+      "uniform_random_hit_rate_upper_baseline": 0.017857142857142856,
+      "total_gib": 58.49995581054688,
+      "headroom_vs_mlx_recommended_gib": 49.02004846191406,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 131072,
+      "expert_slots_per_moe_layer": 24,
+      "expert_cache_gib": 36.082687500000006,
+      "uniform_random_hit_rate_upper_baseline": 0.026785714285714284,
+      "total_gib": 70.52751831054688,
+      "headroom_vs_mlx_recommended_gib": 36.992485961914056,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 131072,
+      "expert_slots_per_moe_layer": 32,
+      "expert_cache_gib": 48.11025000000001,
+      "uniform_random_hit_rate_upper_baseline": 0.03571428571428571,
+      "total_gib": 82.55508081054688,
+      "headroom_vs_mlx_recommended_gib": 24.964923461914054,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 131072,
+      "expert_slots_per_moe_layer": 48,
+      "expert_cache_gib": 72.16537500000001,
+      "uniform_random_hit_rate_upper_baseline": 0.05357142857142857,
+      "total_gib": 106.61020581054689,
+      "headroom_vs_mlx_recommended_gib": 0.9097984619140504,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 131072,
+      "expert_slots_per_moe_layer": 64,
+      "expert_cache_gib": 96.22050000000002,
+      "uniform_random_hit_rate_upper_baseline": 0.07142857142857142,
+      "total_gib": 130.6653308105469,
+      "headroom_vs_mlx_recommended_gib": -23.145326538085953,
+      "fits_mlx_recommended_working_set": false
+    },
+    {
+      "context_tokens": 1048576,
+      "expert_slots_per_moe_layer": 16,
+      "expert_cache_gib": 24.055125000000004,
+      "uniform_random_hit_rate_upper_baseline": 0.017857142857142856,
+      "total_gib": 82.12495581054688,
+      "headroom_vs_mlx_recommended_gib": 25.395048461914058,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 1048576,
+      "expert_slots_per_moe_layer": 24,
+      "expert_cache_gib": 36.082687500000006,
+      "uniform_random_hit_rate_upper_baseline": 0.026785714285714284,
+      "total_gib": 94.15251831054688,
+      "headroom_vs_mlx_recommended_gib": 13.367485961914056,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 1048576,
+      "expert_slots_per_moe_layer": 32,
+      "expert_cache_gib": 48.11025000000001,
+      "uniform_random_hit_rate_upper_baseline": 0.03571428571428571,
+      "total_gib": 106.18008081054688,
+      "headroom_vs_mlx_recommended_gib": 1.3399234619140543,
+      "fits_mlx_recommended_working_set": true
+    },
+    {
+      "context_tokens": 1048576,
+      "expert_slots_per_moe_layer": 48,
+      "expert_cache_gib": 72.16537500000001,
+      "uniform_random_hit_rate_upper_baseline": 0.05357142857142857,
+      "total_gib": 130.2352058105469,
+      "headroom_vs_mlx_recommended_gib": -22.71520153808595,
+      "fits_mlx_recommended_working_set": false
+    },
+    {
+      "context_tokens": 1048576,
+      "expert_slots_per_moe_layer": 64,
+      "expert_cache_gib": 96.22050000000002,
+      "uniform_random_hit_rate_upper_baseline": 0.07142857142857142,
+      "total_gib": 154.2903308105469,
+      "headroom_vs_mlx_recommended_gib": -46.77032653808595,
+      "fits_mlx_recommended_working_set": false
+    }
+  ]
+}

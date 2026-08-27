@@ -13,7 +13,7 @@ import pytest
 
 from safetensor_reader import SafeTensorShard
 
-REAL_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+REAL_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 REAL_SHARD = REAL_CACHE / "model-00001-of-000096.safetensors"
 
 

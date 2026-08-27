@@ -1,0 +1,145 @@
+{
+  "correction_2026-07-27": {
+    "status": "CORRECTED IN PLACE 2026-07-27 -- do not use the *_original_uncorrected fields for planning",
+    "what_was_wrong": "mla_kv_bytes_per_token_per_layer (and everything derived from it: mla_kv_bytes_per_token_all_layers, contexts[].mla_cache_bytes/total_bytes/total_gib) assumed the MLA key/value cache is float16 (96*(192+128)*2 = 61,440 bytes/token/layer). It is actually float32 at runtime: 122,880 bytes/token/layer, exactly 2x the original figure.",
+    "root_cause": "kda.rms_norm() unconditionally does x.astype(mx.float32) before multiplying by the (float16) norm weight, so it always returns float32 regardless of input dtype. In mla.py's mla_step, kv_a_layernorm's output (float32) feeds kv_b_proj (a mixed-dtype matmul MLX also promotes to float32), producing k_pass and value in float32; mx.concatenate(k_pass[float32], k_rot[float16]) then promotes the whole key to float32 too, and mx.concatenate into the running KV cache carries that float32-ness forward every step. The cache is float32 from the very first token, despite MLAState.empty() declaring dtype=mx.float16 -- that declaration only affects the initial empty (0-length) placeholder, never a token actually written into the cache.",
+    "measurement": "Measured directly on real layer-3 weights at 1, 8, and 16 cached tokens (state.keys.dtype / state.values.dtype / .nbytes read after mx.eval, not assumed) -- consistently 122,880 bytes/token/layer at every step, not just asymptotically. This is a units/measurement correction, not a numerical-correctness bug: the attention math itself is unaffected, the cache is simply twice as expensive to hold as previously recorded.",
+    "evidence": "benchmark_results/mla_correctness_investigation_2026-07-27.json (question_2_cache_dtype), reproducible via k3_probe/investigate_mla_correctness.py. Root-cause formula bug (`MLA_BYTES_PER_TOKEN = 96 * (192 + 128) * 2` in k3_probe/analyze_attention_state.py, a hardcoded float16-bytes assumption instead of a runtime dtype/nbytes read) was left unmodified per instructions -- only this result file was corrected.",
+    "also_see": "benchmark_results/mla_latent_cache_2026-07-27.json carries the matching correction for the compressed-latent cache; the same rms_norm promotion also silently affects that cache (kv_low is float32; k_rot stays float16 -- a mixed-dtype cache, not uniformly float32).",
+    "new_section_added": "context_length_table_4k_to_128k_2026-07-27 below (not present in the original file) adds the eager-vs-latent comparison and the expert-cache headroom column requested alongside this correction; the original 'contexts' array (1 / 1,024 / 4,096 / 32,768 tokens) has been recomputed in place using the true 122,880 bytes/token/layer figure, with the original wrong values preserved under contexts_original_uncorrected for audit."
+  },
+  "layers": 93,
+  "kda_layers": 69,
+  "mla_layers": 24,
+  "kda_recurrent_bytes_per_layer": 6291456,
+  "kda_conv_bytes_per_layer": 442368,
+  "mla_kv_bytes_per_token_per_layer": 122880,
+  "mla_kv_bytes_per_token_per_layer_original_uncorrected": 61440,
+  "kda_fixed_bytes_all_layers": 464633856,
+  "mla_kv_bytes_per_token_all_layers": 2949120,
+  "mla_kv_bytes_per_token_all_layers_original_uncorrected": 1474560,
+  "contexts": [
+    {
+      "context_tokens": 1,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 2949120,
+      "total_bytes": 467582976,
+      "total_gib": 0.4354705810546875
+    },
+    {
+      "context_tokens": 1024,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 3019898880,
+      "total_bytes": 3484532736,
+      "total_gib": 3.2452239990234375
+    },
+    {
+      "context_tokens": 4096,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 12079595520,
+      "total_bytes": 12544229376,
+      "total_gib": 11.682723999023438
+    },
+    {
+      "context_tokens": 32768,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 96636764160,
+      "total_bytes": 97101398016,
+      "total_gib": 90.43272399902344
+    }
+  ],
+  "contexts_original_uncorrected": [
+    {
+      "context_tokens": 1,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 1474560,
+      "total_bytes": 466108416,
+      "total_gib": 0.4340972900390625
+    },
+    {
+      "context_tokens": 1024,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 1509949440,
+      "total_bytes": 1974583296,
+      "total_gib": 1.8389739990234375
+    },
+    {
+      "context_tokens": 4096,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 6039797760,
+      "total_bytes": 6504431616,
+      "total_gib": 6.0577239990234375
+    },
+    {
+      "context_tokens": 32768,
+      "kda_fixed_bytes": 464633856,
+      "mla_cache_bytes": 48318382080,
+      "total_bytes": 48783015936,
+      "total_gib": 45.43272399902344
+    }
+  ],
+  "context_length_table_4k_to_128k_2026-07-27": {
+    "note": "Added by the 2026-07-27 correction. eager = MLA KV cache reconstructed and stored per-token (mla.py's MLAState, actually float32 at runtime). latent = compressed MLA latent cache (mla_latent.py's MLALatentState: kv_low float32 + k_rot float16, also measured, see mla_latent_cache_2026-07-27.json). KDA fixed state (443.109375 MiB, already float32, unaffected by this bug) is held constant and added to both.",
+    "kda_fixed_mib": 443.109375,
+    "eager_bytes_per_token_per_layer": 122880,
+    "latent_bytes_per_token_per_layer": 2176,
+    "expert_cache_headroom_budget_gib": {
+      "formula": "128 GiB unified memory - 57 GiB (8-bit affine non-expert weights) - 24.06 GiB (one active packed expert route) = 46.94 GiB available for attention state + expert cache/prefetch before the machine is full",
+      "total_budget_gib": 128,
+      "minus_8bit_non_expert_weights_gib": 57,
+      "minus_active_route_gib": 24.06,
+      "remaining_before_attention_state_gib": 46.94
+    },
+    "contexts": [
+      {
+        "context_tokens": 4096,
+        "eager_cache_total_gib": 11.6827,
+        "latent_cache_total_gib": 0.6319,
+        "compression_ratio_total": 18.487,
+        "expert_cache_headroom_gib_if_eager": 35.2573,
+        "expert_cache_headroom_gib_if_latent": 46.3081
+      },
+      {
+        "context_tokens": 8192,
+        "eager_cache_total_gib": 22.9327,
+        "latent_cache_total_gib": 0.8312,
+        "compression_ratio_total": 27.5912,
+        "expert_cache_headroom_gib_if_eager": 24.0073,
+        "expert_cache_headroom_gib_if_latent": 46.1088
+      },
+      {
+        "context_tokens": 16384,
+        "eager_cache_total_gib": 45.4327,
+        "latent_cache_total_gib": 1.2296,
+        "compression_ratio_total": 36.9492,
+        "expert_cache_headroom_gib_if_eager": 1.5073,
+        "expert_cache_headroom_gib_if_latent": 45.7104
+      },
+      {
+        "context_tokens": 32768,
+        "eager_cache_total_gib": 90.4327,
+        "latent_cache_total_gib": 2.0265,
+        "compression_ratio_total": 44.6257,
+        "expert_cache_headroom_gib_if_eager": -43.4927,
+        "expert_cache_headroom_gib_if_latent": 44.9135
+      },
+      {
+        "context_tokens": 65536,
+        "eager_cache_total_gib": 180.4327,
+        "latent_cache_total_gib": 3.6202,
+        "compression_ratio_total": 49.8402,
+        "expert_cache_headroom_gib_if_eager": -133.4927,
+        "expert_cache_headroom_gib_if_latent": 43.3198
+      },
+      {
+        "context_tokens": 131072,
+        "eager_cache_total_gib": 360.4327,
+        "latent_cache_total_gib": 6.8077,
+        "compression_ratio_total": 52.9447,
+        "expert_cache_headroom_gib_if_eager": -313.4927,
+        "expert_cache_headroom_gib_if_latent": 40.1323
+      }
+    ],
+    "interpretation_not_measurement": "Under the corrected figures, eager (uncompressed) MLA caching alone leaves only 1.51 GiB of expert-cache headroom at 16K context tokens and goes negative (budget exceeded) by 32K, whereas latent (compressed) caching stays under about 6.9 GiB even at 128K context, leaving roughly 40 GiB of headroom for expert cache/prefetch at that length. This sharpens, not changes, the project's existing conclusion that MLA layers -- not KDA -- drive context-length memory growth, and it makes the case for the compressed-latent cache (mla_latent.py) stronger than previously recorded, since eager caching becomes infeasible at a shorter context than the original (understated) figures implied."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "k3.deltafin_metal_whole_moe_real_case.v1",
+  "source": "public Deltafin Metal bridge and MXFP4 kernel, compiled in an isolated /tmp workspace",
+  "case": "benchmark_cases/routed_experts/real_2026-07-28/token_00_id_163584_layer_33.json",
+  "hardware": "Apple Metal device",
+  "kernel_return_code": 0,
+  "kernel_wall_ms": 49.56987499463139,
+  "expert_span_alignment": "captured shard records began at offset 4400 mod 16384; bridge used its aligned staging path",
+  "max_abs_difference": 1.1920928955078125e-7,
+  "max_relative_difference": 2.341207334666251e-7,
+  "bit_exact": false,
+  "decision": "reject_lossless",
+  "reason": "whole-MoE Metal arithmetic does not reproduce the protected MLX reference bytes; no throughput promotion is allowed",
+  "notes": [
+    "This is an isolated real-weight arithmetic test, not a sustained-generation benchmark.",
+    "The staging path also does not test Deltafin's zero-copy advantage because the shard record is not page-aligned.",
+    "A future candidate would need an exact arithmetic implementation and a pooled aligned span ABI before any full-model timing."
+  ]
+}

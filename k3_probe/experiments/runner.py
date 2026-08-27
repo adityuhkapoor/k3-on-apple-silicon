@@ -202,11 +202,19 @@ def run_experiment(
             result["second_clean_session"] = second_clean_session
             result["decision"] = promotion_decision(result)
             variants.append(result)
-        valid = [v for v in variants if v.get("timing")]
+        # Never discard a valid configuration merely because a faster
+        # configuration was rejected by a gate.  Select only measured
+        # non-rejected variants; retain all variants in the report so the
+        # decision remains auditable.
+        valid = [
+            v for v in variants
+            if v.get("timing") and v.get("decision") != "Reject"
+        ]
         if valid:
             results.append(min(valid, key=lambda value: value["timing"]["median_ms"]))
         else:
-            results.append(variants[0])
+            measured = [v for v in variants if v.get("timing")]
+            results.append(measured[0] if measured else variants[0])
     metadata = environment_metadata(captured_checkpoint)
     metadata["captured_source_fingerprint"] = captured_source
     metadata["case_hashes"] = [case_hash(case) for case in cases]

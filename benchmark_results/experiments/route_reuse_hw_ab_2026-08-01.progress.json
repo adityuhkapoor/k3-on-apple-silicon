@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_hw_ab_2026-08-01",
+  "elapsed_seconds": 133.54811087499547,
+  "exit_code": 13,
+  "reason": "coordinator interrupted",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-01T22:19:42.698531+00:00"
+}

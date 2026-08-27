@@ -1,0 +1,879 @@
+{
+  "note": "Cold = fcntl F_NOCACHE per descriptor, measured strictly before any warm/cached read of the same bytes in this run; sudo -n purge was attempted first and required a password, so it was not used. See same_region_repeat_test for empirical validation that F_NOCACHE actually defeats the cache on this machine.",
+  "purge_attempt": {
+    "attempted": true,
+    "used": false,
+    "returncode": 1,
+    "stderr": "sudo: a password is required",
+    "note": "required a password; not supplied, falling back to F_NOCACHE"
+  },
+  "system_meta": {
+    "python": "3.9.6",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "cpu_count": 18,
+    "ram_gib": 128.0,
+    "kern_boottime": "{ sec = 1785228173, usec = 361938 } Tue Jul 28 04:42:53 2026",
+    "uptime": "6:06  up  1:24, 15 users, load averages: 2.50 2.73 2.77",
+    "vm_stat_before": {
+      "Pages free": "3386",
+      "Pages active": "3585341",
+      "Pages inactive": "3263599",
+      "Pages speculative": "320530",
+      "Pages throttled": "0",
+      "Pages wired down": "982206",
+      "Pages purgeable": "181",
+      "\"Translation faults\"": "167600170",
+      "Pages copy-on-write": "1031913",
+      "Pages zero filled": "411365555",
+      "Pages reactivated": "913793",
+      "Pages purged": "450453",
+      "File-backed pages": "2967641",
+      "Anonymous pages": "4201827",
+      "Pages stored in compressor": "696431",
+      "Pages occupied by compressor": "170705",
+      "Decompressions": "9870252",
+      "Compressions": "10969887",
+      "Pageins": "116763432",
+      "Pageouts": "10471",
+      "Swapins": "68843",
+      "Swapouts": "301424",
+      "Pages tagged": "72412",
+      "Pages tagged resident": "56415",
+      "Pages tagged compressed": "15997",
+      "Pages tag-storage": "262144",
+      "Pages tag-storage holding tags": "2950",
+      "Pages tag-storage free": "2479",
+      "Pages tag-storage non-tag pageable": "256704",
+      "Pages tag-storage non-tag wired": "11",
+      "Bytes of compressed tags": "2439872",
+      "Tagged compressions": "29916",
+      "Tagged decompressions": "11994"
+    }
+  },
+  "same_region_repeat_test": {
+    "probe_name": "expert_400",
+    "bytes": 17547264,
+    "cold_nocache_repeats_ms": [
+      2.297416999999996,
+      1.9382500000000302,
+      1.2780829999999854,
+      1.1727910000000064,
+      1.179500000000111,
+      1.2333330000000586
+    ],
+    "warm_default_repeats_ms": [
+      1.2935000000000585,
+      0.9435830000001921,
+      0.9512499999999591,
+      0.956083000000163,
+      0.9793750000000045,
+      0.9572499999999096
+    ],
+    "cold_flat": true,
+    "warm_speedup_after_first": 1.3529160125217559,
+    "interpretation": "F_NOCACHE repeats stay ~flat (device-speed) while default-cache repeats drop sharply after the first read => the page cache does serve a repeated same-expert read for free, and F_NOCACHE reliably bypasses it."
+  },
+  "patterns": {
+    "sequential_large": {
+      "spans": 40,
+      "total_bytes": 7971274752,
+      "concurrencies_requested": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "concurrencies_used": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "headroom_gib_at_start": 3.2154693603515625,
+      "prescreen": [
+        {
+          "name": "language_model.model.layers.0.mlp.down_proj.weight",
+          "bytes": 484442112,
+          "ms": 50.534041000000585,
+          "gib_s": 8.928078302702822
+        },
+        {
+          "name": "language_model.model.layers.0.mlp.gate_proj.weight",
+          "bytes": 484442112,
+          "ms": 40.95758399999916,
+          "gib_s": 11.015588102071872
+        },
+        {
+          "name": "language_model.model.layers.0.mlp.up_proj.weight",
+          "bytes": 484442112,
+          "ms": 41.94133300000047,
+          "gib_s": 10.757213534438568
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 18.299707999999804,
+          "gib_s": 8.965306987412136
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.955375000000437,
+          "gib_s": 10.970136155060986
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.981458999999475,
+          "gib_s": 10.951036210826045
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.236250000000062,
+          "gib_s": 10.767905488555211
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.103875000000322,
+          "gib_s": 10.862278719864705
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.782708000000255,
+          "gib_s": 11.098271033967332
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.887125000000445,
+          "gib_s": 11.020428726164058
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.73058299999952,
+          "gib_s": 11.137542892905552
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.696292,
+          "gib_s": 11.16353022925783
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.985208000000583,
+          "gib_s": 10.948296480101819
+        },
+        {
+          "name": "language_model.model.layers.14.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.31233299999979,
+          "gib_s": 10.714402566872224
+        },
+        {
+          "name": "language_model.model.layers.14.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.00791699999926,
+          "gib_s": 10.931730232783677
+        },
+        {
+          "name": "language_model.model.layers.14.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.229333999999817,
+          "gib_s": 10.772795448573259
+        },
+        {
+          "name": "language_model.model.layers.14.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.820540999999743,
+          "gib_s": 11.06994002445679
+        },
+        {
+          "name": "language_model.model.layers.14.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.1141250000002,
+          "gib_s": 10.854912209605109
+        },
+        {
+          "name": "language_model.model.layers.29.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.057915999999949,
+          "gib_s": 10.895432010644804
+        },
+        {
+          "name": "language_model.model.layers.29.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.979874999999865,
+          "gib_s": 10.952194193876883
+        },
+        {
+          "name": "language_model.model.layers.29.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.074124999999938,
+          "gib_s": 10.883716301941284
+        },
+        {
+          "name": "language_model.model.layers.29.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.25683300000047,
+          "gib_s": 10.753378502602406
+        },
+        {
+          "name": "language_model.model.layers.29.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.0581669999994,
+          "gib_s": 10.895250398007043
+        },
+        {
+          "name": "language_model.model.layers.44.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.167665999999969,
+          "gib_s": 10.816594985675472
+        },
+        {
+          "name": "language_model.model.layers.44.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.880124999999467,
+          "gib_s": 11.025613024084533
+        },
+        {
+          "name": "language_model.model.layers.44.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.988583000000055,
+          "gib_s": 10.945831237015494
+        },
+        {
+          "name": "language_model.model.layers.44.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 14.972625000000406,
+          "gib_s": 10.95749743281459
+        },
+        {
+          "name": "language_model.model.layers.44.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.047583999999503,
+          "gib_s": 10.902913052354812
+        },
+        {
+          "name": "language_model.model.layers.59.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 9.989874999999593,
+          "gib_s": 16.422878164141864
+        },
+        {
+          "name": "language_model.model.layers.59.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 10.274208000000229,
+          "gib_s": 15.968384132382402
+        },
+        {
+          "name": "language_model.model.layers.74.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.12745800000026,
+          "gib_s": 10.845344935017977
+        },
+        {
+          "name": "language_model.model.layers.74.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 50.922792000000605,
+          "gib_s": 3.2217891744819895
+        },
+        {
+          "name": "language_model.model.layers.74.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.870375000000436,
+          "gib_s": 10.337657427754259
+        },
+        {
+          "name": "language_model.model.layers.74.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.729540999999791,
+          "gib_s": 10.430215350848583
+        },
+        {
+          "name": "language_model.model.layers.74.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 15.203292000000701,
+          "gib_s": 10.79124836910272
+        },
+        {
+          "name": "language_model.model.layers.89.self_attn.g_proj.weight",
+          "bytes": 176160768,
+          "ms": 9.713583999999997,
+          "gib_s": 16.89000681931613
+        },
+        {
+          "name": "language_model.model.layers.89.self_attn.k_proj.weight",
+          "bytes": 176160768,
+          "ms": 10.331250000000125,
+          "gib_s": 15.880217785843728
+        },
+        {
+          "name": "language_model.model.layers.89.self_attn.o_proj.weight",
+          "bytes": 176160768,
+          "ms": 9.896207999999795,
+          "gib_s": 16.57831969578685
+        },
+        {
+          "name": "language_model.model.layers.89.self_attn.q_proj.weight",
+          "bytes": 176160768,
+          "ms": 9.95045899999969,
+          "gib_s": 16.487932868222977
+        },
+        {
+          "name": "language_model.model.layers.89.self_attn.v_proj.weight",
+          "bytes": 176160768,
+          "ms": 9.795332999999573,
+          "gib_s": 16.74904773528446
+        }
+      ],
+      "plausibility": {
+        "ceiling_gib_s": 6.0,
+        "n_total": 40,
+        "n_contaminated": 39,
+        "contaminated_names": [
+          "language_model.model.layers.0.mlp.down_proj.weight",
+          "language_model.model.layers.0.mlp.gate_proj.weight",
+          "language_model.model.layers.0.mlp.up_proj.weight",
+          "language_model.model.layers.0.self_attn.g_proj.weight",
+          "language_model.model.layers.0.self_attn.k_proj.weight",
+          "language_model.model.layers.0.self_attn.o_proj.weight",
+          "language_model.model.layers.0.self_attn.q_proj.weight",
+          "language_model.model.layers.0.self_attn.v_proj.weight",
+          "language_model.model.layers.1.self_attn.g_proj.weight",
+          "language_model.model.layers.1.self_attn.k_proj.weight",
+          "language_model.model.layers.1.self_attn.o_proj.weight",
+          "language_model.model.layers.1.self_attn.q_proj.weight",
+          "language_model.model.layers.1.self_attn.v_proj.weight",
+          "language_model.model.layers.14.self_attn.g_proj.weight",
+          "language_model.model.layers.14.self_attn.k_proj.weight",
+          "language_model.model.layers.14.self_attn.o_proj.weight",
+          "language_model.model.layers.14.self_attn.q_proj.weight",
+          "language_model.model.layers.14.self_attn.v_proj.weight",
+          "language_model.model.layers.29.self_attn.g_proj.weight",
+          "language_model.model.layers.29.self_attn.k_proj.weight",
+          "language_model.model.layers.29.self_attn.o_proj.weight",
+          "language_model.model.layers.29.self_attn.q_proj.weight",
+          "language_model.model.layers.29.self_attn.v_proj.weight",
+          "language_model.model.layers.44.self_attn.g_proj.weight",
+          "language_model.model.layers.44.self_attn.k_proj.weight",
+          "language_model.model.layers.44.self_attn.o_proj.weight",
+          "language_model.model.layers.44.self_attn.q_proj.weight",
+          "language_model.model.layers.44.self_attn.v_proj.weight",
+          "language_model.model.layers.59.self_attn.g_proj.weight",
+          "language_model.model.layers.59.self_attn.o_proj.weight",
+          "language_model.model.layers.74.self_attn.g_proj.weight",
+          "language_model.model.layers.74.self_attn.o_proj.weight",
+          "language_model.model.layers.74.self_attn.q_proj.weight",
+          "language_model.model.layers.74.self_attn.v_proj.weight",
+          "language_model.model.layers.89.self_attn.g_proj.weight",
+          "language_model.model.layers.89.self_attn.k_proj.weight",
+          "language_model.model.layers.89.self_attn.o_proj.weight",
+          "language_model.model.layers.89.self_attn.q_proj.weight",
+          "language_model.model.layers.89.self_attn.v_proj.weight"
+        ],
+        "trustworthy_cold_gib_s": 3.2217891744819895,
+        "raw_all_samples_gib_s": 10.683862891291056
+      },
+      "cold": [
+        {
+          "workers": 1,
+          "no_cache": true,
+          "bytes": 7971274752,
+          "iterations": 1,
+          "median_ms": 694.863665,
+          "min_ms": 694.863665,
+          "max_ms": 694.863665,
+          "samples_ms": [
+            694.863665
+          ],
+          "throughput_gib_s": 10.683862891291056,
+          "synthesized_from_prescreen": true
+        }
+      ],
+      "warm": []
+    },
+    "expert_scatter": {
+      "spans": 16,
+      "total_bytes": 280756224,
+      "concurrencies_requested": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "concurrencies_used": [
+        1,
+        2
+      ],
+      "headroom_gib_at_start": 1.5666046142578125,
+      "prescreen": [
+        {
+          "name": "expert_0",
+          "bytes": 17547264,
+          "ms": 2.115208999999396,
+          "gib_s": 7.726027586844688
+        },
+        {
+          "name": "expert_56",
+          "bytes": 17547264,
+          "ms": 1.6310419999996384,
+          "gib_s": 10.019461844600643
+        },
+        {
+          "name": "expert_112",
+          "bytes": 17547264,
+          "ms": 1.5711670000015943,
+          "gib_s": 10.401289669348273
+        },
+        {
+          "name": "expert_168",
+          "bytes": 17547264,
+          "ms": 1.615333000000163,
+          "gib_s": 10.116900407492356
+        },
+        {
+          "name": "expert_224",
+          "bytes": 17547264,
+          "ms": 1.6257499999987601,
+          "gib_s": 10.052076325357504
+        },
+        {
+          "name": "expert_280",
+          "bytes": 17547264,
+          "ms": 1.602584000000462,
+          "gib_s": 10.197383154912808
+        },
+        {
+          "name": "expert_336",
+          "bytes": 17547264,
+          "ms": 1.633166000001296,
+          "gib_s": 10.006431119631765
+        },
+        {
+          "name": "expert_392",
+          "bytes": 17547264,
+          "ms": 1.5974580000026606,
+          "gib_s": 10.230105008025427
+        },
+        {
+          "name": "expert_448",
+          "bytes": 17547264,
+          "ms": 1.5612919999981045,
+          "gib_s": 10.467076681336573
+        },
+        {
+          "name": "expert_504",
+          "bytes": 17547264,
+          "ms": 1.562416999998817,
+          "gib_s": 10.459539985771965
+        },
+        {
+          "name": "expert_560",
+          "bytes": 17547264,
+          "ms": 1.5337500000001114,
+          "gib_s": 10.655037056845192
+        },
+        {
+          "name": "expert_616",
+          "bytes": 17547264,
+          "ms": 1.530999999999949,
+          "gib_s": 10.674175758287422
+        },
+        {
+          "name": "expert_672",
+          "bytes": 17547264,
+          "ms": 1.5805839999991633,
+          "gib_s": 10.339319571719155
+        },
+        {
+          "name": "expert_728",
+          "bytes": 17547264,
+          "ms": 1.5396249999994893,
+          "gib_s": 10.614378881833511
+        },
+        {
+          "name": "expert_784",
+          "bytes": 17547264,
+          "ms": 1.5754160000014394,
+          "gib_s": 10.373236710762471
+        },
+        {
+          "name": "expert_840",
+          "bytes": 17547264,
+          "ms": 1.5584999999980198,
+          "gib_s": 10.485828094936325
+        }
+      ],
+      "plausibility": {
+        "ceiling_gib_s": 6.0,
+        "n_total": 16,
+        "n_contaminated": 16,
+        "contaminated_names": [
+          "expert_0",
+          "expert_56",
+          "expert_112",
+          "expert_168",
+          "expert_224",
+          "expert_280",
+          "expert_336",
+          "expert_392",
+          "expert_448",
+          "expert_504",
+          "expert_560",
+          "expert_616",
+          "expert_672",
+          "expert_728",
+          "expert_784",
+          "expert_840"
+        ],
+        "trustworthy_cold_gib_s": null,
+        "raw_all_samples_gib_s": 10.121221795193291
+      },
+      "cold": [
+        {
+          "workers": 1,
+          "no_cache": true,
+          "bytes": 280756224,
+          "iterations": 2,
+          "median_ms": 16.503645500000275,
+          "min_ms": 16.17116599999946,
+          "max_ms": 16.83612500000109,
+          "samples_ms": [
+            16.83612500000109,
+            16.17116599999946
+          ],
+          "throughput_gib_s": 15.84344558146233
+        }
+      ],
+      "warm": [
+        {
+          "workers": 1,
+          "no_cache": false,
+          "bytes": 280756224,
+          "iterations": 2,
+          "median_ms": 14.498958500000825,
+          "min_ms": 13.937874999999877,
+          "max_ms": 15.060042000001772,
+          "samples_ms": [
+            15.060042000001772,
+            13.937874999999877
+          ],
+          "throughput_gib_s": 18.034027021664013
+        },
+        {
+          "workers": 2,
+          "no_cache": false,
+          "bytes": 280756224,
+          "iterations": 2,
+          "median_ms": 16.442479500000218,
+          "min_ms": 15.821959000000163,
+          "max_ms": 17.063000000000272,
+          "samples_ms": [
+            15.821959000000163,
+            17.063000000000272
+          ],
+          "throughput_gib_s": 15.902383176150321
+        }
+      ]
+    },
+    "small_scattered": {
+      "spans": 26,
+      "total_bytes": 1462784,
+      "concurrencies_requested": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "concurrencies_used": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "headroom_gib_at_start": 8.011322021484375,
+      "prescreen": [
+        {
+          "name": "language_model.model.layers.0.input_layernorm.weight",
+          "bytes": 14336,
+          "ms": 0.23791699999975435,
+          "gib_s": 0.05611805978429992
+        },
+        {
+          "name": "language_model.model.layers.0.mlp_res_norm.weight",
+          "bytes": 14336,
+          "ms": 0.11149999999915394,
+          "gib_s": 0.11974386035685032
+        },
+        {
+          "name": "language_model.model.layers.0.mlp_res_proj.weight",
+          "bytes": 14336,
+          "ms": 0.10800000000088517,
+          "gib_s": 0.12362444842201918
+        },
+        {
+          "name": "language_model.model.layers.0.post_attention_layernorm.weight",
+          "bytes": 14336,
+          "ms": 0.08095800000162967,
+          "gib_s": 0.1649181109886452
+        },
+        {
+          "name": "language_model.model.layers.0.self_attention_res_norm.weight",
+          "bytes": 14336,
+          "ms": 0.06795799999892438,
+          "gib_s": 0.19646605888782517
+        },
+        {
+          "name": "language_model.model.layers.0.self_attention_res_proj.weight",
+          "bytes": 14336,
+          "ms": 0.10370799999748215,
+          "gib_s": 0.12874069917471795
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.A_log",
+          "bytes": 512,
+          "ms": 0.014499999998918156,
+          "gib_s": 0.0328853212578415
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.dt_bias",
+          "bytes": 49152,
+          "ms": 0.12687500000296836,
+          "gib_s": 0.3607989531935292
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.k_conv1d.weight",
+          "bytes": 196608,
+          "ms": 0.17062499999909164,
+          "gib_s": 1.0731456044013175
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.o_norm.weight",
+          "bytes": 512,
+          "ms": 0.10279200000340438,
+          "gib_s": 0.004638854757056313
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.q_conv1d.weight",
+          "bytes": 196608,
+          "ms": 0.1628340000010553,
+          "gib_s": 1.1244916218284469
+        },
+        {
+          "name": "language_model.model.layers.0.self_attn.v_conv1d.weight",
+          "bytes": 196608,
+          "ms": 0.14420799999825817,
+          "gib_s": 1.2697316983261098
+        },
+        {
+          "name": "language_model.model.layers.1.block_sparse_moe.gate.e_score_correction_bias",
+          "bytes": 3584,
+          "ms": 0.0182909999999481,
+          "gib_s": 0.18248647462857942
+        },
+        {
+          "name": "language_model.model.layers.1.block_sparse_moe.routed_expert_norm.weight",
+          "bytes": 7168,
+          "ms": 0.09500000000173259,
+          "gib_s": 0.07027073910233685
+        },
+        {
+          "name": "language_model.model.layers.1.input_layernorm.weight",
+          "bytes": 14336,
+          "ms": 0.11849999999924421,
+          "gib_s": 0.1126703833736089
+        },
+        {
+          "name": "language_model.model.layers.1.mlp_res_norm.weight",
+          "bytes": 14336,
+          "ms": 0.07195900000311894,
+          "gib_s": 0.1855423286747843
+        },
+        {
+          "name": "language_model.model.layers.1.mlp_res_proj.weight",
+          "bytes": 14336,
+          "ms": 0.06029200000057244,
+          "gib_s": 0.22144630182380307
+        },
+        {
+          "name": "language_model.model.layers.1.post_attention_layernorm.weight",
+          "bytes": 14336,
+          "ms": 0.1035840000014332,
+          "gib_s": 0.12889481415568782
+        },
+        {
+          "name": "language_model.model.layers.1.self_attention_res_norm.weight",
+          "bytes": 14336,
+          "ms": 0.07362500000240857,
+          "gib_s": 0.18134384284211505
+        },
+        {
+          "name": "language_model.model.layers.1.self_attention_res_proj.weight",
+          "bytes": 14336,
+          "ms": 0.09074999999825195,
+          "gib_s": 0.1471233105228064
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.A_log",
+          "bytes": 512,
+          "ms": 0.013207999998599007,
+          "gib_s": 0.0361021470513101
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.dt_bias",
+          "bytes": 49152,
+          "ms": 0.09429199999999582,
+          "gib_s": 0.4854745597452809
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.k_conv1d.weight",
+          "bytes": 196608,
+          "ms": 0.13208300000044915,
+          "gib_s": 1.386290959089189
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.o_norm.weight",
+          "bytes": 512,
+          "ms": 0.09070799999832957,
+          "gib_s": 0.00525683686347297
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.q_conv1d.weight",
+          "bytes": 196608,
+          "ms": 0.14854099999794812,
+          "gib_s": 1.2326931200983522
+        },
+        {
+          "name": "language_model.model.layers.1.self_attn.v_conv1d.weight",
+          "bytes": 196608,
+          "ms": 0.14412499999849615,
+          "gib_s": 1.270462922823317
+        }
+      ],
+      "plausibility": {
+        "ceiling_gib_s": 6.0,
+        "n_total": 26,
+        "n_contaminated": 0,
+        "contaminated_names": [],
+        "trustworthy_cold_gib_s": 0.5070370063882969,
+        "raw_all_samples_gib_s": 0.5070370063882969
+      },
+      "cold": [
+        {
+          "workers": 1,
+          "no_cache": true,
+          "bytes": 1462784,
+          "iterations": 5,
+          "median_ms": 5.623457999995196,
+          "min_ms": 2.5414589999996906,
+          "max_ms": 8.276291000001379,
+          "samples_ms": [
+            2.5414589999996906,
+            2.752624999999398,
+            5.719833000000563,
+            8.276291000001379,
+            5.623457999995196
+          ],
+          "throughput_gib_s": 0.24225730164384474
+        },
+        {
+          "workers": 2,
+          "no_cache": true,
+          "bytes": 1462784,
+          "iterations": 5,
+          "median_ms": 4.550917000003096,
+          "min_ms": 2.86404100000226,
+          "max_ms": 5.369542000003946,
+          "samples_ms": [
+            2.86404100000226,
+            4.604125000000181,
+            5.369542000003946,
+            4.502707999996858,
+            4.550917000003096
+          ],
+          "throughput_gib_s": 0.2993514847634886
+        }
+      ],
+      "warm": []
+    }
+  },
+  "eviction_search": {
+    "skipped": false,
+    "probe_name": "expert_400",
+    "baseline_warm_ms": 1.088457999998127,
+    "filler_cap_gib": 4.0,
+    "points": [
+      {
+        "cumulative_filler_gib": 0.5,
+        "probe_latency_ms": 1.6924159999973654,
+        "ratio_to_baseline": 1.5548748780387278
+      }
+    ],
+    "evicted_at_cumulative_filler_gib": null,
+    "aborted_low_memory": true,
+    "note": "eviction search capped at a fixed byte budget for safety (short bursts, brief pauses) rather than run until eviction is observed; if evicted_at_cumulative_filler_gib is null, eviction was not observed within the tested budget -- reported as a limit, not as 'no eviction occurs'. aborted_low_memory=true means it stopped early because free RAM dropped below 1 GiB mid-run."
+  },
+  "implied_token_time": {
+    "given_nonexpert_gib": 106.5,
+    "given_routed_expert_gib_per_token": 24.0,
+    "profile_implied_throughput_gib_s": {
+      "nonexpert_category_a": 2.0200782916280744,
+      "routed_expert_category_c": 4.740803446704129
+    },
+    "measured_cold_throughput_gib_s": {
+      "sequential_large_1reader": 10.683862891291056,
+      "sequential_large_8readers": 10.683862891291056,
+      "expert_scatter_1reader": 15.84344558146233,
+      "expert_scatter_8readers": 15.84344558146233,
+      "caveat": "These are raw F_NOCACHE numbers from this run's live memory environment (another agent's process was concurrently running full-depth inference with a 64 GiB weight-residency cache). Some samples may be contaminated -- see measured_cold_throughput_gib_s_trustworthy below for the plausibility-filtered figure."
+    },
+    "measured_cold_throughput_gib_s_trustworthy": {
+      "sequential_large_1reader_filtered": 3.2217891744819895,
+      "expert_scatter_1reader_filtered": 15.84344558146233,
+      "sequential_large_is_contaminated_fallback": false,
+      "expert_scatter_is_contaminated_fallback": true,
+      "contaminated_fallback_warning": "When *_is_contaminated_fallback is true, EVERY prescreen sample for that pattern exceeded the plausibility ceiling, so there was no clean sample to fall back to -- the number shown is the same cache-speed figure as the raw cold measurement, NOT a genuine cold-device measurement. Treat it as 'we could not measure this cleanly in this session', not as a real cold-throughput result.",
+      "method": "From the single-threaded prescreen pass (the very first touch of each span in this process). Any span whose implied throughput exceeded PLAUSIBLE_COLD_CEILING_GIB_S (6.0 GiB/s, well above Apple's published ~3 GiB/s sequential-read spec for this SSD) was flagged as pre-warmed by the other concurrently running process and excluded. See patterns.*.plausibility for the per-pattern contamination counts."
+    },
+    "measured_warm_throughput_gib_s": {
+      "sequential_large_8readers": null,
+      "expert_scatter_8readers": 15.902383176150321
+    },
+    "flattering_factor": {
+      "nonexpert_profile_vs_cold_1reader": 0.18907751926269475,
+      "nonexpert_profile_vs_cold_8readers": 0.18907751926269475,
+      "nonexpert_profile_vs_trustworthy_cold": 0.6270051149305478,
+      "routed_expert_profile_vs_cold_1reader": 0.2992280575792882,
+      "routed_expert_profile_vs_cold_8readers": 0.2992280575792882,
+      "routed_expert_profile_vs_trustworthy_cold": 0.2992280575792882,
+      "note": ">1 means the profile's implied throughput was FASTER than measured cold throughput at that concurrency, i.e. the profile was flattered by page-cache warmth by that factor; <=1 means cold reads were at least as fast as what the profile implied (no flattering, or the profile's runtime read pattern is less parallel than what we measured here). The *_vs_trustworthy_cold entries use the plausibility-filtered throughput and are the most defensible of these numbers given the concurrent-process confound in this run."
+    },
+    "token_time_floor_seconds": {
+      "cold_everything_1reader": 11.483126641854398,
+      "cold_everything_8readers": 11.483126641854398,
+      "cold_everything_trustworthy": null,
+      "resident_nonexpert_cold_experts_only_1reader": 1.5148220048851793,
+      "resident_nonexpert_cold_experts_only_8readers": 1.5148220048851793,
+      "resident_nonexpert_cold_experts_only_trustworthy": null,
+      "trustworthy_fields_null_because": "set to null instead of a number when the underlying pattern had zero uncontaminated samples this run (see measured_cold_throughput_gib_s_trustworthy.*_is_contaminated_fallback); the *_1reader / *_8readers variants are shown anyway for reference but are known to include cache-speed contamination from the concurrently running trace_routes.py process.",
+      "fully_warm_everything_8readers_reference_only": null,
+      "assumptions": "Floor = read time only (bytes/throughput), assuming reads for non-expert weights and routed experts are NOT overlapped with each other or with compute; a real pipelined runtime could hide some read time behind compute of the previous layer, so these are upper bounds on the read-imposed floor, not full token-time predictions. 106.5 GiB non-expert and 24 GiB routed-expert-per-token are given figures from prior working-set analysis, not re-derived here. '_trustworthy' variants use the plausibility-filtered single-threaded cold throughput and are the most defensible; '_8readers' variants show what parallel prefetch could achieve IF the 8-reader cold numbers are not themselves contaminated (see measured_cold_throughput_gib_s.caveat)."
+    }
+  },
+  "supplementary_prescreen_attempt": {
+    "purpose": "Attempted to widen the sample beyond n=1 clean sequential-large sample by prescreening 91 large-tensor candidates (20 shards) and 64 expert candidates.",
+    "outcome": "Aborted immediately by the memory guard (free RAM was 0.25 GiB, below the 0.8 GiB safety floor for this probe) before reading anything. Zero additional samples gathered.",
+    "free_gib_observed": [
+      0.2499,
+      0.2341,
+      0.2184
+    ],
+    "decision": "Stopped here rather than lower the safety floor or retry -- system free RAM was trending down across the whole session (93 GiB free before any work started, down to ~0.2 GiB by the end) due to the concurrently running trace_routes.py job, and the machine kernel-panicked once already today. Not worth the risk for more samples of a number we already have reasonable (if low-n) evidence for."
+  }
+}

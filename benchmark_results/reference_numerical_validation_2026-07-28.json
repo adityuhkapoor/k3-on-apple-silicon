@@ -1,0 +1,75 @@
+{
+  "date": "2026-07-28",
+  "method": {
+    "reference_import": "Reference top-level `from fla...` imports (CUDA/Triton) fail on this CPU-only macOS box. Extracted the 4 in-scope components verbatim from modeling_kimi_linear.py into standalone_reference.py (torch) and numpy_reference.py (numpy, used as the executed reference engine -- see numpy_reference.py docstring for why: pip install of CPU torch was network-throttled to ~15-20KB/s for this whole session and did not finish in time; all ops used are standard IEEE754 elementwise/linalg primitives with identical definitions in both frameworks).",
+    "weights": "Read directly from checkpoint shards via safetensor_reader.SafeTensorShard, no synthetic weights.",
+    "precision_protocol": "fp32-vs-fp32 isolates logic fidelity; native-fp16-vs-reference-fp32 isolates the dtype gap."
+  },
+  "results": {
+    "situ_activation": {
+      "component": "SiTU activation",
+      "inputs": "gate/up preactivations from REAL layer1.expert0 gate_proj/up_proj (MXFP4-decoded)",
+      "beta": 4.0,
+      "linear_beta": 25.0,
+      "fp32_vs_reference_fp32": {
+        "max_abs_error": 9.5367431640625e-07,
+        "relative_l2_error": 8.127269528534001e-08
+      },
+      "native_fp16_vs_reference_fp32": {
+        "max_abs_error": 0.013541221618652344,
+        "relative_l2_error": 0.0006454682813363625
+      },
+      "verdict": "matches (within float noise)"
+    },
+    "moe_router": {
+      "component": "MoE router (KimiMoEGate.forward / choose_experts)",
+      "inputs": "REAL layer1 gate.weight (896,7168) + e_score_correction_bias (896,), deterministic random hidden",
+      "top_k": 16,
+      "num_experts": 896,
+      "selected_expert_sets_identical": true,
+      "ours_only": [],
+      "ref_only": [],
+      "fp32_vs_reference_fp32_weight_error": {
+        "max_abs_error": 7.450580596923828e-09,
+        "relative_l2_error": 8.560050288454173e-08
+      },
+      "native_fp16_hidden_vs_reference_fp32_weight_error": {
+        "max_abs_error": 5.550682544708252e-07,
+        "relative_l2_error": 2.4392843770702953e-06
+      },
+      "verdict": "matches (within float noise)"
+    },
+    "attention_residual": {
+      "component": "Attention Residual (_apply_attn_res / apply_attention_residual)",
+      "inputs": "REAL layer1 self_attention_res_proj/norm weights, 3 synthetic residual blocks + prefix_sum",
+      "note": "our apply_attention_residual() returns float32 unconditionally (never casts back to the input dtype the way the reference's `.to(v.dtype)` does); this is dtype bookkeeping only -- the very next call in the pipeline (kda.rms_norm) upcasts to float32 again regardless, so it has zero effect on the computed value. Reported fp16 deltas below round our fp32 result down to fp16 afterward to make the comparison apples-to-apples.",
+      "fp32_vs_reference_fp32": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "relative_l2_error": 6.174686884469792e-08
+      },
+      "native_fp16_rounded_vs_reference_fp32": {
+        "max_abs_error": 0.0004038810729980469,
+        "relative_l2_error": 0.0002895511774769428
+      },
+      "native_fp16_rounded_vs_reference_fp16_roundtrip": {
+        "max_abs_error": 0.00024110078811645508,
+        "relative_l2_error": 0.00020563853044833436
+      },
+      "verdict": "matches (within float noise)"
+    },
+    "mla": {
+      "component": "MLA (mla_step vs KimiMLAAttention.forward + eager_attention_forward)",
+      "inputs": "REAL layer3 (0-indexed) MLA weights, 4 sequential synthetic tokens, NoPE (mla_use_nope=true, no rotary applied)",
+      "method": "Reference forward() computes non-causal (unmasked) attention over all T positions at once; we compare only the LAST position's output, for which 'attend to all T keys' is identical to causal attention (no future keys exist relative to the last position). Ours is run recurrently via mla_step() T times with a growing KV cache, exactly as in the live runtime.",
+      "fp32_vs_reference_fp32": {
+        "max_abs_error": 1.0728836059570312e-06,
+        "relative_l2_error": 2.6552416233945364e-06
+      },
+      "native_fp16_vs_reference_fp32": {
+        "max_abs_error": 0.00017023086547851562,
+        "relative_l2_error": 0.0005336249538844192
+      },
+      "verdict": "matches (within float noise)"
+    }
+  }
+}

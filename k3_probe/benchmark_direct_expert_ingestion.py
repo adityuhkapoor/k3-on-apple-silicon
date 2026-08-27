@@ -31,7 +31,7 @@ recurrent A/B with reset attention state and matched route" gate. That
 requires the Python integration contract (a switchable
 ``external_expert_ingestion`` path threaded through the warm server) which
 does not exist in this checkout -- see DIRECT_MLX_INGESTION_SPEC.md's
-"Python integration contract" and METHODOLOGY.md. ``--full-depth`` documents
+"Python integration contract" and HANDOFF.md. ``--full-depth`` documents
 this gap and exits rather than approximating it with something smaller.
 """
 

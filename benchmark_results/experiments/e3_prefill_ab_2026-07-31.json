@@ -1,0 +1,16 @@
+{
+  "schema": "k3fable.e3_prefill_ab.v1",
+  "status": "validated_exact",
+  "scope": "real prompt teacher-forced prefill; not autoregressive decode",
+  "exactness": {
+    "width_16": true,
+    "width_8": true,
+    "checks": ["predicted token", "logits sha256", "hidden sha256", "routes", "KDA state root", "MLA state root"]
+  },
+  "results": {
+    "width_16": {"production_median_ms": 78036.671646, "layer_major_median_ms": 28986.529376, "speedup": 2.692170237, "decision": "recommend_prefill_promotion"},
+    "width_8": {"production_median_ms": 35991.057355, "layer_major_median_ms": 17355.103459, "speedup": 2.073802524, "decision": "recommend_prefill_promotion"}
+  },
+  "raw_artifact": "$TMPDIR/k3-fable-empirical/artifacts/e3_prefill_ab_2026-07-31.json",
+  "production_default": false
+}

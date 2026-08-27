@@ -1,0 +1,2 @@
+=== running config: bf16_baseline (top_k=16 mla_latent=False float32_activation=False) ===
+[bf16_baseline] step=   1/64 token_in=163584 true_next=  1744 logp= -10.2908 top1=   220 top1_match=False step_ms=  79454.0 active_gib=0.45

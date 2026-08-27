@@ -1,18 +1,11 @@
-# Unpinned by default; tested as of 2026-07-28 under Python 3.12.13 with:
-# mlx==0.32.0, numpy==2.5.1, pytest==9.1.1, tiktoken==0.13.0,
-# safetensors==0.8.0, requests==2.34.2, huggingface_hub==1.25.1.
-# See METHODOLOGY.md, "Environment migration." For exact reproduction of
-# results recorded before that migration, use mlx==0.29.3 on Python 3.9 —
-# see the same section for why both are documented.
-#
-# Requires macOS on Apple Silicon (MLX's GPU backend is Metal-only) and
-# Python >=3.12 (required by the native extension in
-# native/external_expert_reader/).
-
+# Unpinned; tested as of 2026-07-28 under .venv312 (Python 3.12.13) with:
+# mlx 0.32.0, numpy 2.5.1, pytest 9.1.1, tiktoken 0.13.0, safetensors 0.8.0,
+# requests 2.34.2, huggingface_hub 1.25.1. See HANDOFF.md, "Environment
+# migration, July 28, 2026." Earlier results were produced under .venv
+# (Python 3.9.6, mlx 0.29.3) — see that same section for why both
+# environments are retained.
 mlx
 numpy
 pytest
 tiktoken
 safetensors
-requests
-huggingface_hub

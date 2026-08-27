@@ -84,7 +84,7 @@ Golden generation is a separate, explicit ceremony. The normal verifier has no
 `--update-goldens` capability.
 
 The verifier launches its own candidate worker/server. It never connects to a
-well-known shared socket such as `/tmp/k3_warm.sock`. The socket lives in a
+well-known shared socket such as `$TMPDIR/k3_warm.sock`. The socket lives in a
 fresh mode-0700 temporary directory, uses a random name, and performs a startup
 handshake containing the expected process ID, executable identity, source
 root, nonce, and oracle/candidate fingerprints. The verifier terminates that

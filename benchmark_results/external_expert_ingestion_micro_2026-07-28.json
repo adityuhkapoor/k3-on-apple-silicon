@@ -1,0 +1,504 @@
+{
+  "status": "complete",
+  "configuration": {
+    "experts": [
+      645,
+      109,
+      672,
+      682,
+      894,
+      743,
+      565,
+      427,
+      691,
+      553,
+      607,
+      366,
+      617,
+      647,
+      501,
+      806
+    ],
+    "workers": 16,
+    "warmup_pairs": 2,
+    "iterations": 10
+  },
+  "all_identical": true,
+  "rows": [
+    {
+      "pair": 2,
+      "order": [
+        "production",
+        "external"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 23.428958,
+        "first_compute_ms": 6.192834,
+        "total_ms": 29.621792000000003,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.247083,
+        "first_compute_ms": 4.790416,
+        "total_ms": 9.037499,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 48,
+          "frees": 32,
+          "bytes_read": 842268672,
+          "read_calls": 48,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 288,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 3,
+      "order": [
+        "external",
+        "production"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 22.976458,
+        "first_compute_ms": 6.659666,
+        "total_ms": 29.636124000000002,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.277459,
+        "first_compute_ms": 4.344334,
+        "total_ms": 8.621793,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 64,
+          "frees": 48,
+          "bytes_read": 1123024896,
+          "read_calls": 64,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 384,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 4,
+      "order": [
+        "production",
+        "external"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 23.7165,
+        "first_compute_ms": 6.157875,
+        "total_ms": 29.874375,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.1525,
+        "first_compute_ms": 4.656917,
+        "total_ms": 8.809417,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 80,
+          "frees": 64,
+          "bytes_read": 1403781120,
+          "read_calls": 80,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 480,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 5,
+      "order": [
+        "external",
+        "production"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 22.067291,
+        "first_compute_ms": 6.952833,
+        "total_ms": 29.020124000000003,
+        "active_gib": 0.2619495401158929,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.106292,
+        "first_compute_ms": 4.09575,
+        "total_ms": 8.202041999999999,
+        "active_gib": 0.2619953164830804,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 96,
+          "frees": 80,
+          "bytes_read": 1684537344,
+          "read_calls": 96,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 576,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 6,
+      "order": [
+        "production",
+        "external"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 23.482333,
+        "first_compute_ms": 6.110417,
+        "total_ms": 29.592750000000002,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.102208,
+        "first_compute_ms": 4.66525,
+        "total_ms": 8.767458000000001,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 112,
+          "frees": 96,
+          "bytes_read": 1965293568,
+          "read_calls": 112,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 672,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 7,
+      "order": [
+        "external",
+        "production"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 22.504292,
+        "first_compute_ms": 8.300958,
+        "total_ms": 30.80525,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.198208,
+        "first_compute_ms": 4.270458,
+        "total_ms": 8.468665999999999,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 128,
+          "frees": 112,
+          "bytes_read": 2246049792,
+          "read_calls": 128,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 768,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 8,
+      "order": [
+        "production",
+        "external"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 24.656208,
+        "first_compute_ms": 7.107542,
+        "total_ms": 31.763749999999998,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.325667,
+        "first_compute_ms": 4.839083,
+        "total_ms": 9.16475,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 144,
+          "frees": 128,
+          "bytes_read": 2526806016,
+          "read_calls": 144,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 864,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 9,
+      "order": [
+        "external",
+        "production"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 21.91225,
+        "first_compute_ms": 7.986959,
+        "total_ms": 29.899209,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.424417,
+        "first_compute_ms": 4.082209,
+        "total_ms": 8.506626,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 160,
+          "frees": 144,
+          "bytes_read": 2807562240,
+          "read_calls": 160,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 960,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 10,
+      "order": [
+        "production",
+        "external"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 24.767291,
+        "first_compute_ms": 6.204792,
+        "total_ms": 30.972083,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.473041,
+        "first_compute_ms": 4.934542,
+        "total_ms": 9.407583,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 176,
+          "frees": 160,
+          "bytes_read": 3088318464,
+          "read_calls": 176,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 1056,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    },
+    {
+      "pair": 11,
+      "order": [
+        "external",
+        "production"
+      ],
+      "production": {
+        "mode": "production",
+        "load_ms": 22.172208,
+        "first_compute_ms": 7.196375,
+        "total_ms": 29.368583,
+        "active_gib": 0.26191520784050226,
+        "external_stats": null
+      },
+      "external": {
+        "mode": "external",
+        "load_ms": 4.070542,
+        "first_compute_ms": 4.181667,
+        "total_ms": 8.252209,
+        "active_gib": 0.26191520784050226,
+        "external_stats": {
+          "expert_bytes": 17547264,
+          "allocations": 192,
+          "frees": 176,
+          "bytes_read": 3369074688,
+          "read_calls": 192,
+          "short_reads": 0,
+          "live_external_bytes": 280756224,
+          "peak_live_external_bytes": 280756224,
+          "zero_copy_arrays": 1152,
+          "copied_arrays": 0
+        }
+      },
+      "identical": true
+    }
+  ],
+  "production": {
+    "load_ms": {
+      "median_ms": 23.202708,
+      "mean_ms": 23.1683789,
+      "min_ms": 21.91225,
+      "max_ms": 24.767291,
+      "samples_ms": [
+        23.428958,
+        22.976458,
+        23.7165,
+        22.067291,
+        23.482333,
+        22.504292,
+        24.656208,
+        21.91225,
+        24.767291,
+        22.172208
+      ]
+    },
+    "first_compute_ms": {
+      "median_ms": 6.8062495,
+      "mean_ms": 6.8870251,
+      "min_ms": 6.110417,
+      "max_ms": 8.300958,
+      "samples_ms": [
+        6.192834,
+        6.659666,
+        6.157875,
+        6.952833,
+        6.110417,
+        8.300958,
+        7.107542,
+        7.986959,
+        6.204792,
+        7.196375
+      ]
+    },
+    "total_ms": {
+      "median_ms": 29.7552495,
+      "mean_ms": 30.055404,
+      "min_ms": 29.020124000000003,
+      "max_ms": 31.763749999999998,
+      "samples_ms": [
+        29.621792000000003,
+        29.636124000000002,
+        29.874375,
+        29.020124000000003,
+        29.592750000000002,
+        30.80525,
+        31.763749999999998,
+        29.899209,
+        30.972083,
+        29.368583
+      ]
+    }
+  },
+  "external": {
+    "load_ms": {
+      "median_ms": 4.2226455000000005,
+      "mean_ms": 4.2377417,
+      "min_ms": 4.070542,
+      "max_ms": 4.473041,
+      "samples_ms": [
+        4.247083,
+        4.277459,
+        4.1525,
+        4.106292,
+        4.102208,
+        4.198208,
+        4.325667,
+        4.424417,
+        4.473041,
+        4.070542
+      ]
+    },
+    "first_compute_ms": {
+      "median_ms": 4.5006255,
+      "mean_ms": 4.4860625999999995,
+      "min_ms": 4.082209,
+      "max_ms": 4.934542,
+      "samples_ms": [
+        4.790416,
+        4.344334,
+        4.656917,
+        4.09575,
+        4.66525,
+        4.270458,
+        4.839083,
+        4.082209,
+        4.934542,
+        4.181667
+      ]
+    },
+    "total_ms": {
+      "median_ms": 8.6946255,
+      "mean_ms": 8.723804300000001,
+      "min_ms": 8.202041999999999,
+      "max_ms": 9.407583,
+      "samples_ms": [
+        9.037499,
+        8.621793,
+        8.809417,
+        8.202041999999999,
+        8.767458000000001,
+        8.468665999999999,
+        9.16475,
+        8.506626,
+        9.407583,
+        8.252209
+      ]
+    }
+  },
+  "final_external_stats": {
+    "expert_bytes": 17547264,
+    "allocations": 192,
+    "frees": 192,
+    "bytes_read": 3369074688,
+    "read_calls": 192,
+    "short_reads": 0,
+    "live_external_bytes": 0,
+    "peak_live_external_bytes": 280756224,
+    "zero_copy_arrays": 1152,
+    "copied_arrays": 0
+  },
+  "speedup": 3.4222577499168882
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "k3.perfect_draft_stage_profile.v1",
+  "scope": "one diagnostic pass; stage timers may overlap and are not attribution barriers",
+  "tokens": [
+    163584,
+    220,
+    41325,
+    378,
+    375,
+    4068,
+    59,
+    136129
+  ],
+  "baseline": {
+    "wall_ms": 31985.7787060173,
+    "tokens_per_second": 0.25011115325746336,
+    "stages_ms": {
+      "nonexpert_load_ms": 1.2401487620081753,
+      "attention_ms": 258.3621136873262,
+      "router_ms": 13949.027820810443,
+      "expert_load_ms": 9387.666498339968,
+      "moe_compute_ms": 6005.628777173115
+    },
+    "known_stage_sum_ms": 29601.92535877286,
+    "unattributed_ms": 2383.8533472444396,
+    "stage_wall_fractions": {
+      "nonexpert_load_ms": 3.877187963458502e-05,
+      "attention_ms": 0.008077405776546627,
+      "router_ms": 0.43610092938541756,
+      "expert_load_ms": 0.29349501178703274,
+      "moe_compute_ms": 0.18775934243687215
+    }
+  },
+  "layer_major": {
+    "wall_ms": 16240.581916994415,
+    "tokens_per_second": 0.49259318667816127,
+    "stages_ms": {
+      "nonexpert_load_ms": 1.0230122861685231,
+      "attention_ms": 83.32707815861795,
+      "router_ms": 4561.143052851548,
+      "expert_load_ms": 9481.372418056708,
+      "moe_compute_ms": 1838.7078007654054
+    },
+    "known_stage_sum_ms": 15965.573362118448,
+    "unattributed_ms": 275.0085548759671,
+    "stage_wall_fractions": {
+      "nonexpert_load_ms": 6.299111025683298e-05,
+      "attention_ms": 0.005130793870841728,
+      "router_ms": 0.28084849891238767,
+      "expert_load_ms": 0.5838074316866221,
+      "moe_compute_ms": 0.11321686686862809
+    }
+  },
+  "exactness": {
+    "kda_state_root_exact": true,
+    "mla_state_root_exact": true
+  }
+}

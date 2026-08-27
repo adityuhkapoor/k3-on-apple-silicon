@@ -1,0 +1,392 @@
+{
+  "note": "Integrated validation of mla_latent.mla_latent_absorbed_step wired behind benchmark_multilayer.run_layer's use_mla_latent flag, exercised via trace_routes.run_autoregressive_trace's genuine multi-token autoregressive path (state threaded across steps), NOT independent single-token calls. Both passes share one ResidentWeightCache within this single process (8-bit affine, group_size=64), so only the first pass pays the cold disk-load+quantize cost.",
+  "num_tokens": 8,
+  "start_token_id": 163584,
+  "last_layer_executed": 92,
+  "total_layers": 93,
+  "top_k": 16,
+  "max_resident_gib": 70.0,
+  "eager_trace_wall_time_s": 152.4466123330003,
+  "latent_trace_wall_time_s": 71.23194487500041,
+  "eager_aborted": false,
+  "latent_aborted": false,
+  "resident_cache_stats": {
+    "quantized_tensors": 1160,
+    "plain_tensors": 1205,
+    "hits": 35475,
+    "misses": 1300,
+    "quantize_ms_total": 3722.3631049619144,
+    "bytes_resident": 59632702464
+  },
+  "resident_cache_bytes_resident_gib": 55.53728199005127,
+  "first_divergence_step_top1": null,
+  "step_by_step": [
+    {
+      "step": 0,
+      "token_id_in": 163584,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        220,
+        25,
+        12,
+        378,
+        382
+      ],
+      "latent_top5": [
+        220,
+        25,
+        12,
+        378,
+        382
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 94697.55070899919,
+      "latent_wall_time_ms": 10041.754125000807,
+      "eager_mla_cache_bytes_total": 2949120,
+      "latent_mla_cache_bytes_total": 27648,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 1,
+      "token_id_in": 220,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        41325,
+        100317,
+        2408,
+        2662,
+        697
+      ],
+      "latent_top5": [
+        41325,
+        100317,
+        2408,
+        2662,
+        697
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 7309.022790999734,
+      "latent_wall_time_ms": 9382.583791999423,
+      "eager_mla_cache_bytes_total": 5898240,
+      "latent_mla_cache_bytes_total": 55296,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 2,
+      "token_id_in": 41325,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        378,
+        330,
+        4779,
+        3301,
+        16
+      ],
+      "latent_top5": [
+        378,
+        330,
+        4779,
+        3301,
+        16
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 8287.787916000525,
+      "latent_wall_time_ms": 9384.735499999806,
+      "eager_mla_cache_bytes_total": 8847360,
+      "latent_mla_cache_bytes_total": 82944,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 3,
+      "token_id_in": 378,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        375,
+        68891,
+        4068,
+        779,
+        2717
+      ],
+      "latent_top5": [
+        375,
+        68891,
+        4068,
+        779,
+        2717
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [
+        3
+      ],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 8026.697541999965,
+      "latent_wall_time_ms": 8251.774541999112,
+      "eager_mla_cache_bytes_total": 11796480,
+      "latent_mla_cache_bytes_total": 110592,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 4,
+      "token_id_in": 375,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        4068,
+        54655,
+        26449,
+        32399,
+        84315
+      ],
+      "latent_top5": [
+        4068,
+        54655,
+        26449,
+        32399,
+        84315
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [
+        28,
+        29,
+        33
+      ],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 8629.990624998754,
+      "latent_wall_time_ms": 8659.559333000288,
+      "eager_mla_cache_bytes_total": 14745600,
+      "latent_mla_cache_bytes_total": 138240,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 5,
+      "token_id_in": 4068,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        59,
+        10235,
+        84315,
+        90,
+        384
+      ],
+      "latent_top5": [
+        59,
+        10235,
+        84315,
+        90,
+        384
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [
+        42,
+        43,
+        65,
+        79,
+        80,
+        83,
+        88,
+        90,
+        91
+      ],
+      "top1_expert_mismatch_layers": [
+        69,
+        79
+      ],
+      "eager_wall_time_ms": 8590.044417000172,
+      "latent_wall_time_ms": 8663.285541999358,
+      "eager_mla_cache_bytes_total": 17694720,
+      "latent_mla_cache_bytes_total": 165888,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 6,
+      "token_id_in": 59,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        136129,
+        23115,
+        85,
+        13119,
+        85579
+      ],
+      "latent_top5": [
+        136129,
+        23115,
+        85,
+        13119,
+        85579
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [
+        34,
+        40,
+        44,
+        46,
+        48,
+        49,
+        60,
+        62,
+        65,
+        66,
+        67,
+        69,
+        76,
+        80
+      ],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 8542.446041001313,
+      "latent_wall_time_ms": 8355.587416999697,
+      "eager_mla_cache_bytes_total": 20643840,
+      "latent_mla_cache_bytes_total": 193536,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    },
+    {
+      "step": 7,
+      "token_id_in": 136129,
+      "same_input_token_as_eager": true,
+      "eager_top5": [
+        39793,
+        401,
+        457,
+        642,
+        459
+      ],
+      "latent_top5": [
+        39793,
+        401,
+        457,
+        642,
+        459
+      ],
+      "top1_match": true,
+      "top5_match": true,
+      "layers_compared": 92,
+      "expert_set_divergent_layers": [
+        70
+      ],
+      "top1_expert_mismatch_layers": [],
+      "eager_wall_time_ms": 8362.768332999622,
+      "latent_wall_time_ms": 8492.365415999302,
+      "eager_mla_cache_bytes_total": 23592960,
+      "latent_mla_cache_bytes_total": 221184,
+      "eager_mla_layers_with_state": 24,
+      "latent_mla_layers_with_state": 24,
+      "eager_bytes_per_token_per_layer": 122880.0,
+      "latent_bytes_per_token_per_layer": 1152.0,
+      "compression_ratio_this_step": 106.66666666666667
+    }
+  ],
+  "steady_state_wall_time_ms": {
+    "note": "excludes step 0 (cold-load for eager; one-time Metal dispatch/compile spike expected for latent's new code path)",
+    "eager_steps": [
+      7309.022790999734,
+      8287.787916000525,
+      8026.697541999965,
+      8629.990624998754,
+      8590.044417000172,
+      8542.446041001313,
+      8362.768332999622
+    ],
+    "latent_steps": [
+      9382.583791999423,
+      9384.735499999806,
+      8251.774541999112,
+      8659.559333000288,
+      8663.285541999358,
+      8355.587416999697,
+      8492.365415999302
+    ],
+    "eager_mean_ms": 8249.82252357144,
+    "latent_mean_ms": 8741.41307742814
+  },
+  "final_step_measured_bytes": {
+    "step": 7,
+    "tokens_accumulated": 8,
+    "eager_bytes_per_token_per_layer": 122880.0,
+    "latent_bytes_per_token_per_layer": 1152.0,
+    "measured_compression_ratio": 106.66666666666667
+  },
+  "prior_8bit_quirk_cross_check": {
+    "source_file": "$REPO_ROOT/benchmark_results/quantized_matmul_direct_2026-07-28.json",
+    "unpatched_ground_truth_top5": [
+      220,
+      25,
+      12,
+      382,
+      378
+    ],
+    "recorded_resident_eager_top5": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ],
+    "recorded_top1_matches_all_layers": true,
+    "recorded_top5_exact_match": false,
+    "this_run_eager_step0_top5": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ],
+    "this_run_latent_step0_top5": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ],
+    "eager_step0_matches_recorded_resident_top5": true,
+    "latent_step0_matches_recorded_resident_top5": true,
+    "quirk_present_in_eager_this_run": true,
+    "quirk_present_in_latent_this_run": true
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "note": "Parallel-environment comparison: .venv (Python 3.9.6, MLX 0.29.3, untouched) vs .venv312 (Python 3.12.13, MLX 0.32.0, newly built). .venv was not modified, deleted, or reinstalled at any point.",
+  "environments": {
+    "old": {
+      "venv": ".venv",
+      "python_version": "3.9.6",
+      "mlx_version": "0.29.3"
+    },
+    "new": {
+      "venv": ".venv312",
+      "python_version": "3.12.13",
+      "mlx_version": "0.32.0",
+      "installed_packages": {
+        "mlx": "0.32.0",
+        "mlx-metal": "0.32.0",
+        "numpy": "2.5.1",
+        "pytest": "9.1.1",
+        "tiktoken": "0.13.0",
+        "safetensors": "0.8.0",
+        "requests": "2.34.2",
+        "huggingface_hub": "1.25.1"
+      }
+    }
+  },
+  "test_suite": {
+    "command": "PYTHONPATH=k3_probe .venv312/bin/pytest -q k3_probe/tests",
+    "result": "35 passed in 1.84s",
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "matches_old_env_pass_count": true,
+    "test_quantized_matmul_dtype_note": "This file was written to assert ONLY the correct dtype paths (mxfp4+bfloat16, mxfp4+float32, affine8+float16) and deliberately does not assert that mxfp4+float16 is broken. It passed cleanly under MLX 0.32.0, consistent with the mxfp4/float16 bug being fixed upstream in 0.29.4 -- no test modification was needed."
+  },
+  "mxfp4_float16_bug_repro": {
+    "script": "mlx_mxfp4_repro.py (mx.quantize/mx.quantized_matmul mode=mxfp4, group_size=32, bits=4, comparing float32/bfloat16/float16 activations against the float32 baseline)",
+    "old_env_0.29.3": {
+      "mode_mxfp4_float16_rel_L2": 1.561588,
+      "verdict": "WRONG (uncorrelated output, matches known bug)",
+      "mode_mxfp4_bfloat16_rel_L2": 0.002344,
+      "mode_affine_float16_rel_L2": 0.000236
+    },
+    "new_env_0.32.0": {
+      "mode_mxfp4_float16_rel_L2": 0.000316,
+      "verdict": "CORRECT (bug fixed)",
+      "mode_mxfp4_bfloat16_rel_L2": 0.002426,
+      "mode_affine_float16_rel_L2": 0.000236
+    },
+    "conclusion": "Confirmed: mx.quantized_matmul(mode='mxfp4') with float16 activations was badly wrong under 0.29.3 (rel_L2 ~1.56, i.e. ~100% relative error) and is now correct under 0.32.0 (rel_L2 ~0.0003, same order as the other dtype/mode combinations). This matches the documented 0.29.4 fix."
+  },
+  "resident_weights_benchmark": {
+    "command": "PYTHONPATH=k3_probe <venv>/bin/python k3_probe/resident_weights.py --json <out>.json",
+    "settings": {"max_resident_gib_ceiling": 70.0, "quantize_bits": 8, "quantize_group_size": 64, "quantize_mode": "affine", "token_id": 163584},
+    "old_env_0.29.3": {
+      "source_file": "benchmark_results/resident_weights_2026-07-28.json",
+      "pass0_unpatched_baseline_wall_s": 65.934,
+      "first_token_wall_s": 83.518,
+      "second_token_wall_s": 15.980,
+      "first_token_active_memory_gib": 55.541,
+      "first_token_peak_memory_gib": 62.103,
+      "speedup_first_over_second": 5.226
+    },
+    "new_env_0.32.0": {
+      "source_file": "benchmark_results/resident_weights_venv312_2026-07-28.json",
+      "pass0_unpatched_baseline_wall_s": 70.966,
+      "first_token_wall_s": 83.466,
+      "second_token_wall_s": 15.303,
+      "first_token_active_memory_gib": 55.541,
+      "first_token_peak_memory_gib": 62.103,
+      "speedup_first_over_second": 5.454
+    },
+    "delta_new_minus_old": {
+      "pass0_baseline_wall_s": 5.032,
+      "first_token_wall_s": -0.052,
+      "second_token_wall_s": -0.677,
+      "first_token_active_memory_gib": 0.0,
+      "first_token_peak_memory_gib": 0.0
+    },
+    "verdict": "NOT MEANINGFULLY FASTER. First-token wall time is effectively identical (83.47s vs 83.52s, -0.06%), which makes sense since that pass is SSD-read-bound, not MLX-compute-bound. Second-token (steady-state, cache-hit) time is about 4.2% faster (15.30s vs 15.98s), which is within the kind of run-to-run noise seen elsewhere in this repo's benchmarks and should not be read as a confirmed MLX speedup without repeat runs. The unpatched pass0 ground-truth pass was actually ~7.6% SLOWER in the new env (70.97s vs 65.93s), most likely OS disk-cache warmth variance since the script itself documents pass0's wall time is not a reported metric. Peak and resident memory are byte-for-byte identical between environments (62.103 GiB peak, 55.537 GiB resident). Net: this upgrade buys correctness (the mxfp4 fix) but does not deliver a measurable speedup for this non-expert-weight-residency workload on this machine."
+  },
+  "correctness_vs_recorded_baseline": {
+    "reference_file": "benchmark_results/first_token_full_depth_2026-07-27.json",
+    "reference_top5_token_ids_in_order": [220, 25, 12, 382, 378],
+    "old_env_resident_first_token_top5_in_order": [220, 25, 12, 378, 382],
+    "new_env_resident_first_token_top5_in_order": [220, 25, 12, 378, 382],
+    "top5_as_a_set_matches": true,
+    "top5_exact_order_matches": false,
+    "note": "Both environments produce the IDENTICAL top-5 set and order (220, 25, 12, 378, 382) under 8-bit quantized residency, and both differ from the full-precision recorded 2026-07-27 baseline only in the order of ranks 4/5 (tokens 382 '\\n\\n' and 378 '，'), which are near-tied logits (7.316/6.528/5.756/5.264/5.239 in the recorded baseline -- ranks 4 and 5 are only 0.025 logits apart). This is a pre-existing quantization artifact unrelated to the MLX upgrade: it was already present in the old venv's 0.29.3 run and is reproduced bit-for-bit in the new venv's 0.32.0 run. final_hidden_l2 is bit-identical across both environments (275.2345886230469), and both differ from the recorded full-precision baseline (275.3790588378906) by the same relative diff (0.0005246). No regression."
+  },
+  "surprises_or_issues": [
+    "No test modifications, code changes, or environment breakage were needed anywhere in this exercise.",
+    "mlx wheel for Python 3.12 on this machine installed as macosx_26_0_arm64 (i.e. built against a newer macOS SDK tag) but ran without issue.",
+    "The resident-weights benchmark's own memory ceiling (--max-resident-gib, default 70) was never in danger of being hit: active/peak memory came out byte-for-byte identical to the old-env run (55.541 / 62.103 GiB), well under the 70 GiB ceiling. No abort, no near-miss.",
+    "Machine remained stable throughout (no kernel panic); only one heavy job (the resident_weights run) was run at a time, immediately after tests and the lightweight mxfp4 repro."
+  ]
+}

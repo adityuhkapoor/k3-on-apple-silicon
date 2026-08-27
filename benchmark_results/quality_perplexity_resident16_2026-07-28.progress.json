@@ -1,0 +1,152 @@
+{
+  "config": "resident_8bit",
+  "step": 16,
+  "total_steps": 16,
+  "timestamp": "2026-07-28T17:04:53",
+  "positions_so_far": [
+    {
+      "position": 1,
+      "token_id_in": 163584,
+      "true_next_token_id": 1744,
+      "logprob_true_next": -10.293995389120745,
+      "top1_predicted_token_id": 220,
+      "step_wall_ms": 121697.02774999314,
+      "active_memory_gib": 55.98730516433716
+    },
+    {
+      "position": 2,
+      "token_id_in": 1744,
+      "true_next_token_id": 387,
+      "logprob_true_next": -1.1638437516905853,
+      "top1_predicted_token_id": 387,
+      "step_wall_ms": 10737.133583999821,
+      "active_memory_gib": 55.98970079421997
+    },
+    {
+      "position": 3,
+      "token_id_in": 387,
+      "true_next_token_id": 261,
+      "logprob_true_next": -2.24738907058423,
+      "top1_predicted_token_id": 261,
+      "step_wall_ms": 7476.103417000559,
+      "active_memory_gib": 55.99258470535278
+    },
+    {
+      "position": 4,
+      "token_id_in": 261,
+      "true_next_token_id": 13778,
+      "logprob_true_next": -4.899760809429104,
+      "top1_predicted_token_id": 5317,
+      "step_wall_ms": 3233.477917005075,
+      "active_memory_gib": 55.99514818191528
+    },
+    {
+      "position": 5,
+      "token_id_in": 13778,
+      "true_next_token_id": 104491,
+      "logprob_true_next": -0.17566934375642163,
+      "top1_predicted_token_id": 104491,
+      "step_wall_ms": 4489.501083000505,
+      "active_memory_gib": 55.997971057891846
+    },
+    {
+      "position": 6,
+      "token_id_in": 104491,
+      "true_next_token_id": 48303,
+      "logprob_true_next": -0.039508752133734504,
+      "top1_predicted_token_id": 48303,
+      "step_wall_ms": 5100.3982499969425,
+      "active_memory_gib": 56.00051927566528
+    },
+    {
+      "position": 7,
+      "token_id_in": 48303,
+      "true_next_token_id": 11,
+      "logprob_true_next": -1.734650188649276,
+      "top1_predicted_token_id": 473,
+      "step_wall_ms": 3497.508332999132,
+      "active_memory_gib": 56.00343370437622
+    },
+    {
+      "position": 8,
+      "token_id_in": 11,
+      "true_next_token_id": 473,
+      "logprob_true_next": -0.062173872534678765,
+      "top1_predicted_token_id": 473,
+      "step_wall_ms": 3419.697208002617,
+      "active_memory_gib": 56.00599718093872
+    },
+    {
+      "position": 9,
+      "token_id_in": 473,
+      "true_next_token_id": 261,
+      "logprob_true_next": -0.29949187989069515,
+      "top1_predicted_token_id": 261,
+      "step_wall_ms": 3496.2114170048153,
+      "active_memory_gib": 56.00894212722778
+    },
+    {
+      "position": 10,
+      "token_id_in": 261,
+      "true_next_token_id": 4837,
+      "logprob_true_next": -0.7131159921646351,
+      "top1_predicted_token_id": 4837,
+      "step_wall_ms": 3574.393166003574,
+      "active_memory_gib": 56.01150560379028
+    },
+    {
+      "position": 11,
+      "token_id_in": 4837,
+      "true_next_token_id": 1159,
+      "logprob_true_next": -0.34477328894492487,
+      "top1_predicted_token_id": 1159,
+      "step_wall_ms": 11702.924292003445,
+      "active_memory_gib": 56.01442003250122
+    },
+    {
+      "position": 12,
+      "token_id_in": 1159,
+      "true_next_token_id": 306,
+      "logprob_true_next": -0.036198945345471856,
+      "top1_predicted_token_id": 306,
+      "step_wall_ms": 6309.285457995429,
+      "active_memory_gib": 56.01698350906372
+    },
+    {
+      "position": 13,
+      "token_id_in": 306,
+      "true_next_token_id": 35434,
+      "logprob_true_next": -0.011696866690687813,
+      "top1_predicted_token_id": 35434,
+      "step_wall_ms": 3703.1164590007393,
+      "active_memory_gib": 56.01991319656372
+    },
+    {
+      "position": 14,
+      "token_id_in": 35434,
+      "true_next_token_id": 318,
+      "logprob_true_next": -0.014721875321608735,
+      "top1_predicted_token_id": 318,
+      "step_wall_ms": 3850.27445799642,
+      "active_memory_gib": 56.02247667312622
+    },
+    {
+      "position": 15,
+      "token_id_in": 318,
+      "true_next_token_id": 261,
+      "logprob_true_next": -0.025829126448467576,
+      "top1_predicted_token_id": 261,
+      "step_wall_ms": 3870.375416998286,
+      "active_memory_gib": 56.02540636062622
+    },
+    {
+      "position": 16,
+      "token_id_in": 261,
+      "true_next_token_id": 2206,
+      "logprob_true_next": -0.06998263001115745,
+      "top1_predicted_token_id": 2206,
+      "step_wall_ms": 3549.1180829994846,
+      "active_memory_gib": 56.02796983718872
+    }
+  ]
+}

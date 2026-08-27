@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_screen8_postreboot_v2",
+  "elapsed_seconds": 242.00203674999997,
+  "exit_code": 14,
+  "reason": "candidate JSON unavailable or malformed: [Errno 2] No such file or directory: '/var/folders/xd/n_wxwpd55hz5gqhxyfsrfhpw0000gn/T/k3-bench-route_reuse_screen8_postreboot_v2-eh6oa5i0/candidate.json'",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-02T00:05:31.833389+00:00"
+}

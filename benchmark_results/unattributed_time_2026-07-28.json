@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "note": "Measure the shard-cache fix's effect on the steady-state token's\nz_unattributed_ms bucket, before vs after, in ONE process session.\n\nBACKGROUND: token_breakdown_7s_2026-07-28.json (profile_steady_state.py)\nmeasured 682.00ms (10.9%) of the steady-state token's 6266.45ms wall time as\n\"z_unattributed_ms\" -- time inside the wall clock that no category timer\ncovers. Root cause found: `benchmark_multilayer.run_layer`, `benchmark_\ntoken_window.run_layer0`/`load_embedding`, and `generate_token.\napply_exit_path` each called `SafeTensorShard(path)` fresh on every call --\nonce per layer per token -- and SafeTensorShard.__init__ opens the file and\nJSON-parses its header (~5,400 tensor entries for a typical MoE-layer shard:\n~256 experts x several tensors each). That parse costs ~5.3ms EVEN FULLY\nOS-page-cache warm (pure CPU-bound JSON-parse + TensorInfo/dict-construction\ncost, confirmed by repeatedly constructing the same shard in a loop) --\n92 MoE layers x ~5.3ms = ~488ms, all of it spent BEFORE each function's own\n`load_started = time.perf_counter()` timer starts, so none of it was ever\nattributed to any category. The fix: safetensor_reader.get_shard(path)\nmemoizes SafeTensorShard by path so each of the ~96 shard files is opened\nand parsed at most once per process (see safetensor_reader.py's module\ndocstring above get_shard for the full rationale). This changes only WHEN\nthe header is parsed -- reads still go through read_raw/read_raw_region at\nidentical offsets -- so it has no numerical effect.\n\nMETHOD (one process, so OS-page-cache and resident-weight-cache warmth are\nidentical for the before/after comparison):\n  1. Token 1 (BOS) cold pass with the REAL (fixed) code: populates the\n     resident weight cache AND the real shard cache. Not a timed metric.\n  2. token_s = token 1's predicted top-1 token (a genuine autoregressive\n     continuation, same choice profile_steady_state.py makes).\n  3. Pass BEFORE: monkeypatch benchmark_multilayer.get_shard / benchmark_\n     token_window.get_shard / generate_token.get_shard to bypass the cache\n     (construct a fresh SafeTensorShard every call, reproducing the\n     ORIGINAL pre-fix behavior exactly) and run token_s through the full\n     93-layer + exit path once, uninstrumented. This does NOT touch the\n     real _SHARD_CACHE, so it doesn't spoil the after-pass measurement.\n  4. Restore the real (memoized) get_shard and run token_s again,\n     uninstrumented -- this is the AFTER number, on equal OS-page-cache\n     footing with BEFORE (both ran after token 1's cold pass touched every\n     shard's bytes already).\n  5. Run one INSTRUMENTED pass (profile_steady_state.run_full_pass_\n     instrumented, which now also goes through the fixed get_shard) to get\n     the updated categorized breakdown / z_unattributed_ms for the AFTER\n     state.\n  6. Numerical check: final_hidden_l2 and top-5 token ids must be identical\n     across BEFORE, AFTER-uninstrumented, and AFTER-instrumented, and must\n     match the previously recorded reference values.\n",
+  "max_resident_gib_ceiling": 70.0,
+  "token1_cold": {
+    "token_id": 163584,
+    "wall_time_ms": 100701.54033400104,
+    "predicted_next_token_id": 220,
+    "top5_token_ids": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ],
+    "matches_reference_top5": true
+  },
+  "controlled_plateaued_comparison": {
+    "note": "All three passes run AFTER 2 warm-up passes so token_s's routed-expert SSD reads have plateaued (page-cache warm) and no longer improve pass-over-pass; the only thing toggled between these three passes is whether get_shard() is memoized. This isolates the shard-cache fix's true contribution from touch-order/cold-read-warmup effects, unlike the naive pass_before/pass_after comparison above.",
+    "cached_1_wall_ms": 5066.859084001408,
+    "uncached_wall_ms": 6287.224249999781,
+    "cached_2_wall_ms": 5207.829082999524,
+    "cached_avg_wall_ms": 5137.344083500466,
+    "delta_ms": 1149.8801664993152,
+    "delta_pct_of_uncached": 18.289154653571572
+  },
+  "numerical_consistency": {
+    "top5_before": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_after": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_after_instrumented": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_ctrl_cached_1": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_ctrl_uncached": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_ctrl_cached_2": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "all_six_passes_top5_match": true,
+    "final_hidden_l2_before": 95.74699401855469,
+    "final_hidden_l2_after": 95.74699401855469,
+    "final_hidden_l2_after_instrumented": 95.74699401855469,
+    "final_hidden_l2_ctrl_cached_1": 95.74699401855469,
+    "final_hidden_l2_ctrl_uncached": 95.74699401855469,
+    "final_hidden_l2_ctrl_cached_2": 95.74699401855469,
+    "all_six_passes_hidden_l2_match": true,
+    "matches_recorded_reference_final_hidden_l2": true,
+    "matches_recorded_reference_top5": true
+  },
+  "steady_state_token_id": 220,
+  "same_session_before_after": {
+    "pass_before_uncached_shard_wall_ms": 14183.771833999344,
+    "pass_after_cached_shard_wall_ms": 8278.819625000324,
+    "pass_after_instrumented_wall_ms": 5662.545416000285,
+    "delta_ms": 5904.9522089990205,
+    "delta_pct_of_before": 41.63174843834204,
+    "speedup_before_over_after": 1.7132601598381592
+  },
+  "steady_state_categorized_breakdown_after_fix": {
+    "wall_time_ms": 5662.545416000285,
+    "categories_ms": {
+      "a_routed_expert_read_ssd_ms": 2868.513207000433,
+      "b_expert_compute_ms": 1134.9566700209834,
+      "c_shared_expert_compute_ms": 370.1993309878162,
+      "d_attention_kda_compute_ms": 674.6660369917663,
+      "e_attention_mla_compute_ms": 135.231208996629,
+      "f_router_scoring_topk_ms": 104.57512699758809,
+      "g_lm_head_projection_ms": 25.18745900124486,
+      "h_layer0_dense_ffn_compute_ms": 11.355332999301027,
+      "i_residual_norm_other_ms": 160.72304198496568,
+      "j_weight_cache_lookup_ms": 4.052253992995247,
+      "k_embedding_read_ms": 0.06437500087486114,
+      "z_unattributed_ms": 173.02137202568701
+    },
+    "categories_pct": {
+      "a_routed_expert_read_ssd_pct": 50.657663581735925,
+      "b_expert_compute_pct": 20.043224144640156,
+      "c_shared_expert_compute_pct": 6.5376840941843595,
+      "d_attention_kda_compute_pct": 11.91453643948544,
+      "e_attention_mla_compute_pct": 2.388169967070198,
+      "f_router_scoring_topk_pct": 1.8467865476557057,
+      "g_lm_head_projection_pct": 0.4448080704143106,
+      "h_layer0_dense_ffn_compute_pct": 0.20053407372619042,
+      "i_residual_norm_other_pct": 2.8383532524228605,
+      "j_weight_cache_lookup_pct": 0.07156241045846728,
+      "k_embedding_read_pct": 0.0011368562394742285,
+      "z_unattributed_pct": 3.0555405619669176
+    },
+    "accounted_ms": 5489.524043974598,
+    "expert_compute_breakdown_ms": {
+      "down_project_total_ms": 188.51654501486337,
+      "mxfp4_expert_kernel_total_ms": 801.6782529975899,
+      "norm_and_up_project_total_ms": 144.7618720085302
+    },
+    "attention_layer_counts": {
+      "kda": 69,
+      "mla": 24
+    },
+    "num_moe_layers": 92,
+    "per_layer_averages_ms": {
+      "expert_read_ssd_per_moe_layer": 31.179491380439487,
+      "expert_compute_per_moe_layer": 12.336485543706342,
+      "expert_compute_mxfp4_kernel_only_per_moe_layer": 8.71389405432163,
+      "total_gpu_compute_per_moe_layer_all_categories": 27.93301947806116
+    },
+    "prefetch_feasibility_ratio": {
+      "definition": "per-layer expert-read-from-SSD ms divided by per-layer total GPU compute ms (attention + router + expert compute + shared expert compute + norm/residual/combine for that layer). If this ratio is <= 1.0, layer N's compute alone is long enough to fully hide layer N+1's expert prefetch; if > 1.0, prefetch can hide at most 1/ratio of the read behind one layer's compute and I/O would still bottleneck.",
+      "ratio_vs_total_layer_compute": 1.1162234503480062,
+      "ratio_vs_expert_compute_only": 2.5274208987620637,
+      "ratio_vs_mxfp4_kernel_only": 3.5781352385132696
+    }
+  },
+  "metal_memory_mib_final": {
+    "active": 56877.5107421875,
+    "peak": 60162.5419921875
+  }
+}

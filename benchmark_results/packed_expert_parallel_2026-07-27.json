@@ -1,0 +1,25 @@
+{
+  "date": "2026-07-27",
+  "machine": "Apple M5 Max, 128 GiB unified memory",
+  "mlx_version": "0.29.3",
+  "command": "PYTHONPATH=k3_probe .venv/bin/python k3_probe/benchmark_packed_expert.py --expert 0 --warmup 20 --iterations 200",
+  "expert": 0,
+  "packed_bytes": 17547264,
+  "cached_disk_read_ms": 1.804,
+  "correctness": {
+    "max_abs_error": 0.00201273,
+    "mean_abs_error": 0.000429722,
+    "relative_l2": 0.000278802
+  },
+  "packed_expert_ms": {
+    "median": 0.352,
+    "p10": 0.324,
+    "p90": 0.432,
+    "warmup": 20,
+    "iterations": 200
+  },
+  "metal_memory_mib": {
+    "active": 16.8,
+    "peak_with_dense_reference": 142.9
+  }
+}

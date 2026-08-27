@@ -28,7 +28,7 @@ from safetensor_reader import DTYPES, SafeTensorShard, TensorInfo
 
 REPO_ID = "moonshotai/Kimi-K3"
 REVISION = "main"
-DEFAULT_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+DEFAULT_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 HEADER_DIRNAME = ".headers"
 CONNECT_TIMEOUT = 15
 READ_TIMEOUT = 60

@@ -1,0 +1,74 @@
+{
+  "schema": "k3.easy_wins_sweep.v1",
+  "status": "complete",
+  "scope": "lossless easy-win screening; no production defaults changed",
+  "checkpoint": "same captured routed-expert cases and current source tree",
+  "candidates": {
+    "expert_offset_table": {
+      "implementation": "isolated Luna worktree /tmp/k3-easy-wins-luna-offset",
+      "model_free_exactness": {
+        "tests": 4,
+        "passed": 4,
+        "mismatches": 0,
+        "checks": [
+          "six tensor spans per expert",
+          "17,547,264-byte record size",
+          "contiguous file layout",
+          "requested expert ordering and duplicate lookup order"
+        ]
+      },
+      "captured_real_header_exactness": {
+        "cases": 12,
+        "records_checked": 192,
+        "mismatches": 0
+      },
+      "real_header_metadata_screen": {
+        "cases": 12,
+        "shards": 4,
+        "cold_baseline_ms": 58.203833,
+        "cold_candidate_ms": 68.828458,
+        "cold_baseline_over_candidate": 0.845,
+        "cold_candidate_over_baseline_latency": 1.183,
+        "warm_1000_sweep_baseline_ms": 0.013667,
+        "warm_1000_sweep_candidate_ms": 0.015209,
+        "warm_baseline_over_candidate": 0.899,
+        "warm_candidate_over_baseline_latency": 1.113,
+        "note": "metadata-only timing; candidate validates every expert in each layer table, while current _plan_for lazily caches only selected experts"
+      },
+      "decision": "reject_no_speedup",
+      "reason": "exact but slower in both cold and warm metadata screens; no sustained-token A/B warranted"
+    },
+    "route_sort_bypass_top16": {
+      "model_free_exactness": "compute IDs and weights remain unchanged when top_k=16; only sorted diagnostic fields would be affected",
+      "microbenchmark": {
+        "calls": 500000,
+        "sort_total_ms": 437.969,
+        "bypass_total_ms": 31.656,
+        "saved_us_per_layer": 0.813,
+        "theoretical_saved_ms_per_92_layer_token": 0.075
+      },
+      "decision": "diagnostic_only",
+      "reason": "the upper bound is about 0.075 ms per full token (<0.003% of the 3.5 s/token sustained baseline), and production records currently preserve sorted routes"
+    },
+    "exit_weight_bundle_cache": {
+      "existing_exact_artifact": "benchmark_results/entry_exit_bundles_2026-07-28.json",
+      "all_identical": true,
+      "baseline_median_ms": 2083.239395498822,
+      "cached_median_ms": 2084.3845205017715,
+      "speedup": 0.9994506172005759,
+      "decision": "reject_no_speedup",
+      "reason": "already measured exact and neutral/slower; do not enable by default"
+    },
+    "layer_bundle_cache": {
+      "existing_exact_artifact": "benchmark_results/layer_bundles_2026-07-28.json",
+      "decision": "already_harvested",
+      "note": "the current warm path already passes cache_layer_bundle=True"
+    },
+    "expert_read_plan_cache": {
+      "existing_exact_artifact": "benchmark_results/expert_read_plans_cached_ar_2026-07-28.json",
+      "decision": "already_harvested",
+      "note": "the current warm path already passes cache_expert_read_plans=True"
+    }
+  },
+  "production_change": false
+}

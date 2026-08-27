@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 import traceback
 from pathlib import Path
@@ -43,7 +44,7 @@ import warm_protocol
 from benchmark_multilayer import run_layer
 from benchmark_token_window import BOS_TOKEN_ID, load_embedding, run_layer0
 from expert_cache import ExpertCache, create_expert_cache
-from expert_prefetch import ExpertPrefetcher
+from expert_prefetch import ExpertPrefetcher, RouteReusePagePrefetcher
 from external_expert_ingestion import (
     available as external_expert_reader_available,
     stats as external_expert_reader_stats,
@@ -107,8 +108,11 @@ class WarmContext:
         cache_dir: Path,
         max_resident_gib: float = DEFAULT_MAX_RESIDENT_GIB,
         verbose_residency: bool = False,
+        warmup: bool = True,
+        warmup_fuse_kda_qkv: bool = False,
     ) -> None:
         self.cache_dir = Path(cache_dir)
+        self.warmup_fuse_kda_qkv = bool(warmup_fuse_kda_qkv)
         mx.set_default_device(mx.gpu)
         mx.clear_cache()
         mx.reset_peak_memory()
@@ -126,6 +130,8 @@ class WarmContext:
         self.attention_state_by_layer: dict[int, object] = {}
         self.prefetcher: ExpertPrefetcher | None = None
         self.prefetcher_topk: int | None = None
+        self.route_reuse_prefetcher: RouteReusePagePrefetcher | None = None
+        self.previous_routes_by_layer: dict[int, tuple[int, ...]] = {}
         # Unlike self.prefetcher (recreated fresh on every request that asks
         # for it -- see _get_prefetcher), self.expert_cache persists across
         # requests once created, exactly like self.resident_cache: its whole
@@ -138,13 +144,17 @@ class WarmContext:
         # Allocated lazily: the persistent grouped buffers are ~268 MiB and
         # must not alter the default path's memory footprint.
         self.grouped_expert_batch = None
+        self.grouped_expert_batches = None
+        self._grouped_expert_batch_workers: bool | None = None
+        self._grouped_expert_batches_workers: bool | None = None
 
         self._started_at = time.perf_counter()
         self.run_index = 0
         self.config_runs: dict[str, int] = {}
 
         load_started = time.perf_counter()
-        self._warmup()
+        if warmup:
+            self._warmup()
         self.load_time_s = time.perf_counter() - load_started
         self.resident_gib = self.resident_cache.stats["bytes_resident"] / GIB
 
@@ -171,6 +181,7 @@ class WarmContext:
             expert_cache_gib=None,
             expert_cache_experts_per_layer=None,
             expert_cache_policy="lru",
+            fuse_kda_qkv=self.warmup_fuse_kda_qkv,
         )
         self.reset()
 
@@ -208,7 +219,15 @@ class WarmContext:
             self._expert_cache_config = config
         return self.expert_cache
 
-    def _get_grouped_expert_batch(self):
+    def _get_grouped_expert_batch(self, *, persistent_workers: bool = False):
+        if (
+            self.grouped_expert_batch is not None
+            and self._grouped_expert_batch_workers != persistent_workers
+        ):
+            # A mode switch is an experiment boundary.  Drop the old native
+            # buffer instead of silently measuring the wrong worker topology.
+            self.grouped_expert_batch = None
+            self._grouped_expert_batch_workers = None
         if self.grouped_expert_batch is None:
             try:
                 from external_expert_reader import GroupedExpertBatch
@@ -220,8 +239,51 @@ class WarmContext:
                 raise RuntimeError(
                     "direct grouped expert ingestion native API is unavailable"
                 )
-            self.grouped_expert_batch = GroupedExpertBatch()
+            self.grouped_expert_batch = GroupedExpertBatch(
+                persistent_workers=persistent_workers
+            )
+            self._grouped_expert_batch_workers = persistent_workers
         return self.grouped_expert_batch
+
+    def _get_grouped_expert_batches(
+        self, count: int = 2, *, persistent_workers: bool = False
+    ):
+        """Return alternating grouped buffers for the lossless overlap probe.
+
+        ``persistent_workers`` is threaded into every buffer.  This is
+        deliberately default-off and keeps the old double-buffer path
+        byte-for-byte unchanged while allowing the composition experiment to
+        test persistent fill workers and alternating buffers together.
+        """
+        if count < 1:
+            raise ValueError("grouped buffer count must be positive")
+        if count == 1:
+            return [self._get_grouped_expert_batch(persistent_workers=persistent_workers)]
+        if (
+            self.grouped_expert_batches is not None
+            and self._grouped_expert_batches_workers != persistent_workers
+        ):
+            self.grouped_expert_batches = None
+            self.grouped_expert_batch = None
+            self._grouped_expert_batches_workers = None
+        if self.grouped_expert_batches is None:
+            try:
+                from external_expert_reader import GroupedExpertBatch
+            except ImportError as exc:
+                raise RuntimeError(
+                    "direct grouped expert ingestion native API is unavailable"
+                ) from exc
+            if GroupedExpertBatch is None:
+                raise RuntimeError(
+                    "direct grouped expert ingestion native API is unavailable"
+                )
+            self.grouped_expert_batches = [
+                GroupedExpertBatch(persistent_workers=persistent_workers)
+                for _ in range(count)
+            ]
+            self.grouped_expert_batch = self.grouped_expert_batches[0]
+            self._grouped_expert_batches_workers = persistent_workers
+        return self.grouped_expert_batches
 
     def reset(self) -> dict:
         """Clear per-run state (attention state, live expert prefetcher)
@@ -235,10 +297,15 @@ class WarmContext:
             self.prefetcher.shutdown()
             self.prefetcher = None
             self.prefetcher_topk = None
+        if self.route_reuse_prefetcher is not None:
+            self.route_reuse_prefetcher.shutdown()
+            self.route_reuse_prefetcher = None
+        self.previous_routes_by_layer = {}
         mx.clear_cache()
         return {
             "cleared_attention_state_layers": cleared_layers,
             "cleared_prefetcher": had_prefetcher,
+            "cleared_route_reuse_prefetcher": True,
             "resident_weights_untouched": True,
             "expert_cache_untouched": True,
         }
@@ -251,6 +318,7 @@ class WarmContext:
         mla_latent: bool,
         prefetch: bool,
         prefetch_topk: int,
+        route_reuse_prefetch: bool = False,
         expert_cache_enabled: bool = False,
         expert_cache_gib: float | None = None,
         expert_cache_experts_per_layer: float | None = None,
@@ -258,12 +326,16 @@ class WarmContext:
         include_routes: bool = True,
         external_expert_ingestion: bool = False,
         direct_grouped_expert_ingestion: bool = False,
+        indexed_expert_ingestion: bool = False,
+        persistent_grouped_workers: bool = False,
+        double_buffered_grouped: bool = False,
         include_output_digest: bool = False,
         profile_router: bool = False,
         profile_upstream: bool = False,
         profile_attention: bool = False,
         batch_expert_compute: bool = False,
         allocator_cache_policy: str = "always",
+        fuse_kda_qkv: bool = False,
         profile_routed_experts: bool = False,
         routed_expert_capture_dir: Path | None = None,
         routed_expert_capture_layers: tuple[int, ...] = (),
@@ -304,12 +376,26 @@ class WarmContext:
                 raise ValueError(
                     "direct_grouped_expert_ingestion: " + "; ".join(incompatible)
                 )
+        if indexed_expert_ingestion:
+            if direct_grouped_expert_ingestion or expert_cache_enabled or prefetch:
+                raise ValueError(
+                    "indexed_expert_ingestion is incompatible with grouped, cache, or prefetch paths"
+                )
         grouped_expert_batch = (
-            self._get_grouped_expert_batch()
+            self._get_grouped_expert_batches(
+                2, persistent_workers=persistent_grouped_workers
+            )
+            if double_buffered_grouped
+            else self._get_grouped_expert_batch(
+                persistent_workers=persistent_grouped_workers
+            )
             if direct_grouped_expert_ingestion
             else None
         )
         prefetcher = self._get_prefetcher(prefetch_topk) if prefetch else None
+        if route_reuse_prefetch and self.route_reuse_prefetcher is None:
+            self.route_reuse_prefetcher = RouteReusePagePrefetcher(self.cache_dir)
+        route_reuse = self.route_reuse_prefetcher if route_reuse_prefetch else None
         expert_cache = (
             self._get_expert_cache(
                 expert_cache_gib,
@@ -373,6 +459,8 @@ class WarmContext:
         step_started = time.perf_counter()
         hidden = load_embedding(self.cache_dir, token_id)
 
+        if route_reuse is not None:
+            route_reuse.issue(0, self.previous_routes_by_layer.get(0, ()))
         hidden, block_residual, next_state0, layer0_record = run_layer0(
             hidden,
             self.cache_dir,
@@ -383,6 +471,13 @@ class WarmContext:
 
         layer_records = [layer0_record]
         for layer in range(1, last_layer + 1):
+            if route_reuse is not None:
+                route_reuse.issue(layer, self.previous_routes_by_layer.get(layer, ()))
+            grouped_batch_for_layer = (
+                grouped_expert_batch[(layer - 1) % 2]
+                if double_buffered_grouped
+                else grouped_expert_batch
+            )
             hidden, block_residual, next_state, record = run_layer(
                 layer,
                 hidden,
@@ -399,9 +494,12 @@ class WarmContext:
                 coalesce_parallel_expert_reads=True,
                 cache_expert_read_plans=True,
                 overlap_static_moe=True,
+                fuse_kda_qkv=fuse_kda_qkv,
                 external_expert_ingestion=external_expert_ingestion,
                 direct_grouped_expert_ingestion=direct_grouped_expert_ingestion,
-                grouped_expert_batch=grouped_expert_batch,
+                indexed_expert_ingestion=indexed_expert_ingestion,
+                grouped_expert_batch=grouped_batch_for_layer,
+                double_buffered_grouped=double_buffered_grouped,
                 batch_expert_compute=batch_expert_compute,
                 profile_router=profile_router,
                 profile_upstream=profile_upstream,
@@ -415,6 +513,15 @@ class WarmContext:
             )
             self.attention_state_by_layer[layer] = next_state
             layer_records.append(record)
+
+        # These are the exact routes selected by this token.  They become
+        # hints only for the next token; the next router remains authoritative.
+        if route_reuse is not None:
+            self.previous_routes_by_layer = {
+                int(record["layer"]): tuple(int(value) for value in record["chosen_experts"])
+                for record in layer_records
+                if "chosen_experts" in record
+            }
 
         logits, exit_info = apply_exit_path(hidden, block_residual, self.cache_dir)
         candidates = top_candidates(logits, self.tokenizer, TOP_CANDIDATES_N)
@@ -595,10 +702,19 @@ class WarmContext:
             "captured_routed_expert_cases": captured_cases,
             "external_expert_ingestion": external_expert_ingestion,
             "direct_grouped_expert_ingestion": direct_grouped_expert_ingestion,
+            "indexed_expert_ingestion": indexed_expert_ingestion,
+            "persistent_grouped_workers": persistent_grouped_workers,
+            "double_buffered_grouped": double_buffered_grouped,
             "grouped_expert_batch_stats": (
-                dict(grouped_expert_batch.stats())
-                if grouped_expert_batch is not None
-                else None
+                {
+                    "buffers": [dict(batch.stats()) for batch in grouped_expert_batch]
+                }
+                if isinstance(grouped_expert_batch, list)
+                else (
+                    dict(grouped_expert_batch.stats())
+                    if grouped_expert_batch is not None
+                    else None
+                )
             ),
             "batch_expert_compute": batch_expert_compute,
             "allocator_cache_policy": allocator_cache_policy,
@@ -614,6 +730,9 @@ class WarmContext:
             "active_memory_gib": mx.get_active_memory() / GIB,
             "peak_memory_gib": mx.get_peak_memory() / GIB,
             "prefetch": prefetcher.summary() if prefetcher is not None else None,
+            "route_reuse_prefetch": (
+                route_reuse.summary() if route_reuse is not None else None
+            ),
             "expert_cache": expert_cache.summary() if expert_cache is not None else None,
         }
 
@@ -631,6 +750,10 @@ def _cmd_ping(ctx: WarmContext, _request: dict) -> dict:
         "load_time_s": ctx.load_time_s,
         "uptime_s": ctx.uptime_s(),
         "run_index": ctx.run_index,
+        "server_pid": os.getpid(),
+        "source_root": str(Path(__file__).resolve().parents[1]),
+        "source_fingerprint": ctx.source_fingerprint,
+        "checkpoint_fingerprint": ctx.checkpoint_fingerprint,
     }
     if hasattr(ctx, "golden_handshake"):
         result["golden_handshake"] = dict(ctx.golden_handshake)
@@ -698,6 +821,7 @@ def _cmd_generate(ctx: WarmContext, request: dict) -> dict:
     mla_latent = bool(request.get("mla_latent", False))
     prefetch = bool(request.get("prefetch", False))
     prefetch_topk = int(request.get("prefetch_topk", 16))
+    route_reuse_prefetch = bool(request.get("route_reuse_prefetch", False))
     return ctx._run_token_step(
         token_id,
         last_layer,
@@ -705,16 +829,23 @@ def _cmd_generate(ctx: WarmContext, request: dict) -> dict:
         mla_latent,
         prefetch,
         prefetch_topk,
+        route_reuse_prefetch=route_reuse_prefetch,
         include_routes=bool(request.get("include_routes", True)),
         external_expert_ingestion=_external_ingestion_enabled(request),
         direct_grouped_expert_ingestion=bool(
             request.get("direct_grouped_expert_ingestion", False)
         ),
+        indexed_expert_ingestion=bool(request.get("indexed_expert_ingestion", False)),
+        persistent_grouped_workers=bool(
+            request.get("persistent_grouped_workers", False)
+        ),
+        double_buffered_grouped=bool(request.get("double_buffered_grouped", False)),
         include_output_digest=bool(request.get("include_output_digest", False)),
         profile_router=bool(request.get("profile_router", False)),
         profile_upstream=bool(request.get("profile_upstream", False)),
         profile_attention=bool(request.get("profile_attention", False)),
         batch_expert_compute=bool(request.get("batch_expert_compute", False)),
+        fuse_kda_qkv=bool(request.get("fuse_kda_qkv", False)),
         allocator_cache_policy=_allocator_cache_policy(request),
         **_routed_expert_diagnostic_kwargs(request),
         **_expert_cache_kwargs(request),
@@ -729,17 +860,24 @@ def _cmd_sequence(ctx: WarmContext, request: dict) -> dict:
     mla_latent = bool(request.get("mla_latent", False))
     prefetch = bool(request.get("prefetch", False))
     prefetch_topk = int(request.get("prefetch_topk", 16))
+    route_reuse_prefetch = bool(request.get("route_reuse_prefetch", False))
     expert_cache_kwargs = _expert_cache_kwargs(request)
     include_routes = bool(request.get("include_routes", True))
     external_expert_ingestion = _external_ingestion_enabled(request)
     direct_grouped_expert_ingestion = bool(
         request.get("direct_grouped_expert_ingestion", False)
     )
+    indexed_expert_ingestion = bool(request.get("indexed_expert_ingestion", False))
+    persistent_grouped_workers = bool(
+        request.get("persistent_grouped_workers", False)
+    )
+    double_buffered_grouped = bool(request.get("double_buffered_grouped", False))
     include_output_digest = bool(request.get("include_output_digest", False))
     profile_router = bool(request.get("profile_router", False))
     profile_upstream = bool(request.get("profile_upstream", False))
     profile_attention = bool(request.get("profile_attention", False))
     batch_expert_compute = bool(request.get("batch_expert_compute", False))
+    fuse_kda_qkv = bool(request.get("fuse_kda_qkv", False))
     allocator_cache_policy = _allocator_cache_policy(request)
     routed_expert_diagnostic_kwargs = _routed_expert_diagnostic_kwargs(request)
 
@@ -754,14 +892,19 @@ def _cmd_sequence(ctx: WarmContext, request: dict) -> dict:
             mla_latent,
             prefetch,
             prefetch_topk,
+            route_reuse_prefetch=route_reuse_prefetch,
             include_routes=include_routes,
             external_expert_ingestion=external_expert_ingestion,
             direct_grouped_expert_ingestion=direct_grouped_expert_ingestion,
+            indexed_expert_ingestion=indexed_expert_ingestion,
+            persistent_grouped_workers=persistent_grouped_workers,
+            double_buffered_grouped=double_buffered_grouped,
             include_output_digest=include_output_digest,
             profile_router=profile_router,
             profile_upstream=profile_upstream,
             profile_attention=profile_attention,
             batch_expert_compute=batch_expert_compute,
+            fuse_kda_qkv=fuse_kda_qkv,
             allocator_cache_policy=allocator_cache_policy,
             capture_sequence_index=step,
             **routed_expert_diagnostic_kwargs,

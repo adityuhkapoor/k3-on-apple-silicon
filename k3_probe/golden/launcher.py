@@ -53,7 +53,7 @@ class CandidateWorker:
 
 def private_socket_location() -> tuple[Path, Path]:
     # Darwin's sockaddr_un.sun_path is short (104 bytes).  TMPDIR commonly
-    # expands under /private/var/folders, so force a compact /tmp location.
+    # expands under a long system-specific path, so force a compact /tmp location.
     directory = Path(tempfile.mkdtemp(prefix="k3g-", dir="/tmp"))
     os.chmod(directory, 0o700)
     return directory, directory / f"{secrets.token_hex(16)}.sock"

@@ -1,0 +1,17 @@
+{
+  "last_layer": 47,
+  "baseline_ms": 108006.95029199414,
+  "indexed_ms": 8917.368791007902,
+  "baseline_tok_s": 0.009258663422090195,
+  "indexed_tok_s": 0.11214070242428238,
+  "speedup": 12.111975272448776,
+  "exact": true,
+  "checks": {
+    "token": true,
+    "hidden": true,
+    "logits": true,
+    "routes": true,
+    "kda": true,
+    "mla": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "k3.indexed_position_major_real.v1",
+  "scope": "four layers, three consecutive captured positions, exact real-route retrieval plus position-major compute",
+  "all_exact": true,
+  "median_speedup": 0.24801311677144833,
+  "minimum_speedup": 0.245225364486751,
+  "decision": "reject",
+  "reason": "device take/stack materialization and indexed-bank overhead dominate; no end-to-end gain"
+}

@@ -97,7 +97,7 @@ import numpy as np
 
 from safetensor_reader import SafeTensorShard
 
-CACHE_ROOT = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+CACHE_ROOT = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 SHARD_DENSE = CACHE_ROOT / "model-00001-of-000096.safetensors"  # layer 0, dense
 SHARD_EXPERTS = CACHE_ROOT / "model-00002-of-000096.safetensors"  # layer 1 routed experts
 EXPERT_BLOCK = "language_model.model.layers.1.block_sparse_moe.experts"

@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "machine": {
+    "chip": "Apple M5 Max",
+    "cpu_cores": 18,
+    "gpu_cores": 40,
+    "unified_memory_gib": 128,
+    "official_peak_memory_bandwidth_gb_s": 614
+  },
+  "server": {
+    "resident_gib": 55.53728199005127,
+    "load_time_s": 120.6,
+    "production_flags": {
+      "parallel_expert_read_workers": 16,
+      "cache_layer_bundle": true,
+      "coalesce_parallel_expert_reads": true,
+      "cache_expert_read_plans": true,
+      "overlap_static_moe": true
+    }
+  },
+  "fresh_server_eight_token_sequence": {
+    "attention_state_fresh": true,
+    "num_tokens": 8,
+    "wall_time_ms_total": 41724.32821000257,
+    "expert_load_ms_total": 16849.01175100822,
+    "step_wall_time_ms": [
+      6814.228209004796,
+      10792.28024999611,
+      7842.971792000753,
+      3151.5110839973204,
+      3312.0942919995287,
+      3258.494875000906,
+      3350.482750000083,
+      3202.26495800307
+    ],
+    "step_expert_load_ms": [
+      1032.256917016639,
+      7599.5802489778725,
+      1817.3565359829809,
+      1239.1710460215108,
+      1298.9960830236669,
+      1358.1322940153768,
+      1286.5645439887885,
+      1216.9540819813847
+    ],
+    "token_chain": [
+      163584,
+      220,
+      41325,
+      378,
+      375,
+      4068,
+      59,
+      136129,
+      39793
+    ]
+  },
+  "page_cache_warm_reset_eight_token_sequence": {
+    "attention_state_reset_before_run": true,
+    "num_tokens": 8,
+    "wall_time_ms_total": 29717.913542001043,
+    "expert_load_ms_total": 12250.14511988411,
+    "step_wall_time_ms": [
+      3764.100041000347,
+      4250.788750003267,
+      4036.5676669971435,
+      3415.3148749974207,
+      3491.1666250045528,
+      3770.420084001671,
+      3621.6275830011,
+      3367.9279169955407
+    ],
+    "step_expert_load_ms": [
+      1811.3821299411939,
+      2020.1810389698949,
+      1763.9623689756263,
+      1271.9532909613918,
+      1369.0265800323687,
+      1424.292753028567,
+      1339.1143810149515,
+      1250.2325769601157
+    ],
+    "token_chain": [
+      163584,
+      220,
+      41325,
+      378,
+      375,
+      4068,
+      59,
+      136129,
+      39793
+    ],
+    "numerically_matches_fresh_sequence": true
+  },
+  "notes": [
+    "expert_load_ms is the production timer around expert retrieval and mx.array construction; it does not isolate physical SSD I/O.",
+    "The second sequence was preceded by the warm server reset command, which clears attention state without dropping resident weights or the OS page cache.",
+    "A repeated sequence without reset was excluded because persistent attention state changes the computation."
+  ]
+}

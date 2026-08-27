@@ -96,8 +96,14 @@ def routes_root(layer_records: Iterable[Mapping[str, Any]], *, step: int) -> str
         if "chosen_experts" not in record:
             continue
         layer = int(record["layer"])
-        ids = np.asarray(record["chosen_experts"], dtype="<i4")
-        weights = np.asarray(record["route_weights"], dtype="<f4")
+        ids = np.asarray(
+            record.get("compute_chosen_experts", record["chosen_experts"]),
+            dtype="<i4",
+        )
+        weights = np.asarray(
+            record.get("compute_route_weights", record["route_weights"]),
+            dtype="<f4",
+        )
         if ids.shape != weights.shape:
             raise RuntimeCaptureError(
                 f"route ids/weights shape mismatch at layer {layer}: "

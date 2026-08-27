@@ -26,7 +26,7 @@ from benchmark_mmap_scalar_layer import (
     _pread_experts,
     _summary,
 )
-from benchmark_moe_packed import routed_experts, situ
+from benchmark_moe_packed import routed_experts, routed_experts_position_major
 from experiments.capture import load_routed_expert_case
 from safetensor_reader import SafeTensorShard
 
@@ -54,32 +54,7 @@ def _stack_real_routes(experts_by_position):
 
 
 def _position_major(latents, stacked, scores):
-    latent32 = (
-        latents if latents.dtype == mx.float32 else latents.astype(mx.float32)
-    )
-    inputs = mx.broadcast_to(
-        latent32[:, None, None, :],
-        (latents.shape[0], 16, 1, latents.shape[-1]),
-    )
-
-    def projection(value, name):
-        return mx.quantized_matmul(
-            value,
-            stacked[f"{name}_packed"],
-            stacked[f"{name}_scale"],
-            transpose=True,
-            group_size=32,
-            bits=4,
-            mode="mxfp4",
-        )
-
-    gate = projection(inputs, "w1")
-    up = projection(inputs, "w3")
-    down = projection(situ(gate, up), "w2")[:, :, 0, :]
-    return mx.sum(
-        down * mx.array(scores, dtype=mx.float32)[:, :, None],
-        axis=1,
-    )
+    return routed_experts_position_major(latents, stacked, scores)
 
 
 def _measure_sequential(latents, experts_by_position, scores):

@@ -1,0 +1,46 @@
+{
+  "schema": "k3.collect_diagnostics_ab_interleaved.v1",
+  "scope": "one full-depth warm BOS token per arm; direct grouped; same resident process; A/B/A/B",
+  "arms": [
+    {
+      "label": "A1",
+      "collect_diagnostics": true,
+      "wall_ms": 6410.941666,
+      "predicted_next_token_id": 220,
+      "logits_sha256": "10cdde81e2e784f762d6bb67754be9f37c448f7d81b3e70985e632b45e38bd9f",
+      "final_hidden_sha256": "12a6fd48f989c8b9e40c22bf271a3ede906db3c0143fc43e629d882928ca10d7"
+    },
+    {
+      "label": "B1",
+      "collect_diagnostics": false,
+      "wall_ms": 996.084917,
+      "predicted_next_token_id": 220,
+      "logits_sha256": "10cdde81e2e784f762d6bb67754be9f37c448f7d81b3e70985e632b45e38bd9f",
+      "final_hidden_sha256": "12a6fd48f989c8b9e40c22bf271a3ede906db3c0143fc43e629d882928ca10d7"
+    },
+    {
+      "label": "A2",
+      "collect_diagnostics": true,
+      "wall_ms": 646.853792,
+      "predicted_next_token_id": 220,
+      "logits_sha256": "10cdde81e2e784f762d6bb67754be9f37c448f7d81b3e70985e632b45e38bd9f",
+      "final_hidden_sha256": "12a6fd48f989c8b9e40c22bf271a3ede906db3c0143fc43e629d882928ca10d7"
+    },
+    {
+      "label": "B2",
+      "collect_diagnostics": false,
+      "wall_ms": 646.629292,
+      "predicted_next_token_id": 220,
+      "logits_sha256": "10cdde81e2e784f762d6bb67754be9f37c448f7d81b3e70985e632b45e38bd9f",
+      "final_hidden_sha256": "12a6fd48f989c8b9e40c22bf271a3ede906db3c0143fc43e629d882928ca10d7"
+    }
+  ],
+  "exact_A1_B1": true,
+  "exact_A2_B2": true,
+  "route_digest_equal_all_arms": true,
+  "baseline_mean_ms": 3528.897729,
+  "candidate_mean_ms": 821.357105,
+  "reported_mean_speedup": 4.2964,
+  "decision": "reject_as_sustained_optimization",
+  "reason": "A1 includes first-use graph/barrier startup; steady A2 and B2 are effectively identical. No 64-token or repeated-session promotion evidence exists."
+}

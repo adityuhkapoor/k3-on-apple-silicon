@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 
-REAL_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+REAL_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 LAYER_33_SHARD = REAL_CACHE / "model-00034-of-000096.safetensors"
 
 

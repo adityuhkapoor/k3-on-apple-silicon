@@ -20,7 +20,7 @@ from pathlib import Path
 
 from safetensor_reader import DEFAULT_MAX_GAP, SafeTensorShard
 
-DEFAULT_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+DEFAULT_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 DEFAULT_SHARD = "model-00001-of-000096.safetensors"
 DEFAULT_LAYER_PREFIX = "language_model.model.layers.0."
 DEFAULT_OUT = Path("benchmark_results/safetensor_reader_optimization_2026-07-28.json")

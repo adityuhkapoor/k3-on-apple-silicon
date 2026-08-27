@@ -129,6 +129,11 @@ def main() -> None:
     parser.add_argument("--cache", type=Path, default=CACHE)
     parser.add_argument("--socket", default=warm_protocol.DEFAULT_SOCKET_PATH)
     parser.add_argument("--max-resident-gib", type=float, default=DEFAULT_MAX_RESIDENT_GIB)
+    parser.add_argument(
+        "--warmup-fuse-kda-qkv",
+        action="store_true",
+        help="build the resident KDA QKV-only layout during warmup (experimental)",
+    )
     parser.add_argument("--golden-nonce", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--expected-parent-pid", type=int, default=None, help=argparse.SUPPRESS)
     parser.add_argument(
@@ -147,6 +152,7 @@ def main() -> None:
         args.cache,
         args.max_resident_gib,
         verbose_residency=args.verbose_residency,
+        warmup_fuse_kda_qkv=args.warmup_fuse_kda_qkv,
     )
     if args.golden_nonce is not None:
         parent = Path(args.socket).parent

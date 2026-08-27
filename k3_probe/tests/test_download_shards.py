@@ -2,7 +2,7 @@
 
 Guards the resumable-download path for the ~1.2 TiB checkpoint fetch, which
 had only been manually verified once. Everything here operates on tmp_path
--- never the real cache directory ($HOME/Library/Caches/kimi-k3-probe, which
+-- never the real user cache directory, which
 has a live download in progress) and never the network.
 """
 

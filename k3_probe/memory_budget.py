@@ -22,7 +22,7 @@ from benchmark_moe import load_bf16
 from safetensor_reader import SafeTensorShard
 
 
-CHECKPOINT_DIR = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+CHECKPOINT_DIR = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 SHARD_COUNT = 96
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = REPO_ROOT / "benchmark_results"
@@ -619,7 +619,7 @@ def main() -> None:
 
     print(
         "\nRoute-preserving recommendation (8-bit only; 4-bit is NOT shown "
-        "route-preserving on the tested probe -- see METHODOLOGY.md 'Layer 0 "
+        "route-preserving on the tested probe -- see HANDOFF.md 'Layer 0 "
         "quantization versus downstream router decisions'):"
     )
     for combo, best in recommendation_by_combo.items():
@@ -836,7 +836,7 @@ def main() -> None:
             "route_preserving_recommendation": {
                 "note": (
                     "8-bit affine group=64 is measured route-preserving on "
-                    "the tested probe (see METHODOLOGY.md 'Layer 0 quantization "
+                    "the tested probe (see HANDOFF.md 'Layer 0 quantization "
                     "versus downstream router decisions'); 4-bit is NOT shown "
                     "route-preserving and is excluded from this "
                     "recommendation even though it appears in the general "

@@ -1,0 +1,927 @@
+{
+  "schema": "k3.mmap_scalar_layer_ab.v1",
+  "case": "benchmark_cases/routed_experts/real_2026-07-28/token_00_id_163584_layer_33.json",
+  "layer": 33,
+  "expert_ids": [
+    615,
+    824,
+    363,
+    826,
+    394,
+    679,
+    203,
+    753,
+    821,
+    183,
+    720,
+    109,
+    355,
+    37,
+    704,
+    700
+  ],
+  "advice": "NONE",
+  "warmups": 10,
+  "abba_pairs": 50,
+  "timing_boundary": "selected IDs to synchronized routed output",
+  "mapping_outside_timer": true,
+  "exact_output": true,
+  "pointer_evidence": {
+    "mmap_base": 481036337152,
+    "mlx_base": 481036337152,
+    "file_size": 16990916912,
+    "tensor_views_checked": 96,
+    "all_no_copy": true,
+    "views": [
+      {
+        "expert_id": 615,
+        "tensor": "w1_packed",
+        "absolute_offset": 11340697904,
+        "actual_pointer": 492377035056,
+        "expected_pointer": 492377035056,
+        "no_copy": true
+      },
+      {
+        "expert_id": 615,
+        "tensor": "w1_scale",
+        "absolute_offset": 11346202928,
+        "actual_pointer": 492382540080,
+        "expected_pointer": 492382540080,
+        "no_copy": true
+      },
+      {
+        "expert_id": 615,
+        "tensor": "w2_packed",
+        "absolute_offset": 11346546992,
+        "actual_pointer": 492382884144,
+        "expected_pointer": 492382884144,
+        "no_copy": true
+      },
+      {
+        "expert_id": 615,
+        "tensor": "w2_scale",
+        "absolute_offset": 11352052016,
+        "actual_pointer": 492388389168,
+        "expected_pointer": 492388389168,
+        "no_copy": true
+      },
+      {
+        "expert_id": 615,
+        "tensor": "w3_packed",
+        "absolute_offset": 11352396080,
+        "actual_pointer": 492388733232,
+        "expected_pointer": 492388733232,
+        "no_copy": true
+      },
+      {
+        "expert_id": 615,
+        "tensor": "w3_scale",
+        "absolute_offset": 11357901104,
+        "actual_pointer": 492394238256,
+        "expected_pointer": 492394238256,
+        "no_copy": true
+      },
+      {
+        "expert_id": 824,
+        "tensor": "w1_packed",
+        "absolute_offset": 15411663152,
+        "actual_pointer": 496448000304,
+        "expected_pointer": 496448000304,
+        "no_copy": true
+      },
+      {
+        "expert_id": 824,
+        "tensor": "w1_scale",
+        "absolute_offset": 15417168176,
+        "actual_pointer": 496453505328,
+        "expected_pointer": 496453505328,
+        "no_copy": true
+      },
+      {
+        "expert_id": 824,
+        "tensor": "w2_packed",
+        "absolute_offset": 15417512240,
+        "actual_pointer": 496453849392,
+        "expected_pointer": 496453849392,
+        "no_copy": true
+      },
+      {
+        "expert_id": 824,
+        "tensor": "w2_scale",
+        "absolute_offset": 15423017264,
+        "actual_pointer": 496459354416,
+        "expected_pointer": 496459354416,
+        "no_copy": true
+      },
+      {
+        "expert_id": 824,
+        "tensor": "w3_packed",
+        "absolute_offset": 15423361328,
+        "actual_pointer": 496459698480,
+        "expected_pointer": 496459698480,
+        "no_copy": true
+      },
+      {
+        "expert_id": 824,
+        "tensor": "w3_scale",
+        "absolute_offset": 15428866352,
+        "actual_pointer": 496465203504,
+        "expected_pointer": 496465203504,
+        "no_copy": true
+      },
+      {
+        "expert_id": 363,
+        "tensor": "w1_packed",
+        "absolute_offset": 6427463984,
+        "actual_pointer": 487463801136,
+        "expected_pointer": 487463801136,
+        "no_copy": true
+      },
+      {
+        "expert_id": 363,
+        "tensor": "w1_scale",
+        "absolute_offset": 6432969008,
+        "actual_pointer": 487469306160,
+        "expected_pointer": 487469306160,
+        "no_copy": true
+      },
+      {
+        "expert_id": 363,
+        "tensor": "w2_packed",
+        "absolute_offset": 6433313072,
+        "actual_pointer": 487469650224,
+        "expected_pointer": 487469650224,
+        "no_copy": true
+      },
+      {
+        "expert_id": 363,
+        "tensor": "w2_scale",
+        "absolute_offset": 6438818096,
+        "actual_pointer": 487475155248,
+        "expected_pointer": 487475155248,
+        "no_copy": true
+      },
+      {
+        "expert_id": 363,
+        "tensor": "w3_packed",
+        "absolute_offset": 6439162160,
+        "actual_pointer": 487475499312,
+        "expected_pointer": 487475499312,
+        "no_copy": true
+      },
+      {
+        "expert_id": 363,
+        "tensor": "w3_scale",
+        "absolute_offset": 6444667184,
+        "actual_pointer": 487481004336,
+        "expected_pointer": 487481004336,
+        "no_copy": true
+      },
+      {
+        "expert_id": 826,
+        "tensor": "w1_packed",
+        "absolute_offset": 15446757680,
+        "actual_pointer": 496483094832,
+        "expected_pointer": 496483094832,
+        "no_copy": true
+      },
+      {
+        "expert_id": 826,
+        "tensor": "w1_scale",
+        "absolute_offset": 15452262704,
+        "actual_pointer": 496488599856,
+        "expected_pointer": 496488599856,
+        "no_copy": true
+      },
+      {
+        "expert_id": 826,
+        "tensor": "w2_packed",
+        "absolute_offset": 15452606768,
+        "actual_pointer": 496488943920,
+        "expected_pointer": 496488943920,
+        "no_copy": true
+      },
+      {
+        "expert_id": 826,
+        "tensor": "w2_scale",
+        "absolute_offset": 15458111792,
+        "actual_pointer": 496494448944,
+        "expected_pointer": 496494448944,
+        "no_copy": true
+      },
+      {
+        "expert_id": 826,
+        "tensor": "w3_packed",
+        "absolute_offset": 15458455856,
+        "actual_pointer": 496494793008,
+        "expected_pointer": 496494793008,
+        "no_copy": true
+      },
+      {
+        "expert_id": 826,
+        "tensor": "w3_scale",
+        "absolute_offset": 15463960880,
+        "actual_pointer": 496500298032,
+        "expected_pointer": 496500298032,
+        "no_copy": true
+      },
+      {
+        "expert_id": 394,
+        "tensor": "w1_packed",
+        "absolute_offset": 7024070960,
+        "actual_pointer": 488060408112,
+        "expected_pointer": 488060408112,
+        "no_copy": true
+      },
+      {
+        "expert_id": 394,
+        "tensor": "w1_scale",
+        "absolute_offset": 7029575984,
+        "actual_pointer": 488065913136,
+        "expected_pointer": 488065913136,
+        "no_copy": true
+      },
+      {
+        "expert_id": 394,
+        "tensor": "w2_packed",
+        "absolute_offset": 7029920048,
+        "actual_pointer": 488066257200,
+        "expected_pointer": 488066257200,
+        "no_copy": true
+      },
+      {
+        "expert_id": 394,
+        "tensor": "w2_scale",
+        "absolute_offset": 7035425072,
+        "actual_pointer": 488071762224,
+        "expected_pointer": 488071762224,
+        "no_copy": true
+      },
+      {
+        "expert_id": 394,
+        "tensor": "w3_packed",
+        "absolute_offset": 7035769136,
+        "actual_pointer": 488072106288,
+        "expected_pointer": 488072106288,
+        "no_copy": true
+      },
+      {
+        "expert_id": 394,
+        "tensor": "w3_scale",
+        "absolute_offset": 7041274160,
+        "actual_pointer": 488077611312,
+        "expected_pointer": 488077611312,
+        "no_copy": true
+      },
+      {
+        "expert_id": 679,
+        "tensor": "w1_packed",
+        "absolute_offset": 12569006384,
+        "actual_pointer": 493605343536,
+        "expected_pointer": 493605343536,
+        "no_copy": true
+      },
+      {
+        "expert_id": 679,
+        "tensor": "w1_scale",
+        "absolute_offset": 12574511408,
+        "actual_pointer": 493610848560,
+        "expected_pointer": 493610848560,
+        "no_copy": true
+      },
+      {
+        "expert_id": 679,
+        "tensor": "w2_packed",
+        "absolute_offset": 12574855472,
+        "actual_pointer": 493611192624,
+        "expected_pointer": 493611192624,
+        "no_copy": true
+      },
+      {
+        "expert_id": 679,
+        "tensor": "w2_scale",
+        "absolute_offset": 12580360496,
+        "actual_pointer": 493616697648,
+        "expected_pointer": 493616697648,
+        "no_copy": true
+      },
+      {
+        "expert_id": 679,
+        "tensor": "w3_packed",
+        "absolute_offset": 12580704560,
+        "actual_pointer": 493617041712,
+        "expected_pointer": 493617041712,
+        "no_copy": true
+      },
+      {
+        "expert_id": 679,
+        "tensor": "w3_scale",
+        "absolute_offset": 12586209584,
+        "actual_pointer": 493622546736,
+        "expected_pointer": 493622546736,
+        "no_copy": true
+      },
+      {
+        "expert_id": 203,
+        "tensor": "w1_packed",
+        "absolute_offset": 3321598256,
+        "actual_pointer": 484357935408,
+        "expected_pointer": 484357935408,
+        "no_copy": true
+      },
+      {
+        "expert_id": 203,
+        "tensor": "w1_scale",
+        "absolute_offset": 3327103280,
+        "actual_pointer": 484363440432,
+        "expected_pointer": 484363440432,
+        "no_copy": true
+      },
+      {
+        "expert_id": 203,
+        "tensor": "w2_packed",
+        "absolute_offset": 3327447344,
+        "actual_pointer": 484363784496,
+        "expected_pointer": 484363784496,
+        "no_copy": true
+      },
+      {
+        "expert_id": 203,
+        "tensor": "w2_scale",
+        "absolute_offset": 3332952368,
+        "actual_pointer": 484369289520,
+        "expected_pointer": 484369289520,
+        "no_copy": true
+      },
+      {
+        "expert_id": 203,
+        "tensor": "w3_packed",
+        "absolute_offset": 3333296432,
+        "actual_pointer": 484369633584,
+        "expected_pointer": 484369633584,
+        "no_copy": true
+      },
+      {
+        "expert_id": 203,
+        "tensor": "w3_scale",
+        "absolute_offset": 3338801456,
+        "actual_pointer": 484375138608,
+        "expected_pointer": 484375138608,
+        "no_copy": true
+      },
+      {
+        "expert_id": 753,
+        "tensor": "w1_packed",
+        "absolute_offset": 14025429296,
+        "actual_pointer": 495061766448,
+        "expected_pointer": 495061766448,
+        "no_copy": true
+      },
+      {
+        "expert_id": 753,
+        "tensor": "w1_scale",
+        "absolute_offset": 14030934320,
+        "actual_pointer": 495067271472,
+        "expected_pointer": 495067271472,
+        "no_copy": true
+      },
+      {
+        "expert_id": 753,
+        "tensor": "w2_packed",
+        "absolute_offset": 14031278384,
+        "actual_pointer": 495067615536,
+        "expected_pointer": 495067615536,
+        "no_copy": true
+      },
+      {
+        "expert_id": 753,
+        "tensor": "w2_scale",
+        "absolute_offset": 14036783408,
+        "actual_pointer": 495073120560,
+        "expected_pointer": 495073120560,
+        "no_copy": true
+      },
+      {
+        "expert_id": 753,
+        "tensor": "w3_packed",
+        "absolute_offset": 14037127472,
+        "actual_pointer": 495073464624,
+        "expected_pointer": 495073464624,
+        "no_copy": true
+      },
+      {
+        "expert_id": 753,
+        "tensor": "w3_scale",
+        "absolute_offset": 14042632496,
+        "actual_pointer": 495078969648,
+        "expected_pointer": 495078969648,
+        "no_copy": true
+      },
+      {
+        "expert_id": 821,
+        "tensor": "w1_packed",
+        "absolute_offset": 15359021360,
+        "actual_pointer": 496395358512,
+        "expected_pointer": 496395358512,
+        "no_copy": true
+      },
+      {
+        "expert_id": 821,
+        "tensor": "w1_scale",
+        "absolute_offset": 15364526384,
+        "actual_pointer": 496400863536,
+        "expected_pointer": 496400863536,
+        "no_copy": true
+      },
+      {
+        "expert_id": 821,
+        "tensor": "w2_packed",
+        "absolute_offset": 15364870448,
+        "actual_pointer": 496401207600,
+        "expected_pointer": 496401207600,
+        "no_copy": true
+      },
+      {
+        "expert_id": 821,
+        "tensor": "w2_scale",
+        "absolute_offset": 15370375472,
+        "actual_pointer": 496406712624,
+        "expected_pointer": 496406712624,
+        "no_copy": true
+      },
+      {
+        "expert_id": 821,
+        "tensor": "w3_packed",
+        "absolute_offset": 15370719536,
+        "actual_pointer": 496407056688,
+        "expected_pointer": 496407056688,
+        "no_copy": true
+      },
+      {
+        "expert_id": 821,
+        "tensor": "w3_scale",
+        "absolute_offset": 15376224560,
+        "actual_pointer": 496412561712,
+        "expected_pointer": 496412561712,
+        "no_copy": true
+      },
+      {
+        "expert_id": 183,
+        "tensor": "w1_packed",
+        "absolute_offset": 2918011184,
+        "actual_pointer": 483954348336,
+        "expected_pointer": 483954348336,
+        "no_copy": true
+      },
+      {
+        "expert_id": 183,
+        "tensor": "w1_scale",
+        "absolute_offset": 2923516208,
+        "actual_pointer": 483959853360,
+        "expected_pointer": 483959853360,
+        "no_copy": true
+      },
+      {
+        "expert_id": 183,
+        "tensor": "w2_packed",
+        "absolute_offset": 2923860272,
+        "actual_pointer": 483960197424,
+        "expected_pointer": 483960197424,
+        "no_copy": true
+      },
+      {
+        "expert_id": 183,
+        "tensor": "w2_scale",
+        "absolute_offset": 2929365296,
+        "actual_pointer": 483965702448,
+        "expected_pointer": 483965702448,
+        "no_copy": true
+      },
+      {
+        "expert_id": 183,
+        "tensor": "w3_packed",
+        "absolute_offset": 2929709360,
+        "actual_pointer": 483966046512,
+        "expected_pointer": 483966046512,
+        "no_copy": true
+      },
+      {
+        "expert_id": 183,
+        "tensor": "w3_scale",
+        "absolute_offset": 2935214384,
+        "actual_pointer": 483971551536,
+        "expected_pointer": 483971551536,
+        "no_copy": true
+      },
+      {
+        "expert_id": 720,
+        "tensor": "w1_packed",
+        "absolute_offset": 13393727792,
+        "actual_pointer": 494430064944,
+        "expected_pointer": 494430064944,
+        "no_copy": true
+      },
+      {
+        "expert_id": 720,
+        "tensor": "w1_scale",
+        "absolute_offset": 13399232816,
+        "actual_pointer": 494435569968,
+        "expected_pointer": 494435569968,
+        "no_copy": true
+      },
+      {
+        "expert_id": 720,
+        "tensor": "w2_packed",
+        "absolute_offset": 13399576880,
+        "actual_pointer": 494435914032,
+        "expected_pointer": 494435914032,
+        "no_copy": true
+      },
+      {
+        "expert_id": 720,
+        "tensor": "w2_scale",
+        "absolute_offset": 13405081904,
+        "actual_pointer": 494441419056,
+        "expected_pointer": 494441419056,
+        "no_copy": true
+      },
+      {
+        "expert_id": 720,
+        "tensor": "w3_packed",
+        "absolute_offset": 13405425968,
+        "actual_pointer": 494441763120,
+        "expected_pointer": 494441763120,
+        "no_copy": true
+      },
+      {
+        "expert_id": 720,
+        "tensor": "w3_scale",
+        "absolute_offset": 13410930992,
+        "actual_pointer": 494447268144,
+        "expected_pointer": 494447268144,
+        "no_copy": true
+      },
+      {
+        "expert_id": 109,
+        "tensor": "w1_packed",
+        "absolute_offset": 1479135536,
+        "actual_pointer": 482515472688,
+        "expected_pointer": 482515472688,
+        "no_copy": true
+      },
+      {
+        "expert_id": 109,
+        "tensor": "w1_scale",
+        "absolute_offset": 1484640560,
+        "actual_pointer": 482520977712,
+        "expected_pointer": 482520977712,
+        "no_copy": true
+      },
+      {
+        "expert_id": 109,
+        "tensor": "w2_packed",
+        "absolute_offset": 1484984624,
+        "actual_pointer": 482521321776,
+        "expected_pointer": 482521321776,
+        "no_copy": true
+      },
+      {
+        "expert_id": 109,
+        "tensor": "w2_scale",
+        "absolute_offset": 1490489648,
+        "actual_pointer": 482526826800,
+        "expected_pointer": 482526826800,
+        "no_copy": true
+      },
+      {
+        "expert_id": 109,
+        "tensor": "w3_packed",
+        "absolute_offset": 1490833712,
+        "actual_pointer": 482527170864,
+        "expected_pointer": 482527170864,
+        "no_copy": true
+      },
+      {
+        "expert_id": 109,
+        "tensor": "w3_scale",
+        "absolute_offset": 1496338736,
+        "actual_pointer": 482532675888,
+        "expected_pointer": 482532675888,
+        "no_copy": true
+      },
+      {
+        "expert_id": 355,
+        "tensor": "w1_packed",
+        "absolute_offset": 6269538608,
+        "actual_pointer": 487305875760,
+        "expected_pointer": 487305875760,
+        "no_copy": true
+      },
+      {
+        "expert_id": 355,
+        "tensor": "w1_scale",
+        "absolute_offset": 6275043632,
+        "actual_pointer": 487311380784,
+        "expected_pointer": 487311380784,
+        "no_copy": true
+      },
+      {
+        "expert_id": 355,
+        "tensor": "w2_packed",
+        "absolute_offset": 6275387696,
+        "actual_pointer": 487311724848,
+        "expected_pointer": 487311724848,
+        "no_copy": true
+      },
+      {
+        "expert_id": 355,
+        "tensor": "w2_scale",
+        "absolute_offset": 6280892720,
+        "actual_pointer": 487317229872,
+        "expected_pointer": 487317229872,
+        "no_copy": true
+      },
+      {
+        "expert_id": 355,
+        "tensor": "w3_packed",
+        "absolute_offset": 6281236784,
+        "actual_pointer": 487317573936,
+        "expected_pointer": 487317573936,
+        "no_copy": true
+      },
+      {
+        "expert_id": 355,
+        "tensor": "w3_scale",
+        "absolute_offset": 6286741808,
+        "actual_pointer": 487323078960,
+        "expected_pointer": 487323078960,
+        "no_copy": true
+      },
+      {
+        "expert_id": 37,
+        "tensor": "w1_packed",
+        "absolute_offset": 6550294832,
+        "actual_pointer": 487586631984,
+        "expected_pointer": 487586631984,
+        "no_copy": true
+      },
+      {
+        "expert_id": 37,
+        "tensor": "w1_scale",
+        "absolute_offset": 6555799856,
+        "actual_pointer": 487592137008,
+        "expected_pointer": 487592137008,
+        "no_copy": true
+      },
+      {
+        "expert_id": 37,
+        "tensor": "w2_packed",
+        "absolute_offset": 6556143920,
+        "actual_pointer": 487592481072,
+        "expected_pointer": 487592481072,
+        "no_copy": true
+      },
+      {
+        "expert_id": 37,
+        "tensor": "w2_scale",
+        "absolute_offset": 6561648944,
+        "actual_pointer": 487597986096,
+        "expected_pointer": 487597986096,
+        "no_copy": true
+      },
+      {
+        "expert_id": 37,
+        "tensor": "w3_packed",
+        "absolute_offset": 6561993008,
+        "actual_pointer": 487598330160,
+        "expected_pointer": 487598330160,
+        "no_copy": true
+      },
+      {
+        "expert_id": 37,
+        "tensor": "w3_scale",
+        "absolute_offset": 6567498032,
+        "actual_pointer": 487603835184,
+        "expected_pointer": 487603835184,
+        "no_copy": true
+      },
+      {
+        "expert_id": 704,
+        "tensor": "w1_packed",
+        "absolute_offset": 13077877040,
+        "actual_pointer": 494114214192,
+        "expected_pointer": 494114214192,
+        "no_copy": true
+      },
+      {
+        "expert_id": 704,
+        "tensor": "w1_scale",
+        "absolute_offset": 13083382064,
+        "actual_pointer": 494119719216,
+        "expected_pointer": 494119719216,
+        "no_copy": true
+      },
+      {
+        "expert_id": 704,
+        "tensor": "w2_packed",
+        "absolute_offset": 13083726128,
+        "actual_pointer": 494120063280,
+        "expected_pointer": 494120063280,
+        "no_copy": true
+      },
+      {
+        "expert_id": 704,
+        "tensor": "w2_scale",
+        "absolute_offset": 13089231152,
+        "actual_pointer": 494125568304,
+        "expected_pointer": 494125568304,
+        "no_copy": true
+      },
+      {
+        "expert_id": 704,
+        "tensor": "w3_packed",
+        "absolute_offset": 13089575216,
+        "actual_pointer": 494125912368,
+        "expected_pointer": 494125912368,
+        "no_copy": true
+      },
+      {
+        "expert_id": 704,
+        "tensor": "w3_scale",
+        "absolute_offset": 13095080240,
+        "actual_pointer": 494131417392,
+        "expected_pointer": 494131417392,
+        "no_copy": true
+      },
+      {
+        "expert_id": 700,
+        "tensor": "w1_packed",
+        "absolute_offset": 13007687984,
+        "actual_pointer": 494044025136,
+        "expected_pointer": 494044025136,
+        "no_copy": true
+      },
+      {
+        "expert_id": 700,
+        "tensor": "w1_scale",
+        "absolute_offset": 13013193008,
+        "actual_pointer": 494049530160,
+        "expected_pointer": 494049530160,
+        "no_copy": true
+      },
+      {
+        "expert_id": 700,
+        "tensor": "w2_packed",
+        "absolute_offset": 13013537072,
+        "actual_pointer": 494049874224,
+        "expected_pointer": 494049874224,
+        "no_copy": true
+      },
+      {
+        "expert_id": 700,
+        "tensor": "w2_scale",
+        "absolute_offset": 13019042096,
+        "actual_pointer": 494055379248,
+        "expected_pointer": 494055379248,
+        "no_copy": true
+      },
+      {
+        "expert_id": 700,
+        "tensor": "w3_packed",
+        "absolute_offset": 13019386160,
+        "actual_pointer": 494055723312,
+        "expected_pointer": 494055723312,
+        "no_copy": true
+      },
+      {
+        "expert_id": 700,
+        "tensor": "w3_scale",
+        "absolute_offset": 13024891184,
+        "actual_pointer": 494061228336,
+        "expected_pointer": 494061228336,
+        "no_copy": true
+      }
+    ]
+  },
+  "pread_external_scalar": {
+    "samples_ms": [
+      6.311125,
+      6.391417,
+      5.612125,
+      5.95225,
+      6.134416,
+      6.873834,
+      6.5065,
+      7.356,
+      6.130584,
+      6.332167,
+      5.888334,
+      6.223417,
+      5.956834,
+      6.572042,
+      6.092833,
+      6.490167,
+      6.404333,
+      6.364542,
+      6.197834,
+      6.538166,
+      7.021,
+      7.080541,
+      6.303167,
+      6.4285,
+      6.627042,
+      6.972292,
+      6.684875,
+      5.878375,
+      6.431583,
+      7.07125,
+      7.278708,
+      6.992916,
+      7.159041,
+      7.48975,
+      6.966042,
+      7.329833,
+      6.32075,
+      6.052,
+      6.973917,
+      7.011416,
+      7.5145,
+      7.168208,
+      7.559666,
+      7.343458,
+      7.399167,
+      7.68075,
+      6.998667,
+      7.975,
+      7.54875,
+      7.3915
+    ],
+    "median_ms": 6.6559585000000006,
+    "p90_ms": 7.492225,
+    "minimum_ms": 5.612125,
+    "mean_ms": 6.73963168,
+    "standard_deviation_ms": 0.5627667289334166
+  },
+  "mmap_scalar": {
+    "samples_ms": [
+      1.307167,
+      2.219375,
+      2.234542,
+      1.509334,
+      1.404375,
+      1.953167,
+      2.279542,
+      3.462333,
+      1.129209,
+      2.075541,
+      1.994333,
+      2.133583,
+      1.581875,
+      2.195334,
+      1.34875,
+      2.371709,
+      2.185458,
+      2.416458,
+      1.3025,
+      2.826834,
+      2.625584,
+      3.095416,
+      1.090875,
+      1.980292,
+      2.119666,
+      2.6835,
+      1.169083,
+      2.113291,
+      1.574208,
+      1.913083,
+      2.496417,
+      2.81775,
+      2.493417,
+      2.833167,
+      2.511667,
+      2.850708,
+      1.298417,
+      1.860042,
+      2.487417,
+      2.821541,
+      2.925542,
+      2.840792,
+      2.880542,
+      2.846625,
+      2.972,
+      2.930208,
+      2.891916,
+      2.598667,
+      2.864708,
+      2.844542
+    ],
+    "median_ms": 2.3256255,
+    "p90_ms": 2.8952786,
+    "minimum_ms": 1.090875,
+    "mean_ms": 2.26725004,
+    "standard_deviation_ms": 0.6049208285728624
+  },
+  "median_speedup": 2.8620078770206123,
+  "median_improvement_percent": 65.05949518765779,
+  "decision": "PROMOTE"
+}

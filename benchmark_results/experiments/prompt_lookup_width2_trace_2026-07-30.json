@@ -1,0 +1,148 @@
+{
+  "schema": "k3.prompt_lookup_offline_acceptance.v1",
+  "source_trace": "benchmark_results/sequence_64tok_2026-07-28.json",
+  "width": 2,
+  "max_ngram": 8,
+  "opportunities": 22,
+  "tokens_in_trace": 64,
+  "coverage": 0.3492063492063492,
+  "accepted_tokens": 4,
+  "proposed_tokens": 43,
+  "token_acceptance_rate": 0.09302325581395349,
+  "mean_accepted_prefix": 0.18181818181818182,
+  "full_acceptance_rate": 0.045454545454545456,
+  "rows": [
+    {
+      "position": 12,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 13,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 22,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 24,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 26,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 29,
+      "proposed": 2,
+      "accepted_prefix": 2,
+      "full_accept": true
+    },
+    {
+      "position": 30,
+      "proposed": 2,
+      "accepted_prefix": 1,
+      "full_accept": false
+    },
+    {
+      "position": 31,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 34,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 37,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 41,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 42,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 44,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 46,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 47,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 50,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 52,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 53,
+      "proposed": 2,
+      "accepted_prefix": 1,
+      "full_accept": false
+    },
+    {
+      "position": 54,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 56,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 57,
+      "proposed": 2,
+      "accepted_prefix": 0,
+      "full_accept": false
+    },
+    {
+      "position": 63,
+      "proposed": 1,
+      "accepted_prefix": 0,
+      "full_accept": false
+    }
+  ]
+}

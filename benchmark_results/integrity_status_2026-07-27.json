@@ -1,0 +1,778 @@
+{
+  "checked_at": "2026-07-27T22:23:16",
+  "totals": {
+    "ok": 14,
+    "corrupt": 0,
+    "in_progress": 24,
+    "missing": 58,
+    "reference_header_error": 0
+  },
+  "shards": [
+    {
+      "file": "model-00001-of-000096.safetensors",
+      "expected_bytes": 2341216112,
+      "actual_bytes": 2341216112,
+      "tensor_count_expected": 23,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 23,
+      "status": "ok"
+    },
+    {
+      "file": "model-00002-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00003-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00004-of-000096.safetensors",
+      "expected_bytes": 16567501776,
+      "actual_bytes": 16567501776,
+      "tensor_count_expected": 5398,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5398,
+      "status": "ok"
+    },
+    {
+      "file": "model-00005-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00006-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00007-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00008-of-000096.safetensors",
+      "expected_bytes": 16567501776,
+      "actual_bytes": 16567501776,
+      "tensor_count_expected": 5398,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5398,
+      "status": "ok"
+    },
+    {
+      "file": "model-00009-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00010-of-000096.safetensors",
+      "expected_bytes": 16990911504,
+      "actual_bytes": 16990911504,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00011-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 16990916912,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00012-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 16567507176,
+      "tensor_count_expected": 5398,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5398,
+      "status": "ok"
+    },
+    {
+      "file": "model-00013-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 16990916912,
+      "tensor_count_expected": 5404,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5404,
+      "status": "ok"
+    },
+    {
+      "file": "model-00014-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 7287603200,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 42.891170839950725
+    },
+    {
+      "file": "model-00015-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 7440695296,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 43.79219399716408
+    },
+    {
+      "file": "model-00016-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 9069133824,
+      "tensor_count_expected": 5398,
+      "status": "in_progress",
+      "percent": 54.740485262247034
+    },
+    {
+      "file": "model-00017-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 7334789120,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 43.16888345690005
+    },
+    {
+      "file": "model-00018-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 3792699392,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 22.321923011237665
+    },
+    {
+      "file": "model-00019-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 3844079616,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 22.624321194138037
+    },
+    {
+      "file": "model-00020-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 3935305728,
+      "tensor_count_expected": 5398,
+      "status": "in_progress",
+      "percent": 23.75315541556401
+    },
+    {
+      "file": "model-00021-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 5708447744,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 33.597055259380106
+    },
+    {
+      "file": "model-00022-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 6413090816,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 37.74423033915664
+    },
+    {
+      "file": "model-00023-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 7133462528,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 41.98397629124961
+    },
+    {
+      "file": "model-00024-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 7004487680,
+      "tensor_count_expected": 5398,
+      "status": "in_progress",
+      "percent": 42.27846474179792
+    },
+    {
+      "file": "model-00025-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 6384779264,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 37.57760276898704
+    },
+    {
+      "file": "model-00026-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 976224256,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 5.745565475107068
+    },
+    {
+      "file": "model-00027-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 586153984,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 3.449807841659346
+    },
+    {
+      "file": "model-00028-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 718274560,
+      "tensor_count_expected": 5398,
+      "status": "in_progress",
+      "percent": 4.335441369480774
+    },
+    {
+      "file": "model-00029-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 901775360,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 5.307396679475917
+    },
+    {
+      "file": "model-00030-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 650117120,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 3.8262627224128702
+    },
+    {
+      "file": "model-00031-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 749731840,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 4.4125449137503265
+    },
+    {
+      "file": "model-00032-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 897581056,
+      "tensor_count_expected": 5398,
+      "status": "in_progress",
+      "percent": 5.4177194339788945
+    },
+    {
+      "file": "model-00033-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 766509056,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 4.51128717755453
+    },
+    {
+      "file": "model-00034-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 655360000,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 3.857119679851684
+    },
+    {
+      "file": "model-00035-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 627048448,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 3.690492109682091
+    },
+    {
+      "file": "model-00036-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 1656750080,
+      "tensor_count_expected": 5398,
+      "status": "in_progress",
+      "percent": 9.999996151503101
+    },
+    {
+      "file": "model-00037-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 1696595968,
+      "tensor_count_expected": 5404,
+      "status": "in_progress",
+      "percent": 9.985311427200038
+    },
+    {
+      "file": "model-00038-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00039-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00040-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00041-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00042-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00043-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00044-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00045-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00046-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00047-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00048-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00049-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00050-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00051-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00052-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00053-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00054-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00055-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00056-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00057-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00058-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00059-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00060-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00061-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00062-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00063-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00064-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00065-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00066-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00067-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00068-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00069-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00070-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00071-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00072-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00073-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00074-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00075-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00076-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00077-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00078-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00079-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00080-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00081-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00082-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00083-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00084-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00085-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00086-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00087-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00088-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00089-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00090-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00091-of-000096.safetensors",
+      "expected_bytes": 16990916912,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5404,
+      "status": "missing"
+    },
+    {
+      "file": "model-00092-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00093-of-000096.safetensors",
+      "expected_bytes": 16567507176,
+      "actual_bytes": 0,
+      "tensor_count_expected": 5398,
+      "status": "missing"
+    },
+    {
+      "file": "model-00094-of-000096.safetensors",
+      "expected_bytes": 4697664072,
+      "actual_bytes": 4697664072,
+      "tensor_count_expected": 5,
+      "header_valid": true,
+      "region_matches_length": true,
+      "tensor_count_ok": true,
+      "issues": [],
+      "tensor_count": 5,
+      "status": "ok"
+    },
+    {
+      "file": "model-00095-of-000096.safetensors",
+      "expected_bytes": 92289328,
+      "actual_bytes": 0,
+      "tensor_count_expected": 3,
+      "status": "missing"
+    },
+    {
+      "file": "model-00096-of-000096.safetensors",
+      "expected_bytes": 802448352,
+      "actual_bytes": 0,
+      "tensor_count_expected": 165,
+      "status": "missing"
+    }
+  ]
+}

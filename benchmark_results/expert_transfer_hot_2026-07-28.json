@@ -1,0 +1,455 @@
+{
+  "status": "complete",
+  "system": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "mlx": "0.32.0",
+    "device": "Device(gpu, 0)"
+  },
+  "configuration": {
+    "shard": "$K3_CACHE_DIR/model-00002-of-000096.safetensors",
+    "experts": [
+      645,
+      109,
+      672,
+      682,
+      894,
+      743,
+      565,
+      427,
+      691,
+      553,
+      607,
+      366,
+      617,
+      647,
+      501,
+      806
+    ],
+    "workers": 16,
+    "no_cache": false,
+    "warmup": 1,
+    "iterations": 5,
+    "bytes_per_expert": 17547264,
+    "bytes_per_layer_selection": 280756224,
+    "gib_per_full_92_layer_token": 24.0556640625
+  },
+  "production_six_array": {
+    "rows": [
+      {
+        "parallel_pread": {
+          "wall_ms": 3.554542,
+          "worker_service_sum_ms": 34.33521,
+          "worker_service_median_ms": 2.047625,
+          "worker_service_max_ms": 3.1065,
+          "completion_order": [
+            645,
+            672,
+            894,
+            743,
+            565,
+            553,
+            427,
+            691,
+            607,
+            366,
+            617,
+            647,
+            501,
+            109,
+            806,
+            682
+          ]
+        },
+        "numpy_views_ms": 0.046583,
+        "mlx_construct_ms": 14.154042,
+        "mlx_eval_ms": 0.109083,
+        "first_compute_ms": 4.093916,
+        "repeated_compute_ms": 3.428833,
+        "sum_serial_stages_ms": 21.958166
+      },
+      {
+        "parallel_pread": {
+          "wall_ms": 3.353875,
+          "worker_service_sum_ms": 34.13492,
+          "worker_service_median_ms": 2.0570000000000004,
+          "worker_service_max_ms": 2.827667,
+          "completion_order": [
+            645,
+            109,
+            672,
+            894,
+            743,
+            427,
+            691,
+            607,
+            553,
+            366,
+            501,
+            617,
+            647,
+            682,
+            806,
+            565
+          ]
+        },
+        "numpy_views_ms": 0.046667,
+        "mlx_construct_ms": 14.326791,
+        "mlx_eval_ms": 0.103833,
+        "first_compute_ms": 4.497875,
+        "repeated_compute_ms": 3.047958,
+        "sum_serial_stages_ms": 22.329041000000004
+      },
+      {
+        "parallel_pread": {
+          "wall_ms": 3.892709,
+          "worker_service_sum_ms": 32.033584,
+          "worker_service_median_ms": 1.8982915,
+          "worker_service_max_ms": 2.688,
+          "completion_order": [
+            645,
+            672,
+            682,
+            743,
+            109,
+            565,
+            427,
+            691,
+            894,
+            366,
+            553,
+            501,
+            607,
+            617,
+            647,
+            806
+          ]
+        },
+        "numpy_views_ms": 0.040875,
+        "mlx_construct_ms": 14.30425,
+        "mlx_eval_ms": 0.097916,
+        "first_compute_ms": 4.659917,
+        "repeated_compute_ms": 2.9635,
+        "sum_serial_stages_ms": 22.995667
+      },
+      {
+        "parallel_pread": {
+          "wall_ms": 3.790917,
+          "worker_service_sum_ms": 30.877209,
+          "worker_service_median_ms": 1.8782085,
+          "worker_service_max_ms": 2.571583,
+          "completion_order": [
+            645,
+            109,
+            682,
+            672,
+            894,
+            743,
+            565,
+            427,
+            553,
+            366,
+            691,
+            617,
+            607,
+            647,
+            501,
+            806
+          ]
+        },
+        "numpy_views_ms": 0.039334,
+        "mlx_construct_ms": 14.392334,
+        "mlx_eval_ms": 0.095167,
+        "first_compute_ms": 4.374375,
+        "repeated_compute_ms": 2.70825,
+        "sum_serial_stages_ms": 22.692127
+      },
+      {
+        "parallel_pread": {
+          "wall_ms": 3.617583,
+          "worker_service_sum_ms": 32.222541,
+          "worker_service_median_ms": 1.8951245,
+          "worker_service_max_ms": 2.691125,
+          "completion_order": [
+            682,
+            672,
+            894,
+            743,
+            565,
+            607,
+            109,
+            645,
+            553,
+            366,
+            691,
+            617,
+            427,
+            647,
+            501,
+            806
+          ]
+        },
+        "numpy_views_ms": 0.040166,
+        "mlx_construct_ms": 15.083792,
+        "mlx_eval_ms": 0.105875,
+        "first_compute_ms": 3.459041,
+        "repeated_compute_ms": 2.592209,
+        "sum_serial_stages_ms": 22.306457
+      }
+    ],
+    "aggregate": {
+      "pread_wall": {
+        "samples_ms": [
+          3.554542,
+          3.353875,
+          3.892709,
+          3.790917,
+          3.617583
+        ],
+        "median_ms": 3.617583,
+        "min_ms": 3.353875,
+        "max_ms": 3.892709,
+        "mean_ms": 3.6419252
+      },
+      "numpy_views": {
+        "samples_ms": [
+          0.046583,
+          0.046667,
+          0.040875,
+          0.039334,
+          0.040166
+        ],
+        "median_ms": 0.040875,
+        "min_ms": 0.039334,
+        "max_ms": 0.046667,
+        "mean_ms": 0.042725
+      },
+      "mlx_construct": {
+        "samples_ms": [
+          14.154042,
+          14.326791,
+          14.30425,
+          14.392334,
+          15.083792
+        ],
+        "median_ms": 14.326791,
+        "min_ms": 14.154042,
+        "max_ms": 15.083792,
+        "mean_ms": 14.452241800000001
+      },
+      "mlx_eval": {
+        "samples_ms": [
+          0.109083,
+          0.103833,
+          0.097916,
+          0.095167,
+          0.105875
+        ],
+        "median_ms": 0.103833,
+        "min_ms": 0.095167,
+        "max_ms": 0.109083,
+        "mean_ms": 0.10237479999999999
+      },
+      "first_compute": {
+        "samples_ms": [
+          4.093916,
+          4.497875,
+          4.659917,
+          4.374375,
+          3.459041
+        ],
+        "median_ms": 4.374375,
+        "min_ms": 3.459041,
+        "max_ms": 4.659917,
+        "mean_ms": 4.2170248
+      },
+      "repeated_compute": {
+        "samples_ms": [
+          3.428833,
+          3.047958,
+          2.9635,
+          2.70825,
+          2.592209
+        ],
+        "median_ms": 2.9635,
+        "min_ms": 2.592209,
+        "max_ms": 3.428833,
+        "mean_ms": 2.94815
+      },
+      "serial_sum": {
+        "samples_ms": [
+          21.958166,
+          22.329041000000004,
+          22.995667,
+          22.692127,
+          22.306457
+        ],
+        "median_ms": 22.329041000000004,
+        "min_ms": 21.958166,
+        "max_ms": 22.995667,
+        "mean_ms": 22.4562916
+      }
+    }
+  },
+  "fixed_record_arena": {
+    "rows": [
+      {
+        "parallel_preadv_into_reused_arena": {
+          "wall_ms": 3.840625,
+          "worker_service_sum_ms": 31.110207,
+          "worker_service_median_ms": 1.89975,
+          "worker_service_max_ms": 2.718875
+        },
+        "mlx_construct_one_array_ms": 14.027416,
+        "mlx_eval_one_array_ms": 0.002459,
+        "mlx_view_eval_ms": 0.232125,
+        "first_compute_ms": 4.670458,
+        "sum_serial_stages_ms": 22.773083000000003,
+        "identical_to_production": true
+      },
+      {
+        "parallel_preadv_into_reused_arena": {
+          "wall_ms": 3.848792,
+          "worker_service_sum_ms": 29.205834,
+          "worker_service_median_ms": 1.7656459999999998,
+          "worker_service_max_ms": 2.807833
+        },
+        "mlx_construct_one_array_ms": 13.700666,
+        "mlx_eval_one_array_ms": 0.00475,
+        "mlx_view_eval_ms": 0.20175,
+        "first_compute_ms": 4.89125,
+        "sum_serial_stages_ms": 22.647208000000003,
+        "identical_to_production": true
+      },
+      {
+        "parallel_preadv_into_reused_arena": {
+          "wall_ms": 3.650541,
+          "worker_service_sum_ms": 33.288001,
+          "worker_service_median_ms": 2.009,
+          "worker_service_max_ms": 2.84375
+        },
+        "mlx_construct_one_array_ms": 13.290583,
+        "mlx_eval_one_array_ms": 0.003458,
+        "mlx_view_eval_ms": 0.193875,
+        "first_compute_ms": 4.4845,
+        "sum_serial_stages_ms": 21.622956999999996,
+        "identical_to_production": true
+      },
+      {
+        "parallel_preadv_into_reused_arena": {
+          "wall_ms": 3.295917,
+          "worker_service_sum_ms": 34.290126,
+          "worker_service_median_ms": 2.1217705000000002,
+          "worker_service_max_ms": 2.730084
+        },
+        "mlx_construct_one_array_ms": 14.342416,
+        "mlx_eval_one_array_ms": 0.002083,
+        "mlx_view_eval_ms": 0.21025,
+        "first_compute_ms": 4.956625,
+        "sum_serial_stages_ms": 22.807290999999996,
+        "identical_to_production": true
+      },
+      {
+        "parallel_preadv_into_reused_arena": {
+          "wall_ms": 3.754125,
+          "worker_service_sum_ms": 34.197667,
+          "worker_service_median_ms": 1.924583,
+          "worker_service_max_ms": 2.85175
+        },
+        "mlx_construct_one_array_ms": 13.199084,
+        "mlx_eval_one_array_ms": 0.002,
+        "mlx_view_eval_ms": 0.181958,
+        "first_compute_ms": 4.17325,
+        "sum_serial_stages_ms": 21.310417,
+        "identical_to_production": true
+      }
+    ],
+    "aggregate": {
+      "pread_wall": {
+        "samples_ms": [
+          3.840625,
+          3.848792,
+          3.650541,
+          3.295917,
+          3.754125
+        ],
+        "median_ms": 3.754125,
+        "min_ms": 3.295917,
+        "max_ms": 3.848792,
+        "mean_ms": 3.678
+      },
+      "mlx_construct": {
+        "samples_ms": [
+          14.027416,
+          13.700666,
+          13.290583,
+          14.342416,
+          13.199084
+        ],
+        "median_ms": 13.700666,
+        "min_ms": 13.199084,
+        "max_ms": 14.342416,
+        "mean_ms": 13.712033
+      },
+      "mlx_eval": {
+        "samples_ms": [
+          0.002459,
+          0.00475,
+          0.003458,
+          0.002083,
+          0.002
+        ],
+        "median_ms": 0.002459,
+        "min_ms": 0.002,
+        "max_ms": 0.00475,
+        "mean_ms": 0.00295
+      },
+      "mlx_views_eval": {
+        "samples_ms": [
+          0.232125,
+          0.20175,
+          0.193875,
+          0.21025,
+          0.181958
+        ],
+        "median_ms": 0.20175,
+        "min_ms": 0.181958,
+        "max_ms": 0.232125,
+        "mean_ms": 0.2039916
+      },
+      "first_compute": {
+        "samples_ms": [
+          4.670458,
+          4.89125,
+          4.4845,
+          4.956625,
+          4.17325
+        ],
+        "median_ms": 4.670458,
+        "min_ms": 4.17325,
+        "max_ms": 4.956625,
+        "mean_ms": 4.6352166
+      },
+      "serial_sum": {
+        "samples_ms": [
+          22.773083000000003,
+          22.647208000000003,
+          21.622956999999996,
+          22.807290999999996,
+          21.310417
+        ],
+        "median_ms": 22.647208000000003,
+        "min_ms": 21.310417,
+        "max_ms": 22.807290999999996,
+        "mean_ms": 22.2321912
+      }
+    },
+    "all_outputs_identical_to_production": true
+  },
+  "measurement_notes": [
+    "All stage timers begin after a completed MLX synchronization marker.",
+    "mx.array construction and the following mx.eval are reported separately.",
+    "F_NOCACHE bypasses normal caching for this descriptor but is not proof that already-resident system pages were absent.",
+    "Stage sums are isolated serial costs, not a prediction of production wall time where static MoE work overlaps expert loading."
+  ]
+}

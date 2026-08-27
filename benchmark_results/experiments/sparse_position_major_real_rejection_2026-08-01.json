@@ -1,0 +1,8 @@
+{
+  "schema": "k3.sparse_position_major_real.v1",
+  "scope": "four real-route layers, three consecutive positions, unique-expert grouped projections",
+  "exact": false,
+  "max_abs_diff": 5.960464477539063e-08,
+  "decision": "reject",
+  "reason": "batched quantized matmul changes low-order arithmetic relative to per-position calls; strict bit-exact protected outputs fail"
+}

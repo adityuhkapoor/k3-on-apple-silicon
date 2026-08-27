@@ -1,0 +1,13 @@
+{
+  "schema": "k3.double_buffered_grouped_full_depth.v1",
+  "scope": "four consecutive full-depth autoregressive tokens, real K3, direct grouped ingestion",
+  "token_chain": [163584, 220, 41325, 378, 375],
+  "exact_token_chain": true,
+  "control_ms": [113301.04954200215, 8048.660917003872, 4754.6339580003405, 3000.140542004374],
+  "double_buffered_ms": [21319.429165996553, 9086.581416995614, 4720.391833994654, 3473.9576670035603],
+  "steady_state_control_median_ms": 4754.6339580003405,
+  "steady_state_candidate_median_ms": 4720.391833994654,
+  "steady_state_speedup": 1.007127362168898,
+  "decision": "reject",
+  "reason": "cold first-token state contaminated the run and steady-state improvement was below the 10% gate; repeated same-process A/B hit resident-memory ceiling"
+}

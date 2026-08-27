@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import platform
 from pathlib import Path
 import subprocess
@@ -57,15 +58,36 @@ def promotion_decision(
     timing, reference = result.get("timing", {}), result.get("reference_timing", {})
     if not timing or not reference:
         return "Reject"
-    speedup = reference["median_ms"] / timing["median_ms"]
-    if speedup < min_speedup:
+    required_timing = ("median_ms", "p90_ms")
+    try:
+        values = [float(timing[field]) for field in required_timing]
+        ref_values = [float(reference[field]) for field in required_timing]
+    except (KeyError, TypeError, ValueError):
         return "Reject"
-    if timing["p90_ms"] > reference["p90_ms"] * (1 + p90_regression_limit):
+    if any(not math.isfinite(value) or value <= 0 for value in values + ref_values):
+        return "Reject"
+    if not math.isfinite(float(min_speedup)) or min_speedup <= 0:
+        return "Reject"
+    if not math.isfinite(float(p90_regression_limit)) or p90_regression_limit < 0:
+        return "Reject"
+    speedup = ref_values[0] / values[0]
+    if not math.isfinite(speedup) or speedup < float(min_speedup):
+        return "Reject"
+    if values[1] > ref_values[1] * (1 + p90_regression_limit):
         return "Reject"
     memory = timing.get("memory_bytes")
     if memory_limit_bytes is not None and (memory is None or memory > memory_limit_bytes):
         return "Reject"
-    if not result.get("second_clean_session", False):
+    # A caller-supplied boolean is not evidence that an independent rerun
+    # occurred.  Promotion requires coordinator-owned session attestations.
+    clean_sessions = result.get("clean_sessions")
+    if not isinstance(clean_sessions, Mapping):
+        return "Validate"
+    try:
+        session_count = int(clean_sessions["count"])
+    except (KeyError, TypeError, ValueError):
+        return "Validate"
+    if session_count < 2 or clean_sessions.get("independent") is not True or clean_sessions.get("attested") is not True:
         return "Validate"
     return "Promote"
 

@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_screen8_postreboot_v4",
+  "elapsed_seconds": 319.45911320899995,
+  "exit_code": 16,
+  "reason": "page-outs grew by 2713, allowance 0",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-02T00:17:15.313406+00:00"
+}

@@ -169,6 +169,8 @@ def kda_step(
     hidden: mx.array,
     weights: dict[str, mx.array],
     state: KDAState,
+    *,
+    fuse_qkv: bool = False,
 ) -> tuple[mx.array, KDAState]:
     """Run official K3 Layer 1 KDA for one generation token.
 
@@ -180,9 +182,19 @@ def kda_step(
     `hidden @ mx.transpose(weight)`. q_conv1d/k_conv1d/v_conv1d/A_log/
     dt_bias/o_norm are never quantized and are untouched here.
     """
-    q_projected = _quantized_linear(hidden, weights["q_proj"])
-    k_projected = _quantized_linear(hidden, weights["k_proj"])
-    v_projected = _quantized_linear(hidden, weights["v_proj"])
+    if fuse_qkv:
+        fused = weights.get("qkv_proj")
+        if fused is None:
+            raise ValueError("fuse_qkv requested but qkv_proj is unavailable")
+        q_projected, k_projected, v_projected = mx.split(
+            _quantized_linear(hidden, fused),
+            [PROJECTION, 2 * PROJECTION],
+            axis=-1,
+        )
+    else:
+        q_projected = _quantized_linear(hidden, weights["q_proj"])
+        k_projected = _quantized_linear(hidden, weights["k_proj"])
+        v_projected = _quantized_linear(hidden, weights["v_proj"])
     q, q_state = causal_conv_step(
         q_projected, state.q_conv, weights["q_conv1d"]
     )
@@ -218,6 +230,8 @@ def kda_step_profiled(
     hidden: mx.array,
     weights: dict[str, mx.array],
     state: KDAState,
+    *,
+    fuse_qkv: bool = False,
 ) -> tuple[mx.array, KDAState, dict[str, float]]:
     """Diagnostic-only KDA path with exact equations and stage barriers."""
     profile: dict[str, float] = {}
@@ -227,12 +241,23 @@ def kda_step_profiled(
         mx.eval(*arrays)
         profile[label] = (time.perf_counter() - started) * 1000
 
-    q_projected = _quantized_linear(hidden, weights["q_proj"])
-    evaluate("q_projection_ms", q_projected)
-    k_projected = _quantized_linear(hidden, weights["k_proj"])
-    evaluate("k_projection_ms", k_projected)
-    v_projected = _quantized_linear(hidden, weights["v_proj"])
-    evaluate("v_projection_ms", v_projected)
+    if fuse_qkv:
+        fused = weights.get("qkv_proj")
+        if fused is None:
+            raise ValueError("fuse_qkv requested but qkv_proj is unavailable")
+        q_projected, k_projected, v_projected = mx.split(
+            _quantized_linear(hidden, fused),
+            [PROJECTION, 2 * PROJECTION],
+            axis=-1,
+        )
+        evaluate("qkv_projection_ms", q_projected, k_projected, v_projected)
+    else:
+        q_projected = _quantized_linear(hidden, weights["q_proj"])
+        evaluate("q_projection_ms", q_projected)
+        k_projected = _quantized_linear(hidden, weights["k_proj"])
+        evaluate("k_projection_ms", k_projected)
+        v_projected = _quantized_linear(hidden, weights["v_proj"])
+        evaluate("v_projection_ms", v_projected)
 
     q, q_state = causal_conv_step(
         q_projected, state.q_conv, weights["q_conv1d"]

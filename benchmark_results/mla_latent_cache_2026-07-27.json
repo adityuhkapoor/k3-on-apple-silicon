@@ -1,0 +1,380 @@
+{
+  "correction_2026-07-27": {
+    "status": "CORRECTED IN PLACE 2026-07-27 -- do not use the *_original_uncorrected fields for planning",
+    "what_was_wrong": "Both cache_bytes_at_tokens and extrapolation were computed from `MLALatentState.nbytes()` and `oracle_state.keys.size * 2 + oracle_state.values.size * 2` in mla_latent.py -- both hardcode a '* 2' (float16-bytes-per-element) assumption instead of reading the arrays' real .dtype/.nbytes. Neither the eager (oracle) nor the latent byte figures in the original file were measurements; both were formulas, and both were wrong, in different amounts.",
+    "resolution_of_the_2x_overstated_question": "An earlier note (in benchmark_results/mla_correctness_investigation_2026-07-27.json) suggested the previously-reported compression ratio was '2x overstated' because the eager cache was undercounted 2x. Checked directly (not assumed): the LATENT cache is ALSO undercounted by the same '* 2' formula bug, so the two errors partially cancel rather than one being isolated. Measured directly: kv_low (post kv_a_layernorm) is float32 for the same reason the eager cache is float32 (kda.rms_norm() unconditionally upcasts), but k_rot (never passed through rms_norm) stays float16 -- so the latent cache is a MIXED-dtype cache (2048 bytes/token for kv_low + 128 bytes/token for k_rot = 2,176 bytes/token/layer), undercounted by only 1.8889x (2176/1152), not the full 2x the eager cache was undercounted by (122880/61440 = 2x exactly, since the whole eager cache is uniformly float32). Net effect: the TRUE compression ratio (56.47x) is very slightly BETTER than originally reported (53.33x) -- about a 5.9% improvement -- not 2x worse (~26.7x) as the 'overstated' framing implied, and not 2x better (~106x) either, because the latent side was not measured correctly to begin with. The original 'overstated' claim was directionally backwards (true ratio is higher, not lower) but its implied magnitude (2x) does not apply to either side of the correction.",
+    "true_bytes_at_16_tokens_measured": {
+      "eager_reconstructed_bytes": 1966080,
+      "eager_dtype": "float32 (uniform)",
+      "latent_bytes": 34816,
+      "latent_dtype": "mixed: kv_low float32 (32768 bytes) + k_rot float16 (2048 bytes)",
+      "absorbed_bytes": 34816,
+      "absorbed_dtype": "identical cache representation to latent (mla_latent_absorbed_step uses the same MLALatentState)",
+      "compression_ratio": 56.470588235294116,
+      "arithmetic": "1966080 / 34816 = 56.470588... ; per-token-per-layer form: 122880 / 2176 = 56.470588..."
+    },
+    "per_token_per_layer_true_vs_formula": {
+      "eager_true": 122880,
+      "eager_formula_original": 61440,
+      "eager_true_over_formula_ratio": 2.0,
+      "latent_true": 2176,
+      "latent_formula_original": 1152,
+      "latent_true_over_formula_ratio": 1.8888888888888888
+    },
+    "root_cause": "kda.rms_norm() unconditionally does x.astype(mx.float32) then multiplies by the (float16) norm weight, so it always returns float32. kv_a_layernorm's output feeds both mla.py's key/value expansion (mla_step) and mla_latent.py's cached kv_low directly -- both inherit float32 from the same call. k_rot is sliced straight from compressed_kv (hidden @ kv_a_proj_with_mqa.T, both float16) before any norm is applied, so it alone stays float16; it is only the mla.py eager path that concatenates k_rot into a float32 key (via k_pass), which is why the eager cache is uniformly float32 while the latent cache is not.",
+    "measurement_method": "Ran the real (unmodified) mla_latent_step and mla_latent_absorbed_step from mla_latent.py against the same layer-3 shard, seed, and token count as this file's own generation, and read state.kv_low.dtype / state.k_rot.dtype / .nbytes directly after mx.eval at every step from 1 to 16 tokens (all 16 steps agreed, not just the endpoint). Cross-checked oracle_state.keys/.values the same way against mla_correctness_investigation_2026-07-27.json's independent measurement (1,966,080 bytes at 16 tokens) -- exact match.",
+    "evidence": "benchmark_results/mla_correctness_investigation_2026-07-27.json (question_2_cache_dtype) for the eager-cache measurement; this correction adds the equivalent direct measurement for the latent cache, not previously done. Reproducible by running mla_latent_step/mla_latent_absorbed_step and reading state.kv_low.dtype and state.k_rot.dtype directly -- k3_probe/mla_latent.py itself was left unmodified per instructions (its main() still prints the old formula-based numbers if rerun); only this result file was corrected.",
+    "cache_bytes_at_tokens_original_uncorrected": {
+      "tokens": 16,
+      "eager_reconstructed_bytes": 983040,
+      "latent_bytes": 18432,
+      "absorbed_bytes": 18432,
+      "compression_ratio": 53.333333333333336
+    },
+    "extrapolation_original_uncorrected": {
+      "eager_bytes_per_token_per_layer": 61440,
+      "latent_bytes_per_token_per_layer": 1152,
+      "contexts": [
+        {
+          "context_tokens": 4096,
+          "eager_reconstructed_cache_gib": 6.0577239990234375,
+          "latent_cache_gib": 0.5381927490234375,
+          "compression_ratio": 11.255677468742027,
+          "kda_fixed_mib": 443.109375
+        },
+        {
+          "context_tokens": 8192,
+          "eager_reconstructed_cache_gib": 11.682723999023438,
+          "latent_cache_gib": 0.6436614990234375,
+          "compression_ratio": 18.150416044378066,
+          "kda_fixed_mib": 443.109375
+        },
+        {
+          "context_tokens": 16384,
+          "eager_reconstructed_cache_gib": 22.932723999023438,
+          "latent_cache_gib": 0.8545989990234375,
+          "compression_ratio": 26.834484975092398,
+          "kda_fixed_mib": 443.109375
+        },
+        {
+          "context_tokens": 32768,
+          "eager_reconstructed_cache_gib": 45.43272399902344,
+          "latent_cache_gib": 1.2764739990234375,
+          "compression_ratio": 35.592361484669176,
+          "kda_fixed_mib": 443.109375
+        },
+        {
+          "context_tokens": 65536,
+          "eager_reconstructed_cache_gib": 90.43272399902344,
+          "latent_cache_gib": 2.1202239990234375,
+          "compression_ratio": 42.65243862944491,
+          "kda_fixed_mib": 443.109375
+        },
+        {
+          "context_tokens": 131072,
+          "eager_reconstructed_cache_gib": 180.43272399902344,
+          "latent_cache_gib": 3.8077239990234375,
+          "compression_ratio": 47.38597756699246,
+          "kda_fixed_mib": 443.109375
+        }
+      ]
+    }
+  },
+  "layer": 3,
+  "shard": "model-00004-of-000096.safetensors",
+  "tokens": 16,
+  "seed": 20260727,
+  "correctness": {
+    "latent_vs_oracle": [
+      {
+        "token": 0,
+        "max_abs_error": 0.0,
+        "relative_l2_error": 0.0
+      },
+      {
+        "token": 1,
+        "max_abs_error": 1.9371509552001953e-07,
+        "relative_l2_error": 2.813751047749644e-07
+      },
+      {
+        "token": 2,
+        "max_abs_error": 1.341104507446289e-07,
+        "relative_l2_error": 2.8161288360857535e-07
+      },
+      {
+        "token": 3,
+        "max_abs_error": 1.4528632164001465e-07,
+        "relative_l2_error": 2.9346321727786636e-07
+      },
+      {
+        "token": 4,
+        "max_abs_error": 1.2665987014770508e-07,
+        "relative_l2_error": 2.887393905113776e-07
+      },
+      {
+        "token": 5,
+        "max_abs_error": 2.2798776626586914e-06,
+        "relative_l2_error": 4.822877432666478e-06
+      },
+      {
+        "token": 6,
+        "max_abs_error": 1.043081283569336e-07,
+        "relative_l2_error": 2.9143203503062636e-07
+      },
+      {
+        "token": 7,
+        "max_abs_error": 1.2665987014770508e-07,
+        "relative_l2_error": 2.956013407831632e-07
+      },
+      {
+        "token": 8,
+        "max_abs_error": 1.1920928955078125e-07,
+        "relative_l2_error": 2.949105891285267e-07
+      },
+      {
+        "token": 9,
+        "max_abs_error": 1.341104507446289e-07,
+        "relative_l2_error": 2.8962441963059407e-07
+      },
+      {
+        "token": 10,
+        "max_abs_error": 1.1175870895385742e-07,
+        "relative_l2_error": 2.880507814995859e-07
+      },
+      {
+        "token": 11,
+        "max_abs_error": 1.0803341865539551e-07,
+        "relative_l2_error": 2.99368222424056e-07
+      },
+      {
+        "token": 12,
+        "max_abs_error": 1.1920928955078125e-07,
+        "relative_l2_error": 3.0103806496564463e-07
+      },
+      {
+        "token": 13,
+        "max_abs_error": 1.1920928955078125e-07,
+        "relative_l2_error": 2.8110117733636137e-07
+      },
+      {
+        "token": 14,
+        "max_abs_error": 1.1920928955078125e-07,
+        "relative_l2_error": 2.8453875699868733e-07
+      },
+      {
+        "token": 15,
+        "max_abs_error": 1.3917684555053711e-05,
+        "relative_l2_error": 4.5366148329309866e-05
+      }
+    ],
+    "absorbed_vs_oracle": [
+      {
+        "token": 0,
+        "max_abs_error": 0.00022661685943603516,
+        "relative_l2_error": 0.0003437402521810124
+      },
+      {
+        "token": 1,
+        "max_abs_error": 0.00022292137145996094,
+        "relative_l2_error": 0.00033250981117958426
+      },
+      {
+        "token": 2,
+        "max_abs_error": 0.0002002120018005371,
+        "relative_l2_error": 0.0003291051564446212
+      },
+      {
+        "token": 3,
+        "max_abs_error": 0.00019374489784240723,
+        "relative_l2_error": 0.0003437560387709917
+      },
+      {
+        "token": 4,
+        "max_abs_error": 0.00017979741096496582,
+        "relative_l2_error": 0.00034187532349471664
+      },
+      {
+        "token": 5,
+        "max_abs_error": 0.0001735687255859375,
+        "relative_l2_error": 0.00034528622232041917
+      },
+      {
+        "token": 6,
+        "max_abs_error": 0.0001697540283203125,
+        "relative_l2_error": 0.00034965912279912904
+      },
+      {
+        "token": 7,
+        "max_abs_error": 0.00018227100372314453,
+        "relative_l2_error": 0.00033987895135050125
+      },
+      {
+        "token": 8,
+        "max_abs_error": 0.00016224384307861328,
+        "relative_l2_error": 0.00034035839479174093
+      },
+      {
+        "token": 9,
+        "max_abs_error": 0.00016927719116210938,
+        "relative_l2_error": 0.00034264196424367696
+      },
+      {
+        "token": 10,
+        "max_abs_error": 0.00016558170318603516,
+        "relative_l2_error": 0.0003430807815818749
+      },
+      {
+        "token": 11,
+        "max_abs_error": 0.00013083219528198242,
+        "relative_l2_error": 0.000344802634695439
+      },
+      {
+        "token": 12,
+        "max_abs_error": 0.00013962388038635254,
+        "relative_l2_error": 0.00033853477932479977
+      },
+      {
+        "token": 13,
+        "max_abs_error": 0.00016102194786071777,
+        "relative_l2_error": 0.00033572048791951606
+      },
+      {
+        "token": 14,
+        "max_abs_error": 0.00015556812286376953,
+        "relative_l2_error": 0.0003423262267955983
+      },
+      {
+        "token": 15,
+        "max_abs_error": 0.00016322731971740723,
+        "relative_l2_error": 0.0003460483366229325
+      }
+    ],
+    "latent_error_grows_with_position": true,
+    "absorbed_error_grows_with_position": false
+  },
+  "cache_bytes_at_tokens": {
+    "tokens": 16,
+    "eager_reconstructed_bytes": 1966080,
+    "latent_bytes": 34816,
+    "absorbed_bytes": 34816,
+    "compression_ratio": 56.470588235294116,
+    "note": "CORRECTED 2026-07-27 -- see correction_2026-07-27 above. These are real measured .nbytes (eager cache uniformly float32; latent cache is kv_low float32 + k_rot float16), not the original hardcoded-*2 formula. The formula's values are preserved in cache_bytes_at_tokens_original_uncorrected above."
+  },
+  "per_token_wall_time_ms": {
+    "eager_reconstructed": [
+      3.562124999999999,
+      3.874542000000009,
+      3.2958339999999975,
+      3.173416000000012,
+      3.178874999999998,
+      3.266041999999997,
+      3.0284170000000055,
+      3.109417000000003,
+      3.129084000000004,
+      3.0718339999999955,
+      3.1448749999999914,
+      3.4170420000000092,
+      3.1693339999999957,
+      3.2615000000000007,
+      3.196458000000013,
+      3.475208999999979
+    ],
+    "latent_unabsorbed": [
+      3.0725839999999893,
+      3.67504099999999,
+      3.3241249999999556,
+      3.2148329999999725,
+      3.099125000000036,
+      3.1031249999999844,
+      3.2381249999999806,
+      3.197249999999985,
+      3.283458000000017,
+      3.3985420000000044,
+      3.3423330000000306,
+      3.1617079999999853,
+      3.229415999999985,
+      3.681750000000039,
+      3.4213750000000043,
+      3.643667000000017
+    ],
+    "latent_absorbed": [
+      1.8669580000000296,
+      1.8225000000000047,
+      1.8084580000000128,
+      2.1322920000000356,
+      1.809375000000002,
+      1.86687499999999,
+      2.145416000000011,
+      2.266917000000035,
+      1.8519170000000362,
+      1.8075830000000015,
+      1.7917500000000364,
+      1.900165999999981,
+      1.8987089999999984,
+      1.8027500000000196,
+      1.8521249999999823,
+      1.8130410000000152
+    ]
+  },
+  "per_token_wall_time_summary_ms": {
+    "note": "mean is skewed by one-time Metal/dispatch spikes at isolated steps (new-shape compilation); median is the more representative steady-state per-token cost",
+    "eager_reconstructed_mean": 3.2721252500000007,
+    "latent_unabsorbed_mean": 3.317903562499999,
+    "latent_absorbed_mean": 1.9023020000000121,
+    "eager_reconstructed_median": 3.1876665000000055,
+    "latent_unabsorbed_median": 3.260791499999999,
+    "latent_absorbed_median": 1.8520210000000092
+  },
+  "extrapolation": {
+    "note": "CORRECTED 2026-07-27 (see correction_2026-07-27 above). PROJECTION using fixed per-layer/per-token byte constants, not measured at these lengths. Constants are now the true measured runtime dtypes (eager uniformly float32; latent kv_low float32 + k_rot float16), not the original hardcoded-float16 formula. Original (wrong) constants and table preserved in extrapolation_original_uncorrected above.",
+    "mla_layers": 24,
+    "kda_layers": 69,
+    "kda_fixed_bytes": 464633856,
+    "eager_bytes_per_token_per_layer": 122880,
+    "latent_bytes_per_token_per_layer": 2176,
+    "contexts": [
+      {
+        "context_tokens": 4096,
+        "eager_reconstructed_cache_gib": 11.6827,
+        "latent_cache_gib": 0.6319,
+        "compression_ratio": 18.487,
+        "kda_fixed_mib": 443.109375
+      },
+      {
+        "context_tokens": 8192,
+        "eager_reconstructed_cache_gib": 22.9327,
+        "latent_cache_gib": 0.8312,
+        "compression_ratio": 27.5912,
+        "kda_fixed_mib": 443.109375
+      },
+      {
+        "context_tokens": 16384,
+        "eager_reconstructed_cache_gib": 45.4327,
+        "latent_cache_gib": 1.2296,
+        "compression_ratio": 36.9492,
+        "kda_fixed_mib": 443.109375
+      },
+      {
+        "context_tokens": 32768,
+        "eager_reconstructed_cache_gib": 90.4327,
+        "latent_cache_gib": 2.0265,
+        "compression_ratio": 44.6257,
+        "kda_fixed_mib": 443.109375
+      },
+      {
+        "context_tokens": 65536,
+        "eager_reconstructed_cache_gib": 180.4327,
+        "latent_cache_gib": 3.6202,
+        "compression_ratio": 49.8402,
+        "kda_fixed_mib": 443.109375
+      },
+      {
+        "context_tokens": 131072,
+        "eager_reconstructed_cache_gib": 360.4327,
+        "latent_cache_gib": 6.8077,
+        "compression_ratio": 52.9447,
+        "kda_fixed_mib": 443.109375
+      }
+    ]
+  }
+}

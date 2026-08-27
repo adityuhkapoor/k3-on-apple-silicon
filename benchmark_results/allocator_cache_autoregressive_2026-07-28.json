@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "num_tokens": 8,
+  "all_identical": true,
+  "per_layer_clear_median_ms": 11763.207417001468,
+  "end_only_clear_median_ms": 12106.967854000686,
+  "speedup": 0.9716063971471086,
+  "saved_ms": -343.76043699921865,
+  "resident_gib": 55.53728199005127,
+  "peak_gib": 59.197611808776855,
+  "rows": [
+    {
+      "step": 0,
+      "order": [
+        1,
+        0
+      ],
+      "token_id": 163584,
+      "next_token_id": 220,
+      "per_layer_clear_ms": 11105.73929200109,
+      "end_only_clear_ms": 2877.5581669979147,
+      "identical": true,
+      "active_gib": 56.431010246276855,
+      "cache_gib": 0.0002593994140625
+    },
+    {
+      "step": 1,
+      "order": [
+        0,
+        1
+      ],
+      "token_id": 220,
+      "next_token_id": 41325,
+      "per_layer_clear_ms": 11259.545500000968,
+      "end_only_clear_ms": 17610.507166999014,
+      "identical": true,
+      "active_gib": 56.43599987030029,
+      "cache_gib": 0.00146484375
+    },
+    {
+      "step": 2,
+      "order": [
+        1,
+        0
+      ],
+      "token_id": 41325,
+      "next_token_id": 378,
+      "per_layer_clear_ms": 20303.19133300145,
+      "end_only_clear_ms": 10346.169041000394,
+      "identical": true,
+      "active_gib": 56.441813468933105,
+      "cache_gib": 0.0014801025390625
+    },
+    {
+      "step": 3,
+      "order": [
+        0,
+        1
+      ],
+      "token_id": 378,
+      "next_token_id": 375,
+      "per_layer_clear_ms": 10804.652083999827,
+      "end_only_clear_ms": 14935.709666999173,
+      "identical": true,
+      "active_gib": 56.446940422058105,
+      "cache_gib": 0.00146484375
+    },
+    {
+      "step": 4,
+      "order": [
+        1,
+        0
+      ],
+      "token_id": 375,
+      "next_token_id": 4068,
+      "per_layer_clear_ms": 15235.96895800074,
+      "end_only_clear_ms": 8432.24058299893,
+      "identical": true,
+      "active_gib": 56.452799797058105,
+      "cache_gib": 0.0014801025390625
+    },
+    {
+      "step": 5,
+      "order": [
+        0,
+        1
+      ],
+      "token_id": 4068,
+      "next_token_id": 59,
+      "per_layer_clear_ms": 12266.869334001967,
+      "end_only_clear_ms": 16111.05391700039,
+      "identical": true,
+      "active_gib": 56.457926750183105,
+      "cache_gib": 0.00146484375
+    },
+    {
+      "step": 6,
+      "order": [
+        1,
+        0
+      ],
+      "token_id": 59,
+      "next_token_id": 136129,
+      "per_layer_clear_ms": 14252.92754199836,
+      "end_only_clear_ms": 7626.991167002416,
+      "identical": true,
+      "active_gib": 56.463786125183105,
+      "cache_gib": 0.0014801025390625
+    },
+    {
+      "step": 7,
+      "order": [
+        0,
+        1
+      ],
+      "token_id": 136129,
+      "next_token_id": 39793,
+      "per_layer_clear_ms": 10282.806750001328,
+      "end_only_clear_ms": 13867.766667000978,
+      "identical": true,
+      "active_gib": 56.468913078308105,
+      "cache_gib": 0.00146484375
+    }
+  ]
+}

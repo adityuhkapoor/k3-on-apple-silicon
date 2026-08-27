@@ -19,7 +19,7 @@
   },
   "production_source_fingerprint": {
     "algorithm": "sha256 of ordered shasum output for production-path files",
-    "sha256": "69e9c7758b86f04637d1dd4c9aaab6ac32df5af7f4e4b4f0dff7f7bfba55b6d4",
+    "sha256": "e2165f6570b47342f8cceb042679393486263df107d4889acfd5628f79d1946f",
     "file_count": 20
   },
   "checkpoint": {
@@ -61,7 +61,7 @@
       378,
       375
     ],
-    "decoded_text": "[BOS] 如图，在",
+    "decoded_text": "[BOS] \u5982\u56fe\uff0c\u5728",
     "total_seconds": 24.02555204300006,
     "mean_seconds_per_token": 6.006388010750015,
     "tokens_per_second": 0.16648941064250866,
@@ -249,7 +249,7 @@
       64,
       128
     ],
-    "fused_metal_max_abs_difference": 4.76837158203125e-7,
+    "fused_metal_max_abs_difference": 4.76837158203125e-07,
     "native_grouped_exact_cases": 12,
     "native_grouped_session_1_speedup": 1.3860713582186726,
     "native_grouped_session_2_speedup": 1.4356455496020153,
@@ -356,5 +356,21 @@
     ],
     "decision": "retain 16 workers",
     "caveat": "Pairwise runs are internally interleaved; compare each pair's ratio, not absolute medians across processes."
+  },
+  "latest_validated_private_benchmark": {
+    "recorded_at": "2026-07-31",
+    "kind": "full-depth warm median, one position, width 1 layer-major perfect-draft upper bound",
+    "status": "validated_exact_but_not_production_inference",
+    "median_seconds_per_token": 1.302388542011613,
+    "median_tokens_per_second": 0.7678200227832497,
+    "rounded_private_headline": "0.768 tok/s median (1.302388542 s/token)",
+    "baseline_median_seconds_per_token": 1.5539829579938669,
+    "speedup": 1.1931792302116326,
+    "repeats": 3,
+    "last_layer": 92,
+    "exact": true,
+    "decision": "advance_to_position_major_moe",
+    "evidence": "experiments/perfect_draft_full92_width1_median_2026-07-31.json",
+    "provenance_note": "Private state recorded from the supplied artifact; this does not change production defaults or inference behavior."
   }
 }

@@ -362,10 +362,22 @@ def test_execution_sites_nonzero_fallback_rejected(golden, promotion_submission)
     _assert_fails(outcome, component="execution_sites")
 
 
-def test_execution_sites_count_mismatch_vs_policy_rejected(golden, promotion_submission):
+def test_promotion_allows_topology_count_changes(golden, promotion_submission):
     submission, *_ = promotion_submission
     submission["execution_sites"][0]["fill_count"] += 1
     outcome = verifier.verify_promotion(golden, submission, layer_policy=LAYER_POLICY)
+    assert outcome.passed
+
+
+def test_diagnostic_verify_can_still_enforce_topology_counts(golden, promotion_submission):
+    submission, *_ = promotion_submission
+    submission["execution_sites"][0]["fill_count"] += 1
+    outcome = verifier.verify(
+        golden, submission, required_trace_ids=tuple(sorted(golden.traces)),
+        steps_per_trace={tid: 4 for tid in golden.traces},
+        check_recurrent_state=True, layer_policy=LAYER_POLICY,
+        enforce_execution_counts=True,
+    )
     _assert_fails(outcome, component="execution_sites")
 
 

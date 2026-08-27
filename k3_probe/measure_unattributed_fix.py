@@ -76,7 +76,7 @@ from safetensor_reader import SafeTensorShard
 
 
 GIB = 2**30
-CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 
 REFERENCE_FINAL_HIDDEN_L2 = 95.74699401855469
 REFERENCE_STEADY_STATE_TOP5 = [16, 15, 17, 18, 19]

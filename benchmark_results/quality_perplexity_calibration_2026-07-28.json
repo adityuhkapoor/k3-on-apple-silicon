@@ -1,0 +1,48 @@
+{
+  "status": "complete",
+  "skipped_reason": null,
+  "abort_reason": null,
+  "top_k": 16,
+  "use_mla_latent": false,
+  "float32_activation": false,
+  "num_steps_requested": 2,
+  "num_steps_completed": 2,
+  "wall_time_s": 151.6330190000008,
+  "positions": [
+    {
+      "position": 1,
+      "token_id_in": 163584,
+      "true_next_token_id": 1744,
+      "logprob_true_next": -10.290796948540098,
+      "top1_predicted_token_id": 220,
+      "step_wall_ms": 73723.69637500015,
+      "active_memory_gib": 0.44598388671875
+    },
+    {
+      "position": 2,
+      "token_id_in": 1744,
+      "true_next_token_id": 387,
+      "logprob_true_next": -1.165747397456336,
+      "top1_predicted_token_id": 387,
+      "step_wall_ms": 77908.28229099861,
+      "active_memory_gib": 0.44854736328125
+    }
+  ],
+  "summary": {
+    "perplexity": 307.4376101987346,
+    "mean_logprob": -5.728272172998217,
+    "tokens_per_config": 2,
+    "wall_time_s": 151.6330190000008,
+    "seconds_per_token": 75.8165095000004,
+    "quantize_cap": "bf16 (cold, no quantization)",
+    "top_k": 16,
+    "use_mla_latent": false
+  },
+  "note": "Tiny cold/unpatched-path calibration only -- NOT the full BF16 baseline configuration. For real seconds/token and quality numbers, run this script without --calibrate.",
+  "calibration_tokens_requested": 2,
+  "last_layer_executed": 92,
+  "metal_memory_mib": {
+    "active": 0.0,
+    "peak": 7180.041015625
+  }
+}

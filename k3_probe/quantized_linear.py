@@ -21,6 +21,35 @@ from __future__ import annotations
 import mlx.core as mx
 
 
+def concatenate_rows(*weights: mx.array | tuple) -> mx.array | tuple:
+    """Concatenate projection output rows without changing quantization.
+
+    K3's resident affine weights are quantized independently per output row
+    with the same input-axis group size.  Concatenating only the already
+    quantized payload, scales, and biases therefore preserves every row's
+    arithmetic; it does not requantize or dequantize anything.  Plain dense
+    arrays use the same row-major convention.
+    """
+    if not weights:
+        raise ValueError("at least one weight is required")
+    if all(isinstance(weight, tuple) for weight in weights):
+        first = weights[0]
+        if any(len(weight) != 6 for weight in weights):
+            raise ValueError("quantized weights must use the six-field convention")
+        bits, group_size, mode = first[3], first[4], first[5]
+        for weight in weights[1:]:
+            if (weight[3], weight[4], weight[5]) != (bits, group_size, mode):
+                raise ValueError("quantized projection parameters do not match")
+        quantized = mx.concatenate([weight[0] for weight in weights], axis=0)
+        scales = mx.concatenate([weight[1] for weight in weights], axis=0)
+        biases = mx.concatenate([weight[2] for weight in weights], axis=0)
+        mx.eval(quantized, scales, biases)
+        return (quantized, scales, biases, bits, group_size, mode)
+    if any(isinstance(weight, tuple) for weight in weights):
+        raise ValueError("cannot mix dense and quantized projection weights")
+    return mx.concatenate(list(weights), axis=0)
+
+
 def linear(x: mx.array, weight: mx.array | tuple) -> mx.array:
     """Compute x @ weight.T, transparently using a quantized weight if given.
 
@@ -43,4 +72,3 @@ def linear(x: mx.array, weight: mx.array | tuple) -> mx.array:
             mode=mode,
         )
     return x @ mx.transpose(weight)
-

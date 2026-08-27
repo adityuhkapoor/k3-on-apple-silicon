@@ -1,0 +1,112 @@
+{
+  "note": "Non-expert weight residency: load once from disk, quantize to MLX affine 8-bit group_size=64, keep resident for the process lifetime, reuse across layers and tokens. Routed expert weights are never made resident -- they keep loading through the existing load_packed_expert path every token.",
+  "token_id": 163584,
+  "quantize_group_size": 64,
+  "quantize_bits": 8,
+  "quantize_mode": "affine",
+  "max_resident_gib_ceiling": 70.0,
+  "projected_resident_gib": 56.2,
+  "pass0_ground_truth": {
+    "wall_time_ms": 70966.32120899994,
+    "active_memory_gib": 0.0008544921875,
+    "peak_memory_gib": 6.563455581665039,
+    "final_hidden_l2": 275.3790588378906,
+    "top5_token_ids": [
+      220,
+      25,
+      12,
+      382,
+      378
+    ]
+  },
+  "first_token": {
+    "wall_time_ms": 83465.5768749999,
+    "active_memory_gib": 55.54084300994873,
+    "peak_memory_gib": 62.10340404510498,
+    "final_hidden_l2": 275.2345886230469,
+    "top5_token_ids": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ]
+  },
+  "second_token": {
+    "wall_time_ms": 15303.20487500012,
+    "active_memory_gib": 55.541483879089355,
+    "peak_memory_gib": 62.104044914245605,
+    "final_hidden_l2": 275.2345886230469,
+    "top5_token_ids": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ]
+  },
+  "cache_stats": {
+    "quantized_tensors": 1160,
+    "plain_tensors": 1205,
+    "hits": 2365,
+    "misses": 1300,
+    "quantize_ms_total": 3756.003110014717,
+    "bytes_resident": 59632702464,
+    "bytes_resident_gib": 55.53728199005127
+  },
+  "routing_vs_unpatched_ground_truth": {
+    "layers_compared": 92,
+    "identical_expert_sets_all_layers": false,
+    "divergent_layers": [
+      26,
+      32,
+      51,
+      62,
+      68
+    ],
+    "top1_expert_matches_all_layers": true,
+    "top1_mismatch_layers": []
+  },
+  "final_hidden_relative_diff_vs_ground_truth": 0.003769285032538554,
+  "top5_vs_unpatched_ground_truth": {
+    "recorded_top5_token_ids": [
+      220,
+      25,
+      12,
+      382,
+      378
+    ],
+    "new_top5_token_ids": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ],
+    "top5_token_ids_match": false
+  },
+  "top5_vs_recorded_2026_07_27_baseline": {
+    "recorded_top5_token_ids": [
+      220,
+      25,
+      12,
+      382,
+      378
+    ],
+    "new_top5_token_ids": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ],
+    "top5_token_ids_match": false
+  },
+  "final_hidden_l2_vs_recorded_baseline": {
+    "recorded": 275.3790588378906,
+    "resident_first_token": 275.2345886230469,
+    "relative_diff": 0.0005246230975347923
+  },
+  "speedup_first_over_second": 5.454123992769145,
+  "status": "complete"
+}

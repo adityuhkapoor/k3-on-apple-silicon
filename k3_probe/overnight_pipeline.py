@@ -6,7 +6,7 @@ human-readable summary no matter what happens along the way.
 
 Designed to run detached with nobody watching, e.g.:
 
-    cd $HOME/dev/projects/kimi-k3-mac
+    cd $REPO_ROOT
     nohup .venv312/bin/python k3_probe/overnight_pipeline.py > logs/overnight.log 2>&1 &
     disown
 

@@ -1,0 +1,365 @@
+{
+  "exact": true,
+  "rows": [
+    {
+      "independent": {
+        "construction_ms": 0.002375,
+        "eval_ms": 0.836,
+        "total_ms": 0.838375
+      },
+      "grouped": {
+        "construction_ms": 0.015667,
+        "eval_ms": 0.862625,
+        "total_ms": 0.878292
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.015375,
+        "eval_ms": 0.839,
+        "total_ms": 0.854375
+      },
+      "independent": {
+        "construction_ms": 0.005,
+        "eval_ms": 0.822375,
+        "total_ms": 0.827375
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.002333,
+        "eval_ms": 0.818084,
+        "total_ms": 0.8204170000000001
+      },
+      "grouped": {
+        "construction_ms": 0.013125,
+        "eval_ms": 0.86975,
+        "total_ms": 0.8828750000000001
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.008,
+        "eval_ms": 0.922333,
+        "total_ms": 0.930333
+      },
+      "independent": {
+        "construction_ms": 0.004417,
+        "eval_ms": 0.845,
+        "total_ms": 0.849417
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.002375,
+        "eval_ms": 0.847875,
+        "total_ms": 0.8502500000000001
+      },
+      "grouped": {
+        "construction_ms": 0.012292,
+        "eval_ms": 0.854041,
+        "total_ms": 0.866333
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.006917,
+        "eval_ms": 0.826542,
+        "total_ms": 0.833459
+      },
+      "independent": {
+        "construction_ms": 0.005125,
+        "eval_ms": 0.850042,
+        "total_ms": 0.855167
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.002292,
+        "eval_ms": 0.8035,
+        "total_ms": 0.805792
+      },
+      "grouped": {
+        "construction_ms": 0.012833,
+        "eval_ms": 0.852875,
+        "total_ms": 0.865708
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.016417,
+        "eval_ms": 0.88675,
+        "total_ms": 0.903167
+      },
+      "independent": {
+        "construction_ms": 0.007083,
+        "eval_ms": 0.842833,
+        "total_ms": 0.849916
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.003541,
+        "eval_ms": 0.83525,
+        "total_ms": 0.8387910000000001
+      },
+      "grouped": {
+        "construction_ms": 0.028708,
+        "eval_ms": 0.868125,
+        "total_ms": 0.896833
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.016375,
+        "eval_ms": 0.865959,
+        "total_ms": 0.8823340000000001
+      },
+      "independent": {
+        "construction_ms": 0.005541,
+        "eval_ms": 0.816959,
+        "total_ms": 0.8225
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.002625,
+        "eval_ms": 0.857917,
+        "total_ms": 0.860542
+      },
+      "grouped": {
+        "construction_ms": 0.019459,
+        "eval_ms": 0.831542,
+        "total_ms": 0.851001
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.015583,
+        "eval_ms": 0.914208,
+        "total_ms": 0.929791
+      },
+      "independent": {
+        "construction_ms": 0.006375,
+        "eval_ms": 0.88,
+        "total_ms": 0.886375
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.004791,
+        "eval_ms": 0.835292,
+        "total_ms": 0.840083
+      },
+      "grouped": {
+        "construction_ms": 0.024542,
+        "eval_ms": 0.890584,
+        "total_ms": 0.915126
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.013791,
+        "eval_ms": 1.025917,
+        "total_ms": 1.039708
+      },
+      "independent": {
+        "construction_ms": 0.004917,
+        "eval_ms": 0.815083,
+        "total_ms": 0.82
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.003166,
+        "eval_ms": 0.8865,
+        "total_ms": 0.889666
+      },
+      "grouped": {
+        "construction_ms": 0.014958,
+        "eval_ms": 1.025209,
+        "total_ms": 1.040167
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.0155,
+        "eval_ms": 0.90925,
+        "total_ms": 0.92475
+      },
+      "independent": {
+        "construction_ms": 0.009125,
+        "eval_ms": 0.938833,
+        "total_ms": 0.9479580000000001
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.005167,
+        "eval_ms": 0.842959,
+        "total_ms": 0.848126
+      },
+      "grouped": {
+        "construction_ms": 0.019125,
+        "eval_ms": 0.861416,
+        "total_ms": 0.8805409999999999
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.012875,
+        "eval_ms": 0.832708,
+        "total_ms": 0.845583
+      },
+      "independent": {
+        "construction_ms": 0.003917,
+        "eval_ms": 0.855708,
+        "total_ms": 0.859625
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.091375,
+        "eval_ms": 1.392792,
+        "total_ms": 1.484167
+      },
+      "grouped": {
+        "construction_ms": 0.038,
+        "eval_ms": 1.054125,
+        "total_ms": 1.092125
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.028167,
+        "eval_ms": 1.017916,
+        "total_ms": 1.046083
+      },
+      "independent": {
+        "construction_ms": 0.011041,
+        "eval_ms": 0.983083,
+        "total_ms": 0.994124
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.008083,
+        "eval_ms": 1.019833,
+        "total_ms": 1.027916
+      },
+      "grouped": {
+        "construction_ms": 0.079333,
+        "eval_ms": 0.949042,
+        "total_ms": 1.028375
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.025,
+        "eval_ms": 0.891625,
+        "total_ms": 0.916625
+      },
+      "independent": {
+        "construction_ms": 0.009292,
+        "eval_ms": 0.936709,
+        "total_ms": 0.946001
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.006958,
+        "eval_ms": 0.865917,
+        "total_ms": 0.8728750000000001
+      },
+      "grouped": {
+        "construction_ms": 0.126541,
+        "eval_ms": 0.893083,
+        "total_ms": 1.0196239999999999
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.016625,
+        "eval_ms": 0.946708,
+        "total_ms": 0.963333
+      },
+      "independent": {
+        "construction_ms": 0.008042,
+        "eval_ms": 0.88325,
+        "total_ms": 0.891292
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.01,
+        "eval_ms": 0.945667,
+        "total_ms": 0.955667
+      },
+      "grouped": {
+        "construction_ms": 0.031458,
+        "eval_ms": 0.896708,
+        "total_ms": 0.9281659999999999
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.029166,
+        "eval_ms": 0.975958,
+        "total_ms": 1.005124
+      },
+      "independent": {
+        "construction_ms": 0.008084,
+        "eval_ms": 0.986916,
+        "total_ms": 0.995
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.015042,
+        "eval_ms": 1.052667,
+        "total_ms": 1.067709
+      },
+      "grouped": {
+        "construction_ms": 0.042333,
+        "eval_ms": 0.965792,
+        "total_ms": 1.008125
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.030291,
+        "eval_ms": 1.0035,
+        "total_ms": 1.0337910000000001
+      },
+      "independent": {
+        "construction_ms": 0.006292,
+        "eval_ms": 1.005291,
+        "total_ms": 1.011583
+      }
+    },
+    {
+      "independent": {
+        "construction_ms": 0.011167,
+        "eval_ms": 0.93125,
+        "total_ms": 0.9424170000000001
+      },
+      "grouped": {
+        "construction_ms": 0.038125,
+        "eval_ms": 0.9845,
+        "total_ms": 1.0226250000000001
+      }
+    },
+    {
+      "grouped": {
+        "construction_ms": 0.023875,
+        "eval_ms": 0.919375,
+        "total_ms": 0.94325
+      },
+      "independent": {
+        "construction_ms": 0.00925,
+        "eval_ms": 0.954167,
+        "total_ms": 0.963417
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "config": "bf16_baseline",
+  "step": 1,
+  "total_steps": 64,
+  "timestamp": "2026-07-28T11:54:58",
+  "positions_so_far": [
+    {
+      "position": 1,
+      "token_id_in": 163584,
+      "true_next_token_id": 1744,
+      "logprob_true_next": -10.290796948540098,
+      "top1_predicted_token_id": 220,
+      "step_wall_ms": 79453.98504200057,
+      "active_memory_gib": 0.44598388671875
+    }
+  ]
+}

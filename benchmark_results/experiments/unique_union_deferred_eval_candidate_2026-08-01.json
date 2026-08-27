@@ -1,0 +1,13 @@
+{
+  "schema": "k3.unique_union_deferred_eval_candidate.v1",
+  "status": "rejected_hardware_not_zero_copy",
+  "default_on": false,
+  "scope": "layer-major unique union ingestion only",
+  "preserved": ["route_order", "route_weights", "quantized_arithmetic", "reduction_order"],
+  "new_barrier_schedule": "one evaluation after all positions in each layer, before union refill",
+  "hardware_result": "benchmark_results/experiments/unique_union_screen_width8_repaired_2026-08-02.json",
+  "speedup": 1.2149645827661828,
+  "exact": true,
+  "bytes_copied": 206636580864,
+  "blocker": "internal union-bank copies violate the zero-copy contract"
+}

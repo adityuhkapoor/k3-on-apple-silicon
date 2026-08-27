@@ -1,0 +1,385 @@
+{
+  "question_1_rope": {
+    "config_json": {
+      "mla_use_nope": true,
+      "qk_nope_head_dim": 128,
+      "qk_rope_head_dim": 64,
+      "kv_lora_rank": 512,
+      "q_lora_rank": 1536,
+      "v_head_dim": 128,
+      "num_attention_heads": 96,
+      "rope_theta_present": false,
+      "rope_scaling_present": false
+    },
+    "mla_step_signature": "(hidden: 'mx.array', weights: 'dict[str, mx.array]', state: 'MLAState', *, num_heads: 'int' = 96, kv_rank: 'int' = 512, rope_dim: 'int' = 64) -> 'tuple[mx.array, MLAState]'",
+    "mla_step_has_position_arg": false,
+    "mla_py_mentions_cos_sin_or_rope_fn": false,
+    "concat_dot_equals_split_dot_max_abs_diff": 2.384185791015625e-06,
+    "q_rot_is_implicitly_used_in_scores": true,
+    "external_evidence": [
+      {
+        "source": "github.com/moonshotai/Kimi-Linear issue #3 ('PosEmbed in MLA baseline')",
+        "quote": "@HaisongDing we use NoPE for all MLA layers. We didn't try mixing NoPE and RoPE. -- yzhangcs (Kimi-Linear author), 2025-10-31"
+      },
+      {
+        "source": "github.com/ml-explore/mlx-lm PR #853 ('Fix Kimi Linear')",
+        "quote": "Remove RoPE handling - the model shouldn't be using it as per quote from paper: \"In Kimi Linear, we apply NoPE to all full attention (MLA) layers.\" (merged into mlx-lm main; removed erroneous self.rope() calls that an earlier version of that file had mistakenly added)"
+      },
+      {
+        "source": "github.com/sgl-project/sglang issue #19324",
+        "quote": "moonshotai/Kimi-Linear-48B-A3B-Instruct is a hybrid attention model (20 KDA layers + 7 MLA layers) with mla_use_nope=True, so the MLA layers are trained without RoPE and self.rotary_emb is None on those layers."
+      },
+      {
+        "source": "raw mlx_lm/models/kimi_linear.py (main, fetched live)",
+        "quote": "KimiMLAAttention.__call__ computes pe_scores = (q_pe * scale) @ k_pe.swapaxes(-1, -2) with q_pe and k_pe used RAW (no rotation), added as an SDPA mask/bias to the q_nope/k score -- mathematically the same split-dot-product structure item 4 above verifies for k3_probe/mla.py, just computed as two matmuls instead of one concatenated dot."
+      }
+    ],
+    "verdict": "RoPE is NOT missing as a bug. K3 (Kimi-Linear architecture) sets mla_use_nope=true and deliberately applies NO rotary embedding to any MLA (full-attention) layer -- confirmed by K3's own config.json (no rope_theta/rope_scaling key exists at all), by Kimi-Linear's own author on GitHub, and by the mlx-lm reference implementation (which briefly added RoPE by mistake in an early port and then reverted it, citing the paper). mla.py's absence of cos/sin is therefore CORRECT for K3's full-attention layers, not a bug. Positional information for the model as a whole comes from the recurrent KDA layers (69 of 93), not from the MLA layers."
+  },
+  "question_2_cache_dtype": {
+    "layer": 3,
+    "weight_dtypes": {
+      "q_a_proj": "mlx.core.float16",
+      "q_a_layernorm": "mlx.core.float16",
+      "q_b_proj": "mlx.core.float16",
+      "kv_a_proj_with_mqa": "mlx.core.float16",
+      "kv_a_layernorm": "mlx.core.float16",
+      "kv_b_proj": "mlx.core.float16",
+      "g_proj": "mlx.core.float16",
+      "o_proj": "mlx.core.float16"
+    },
+    "single_token_dtype_trace": {
+      "hidden_input": "mlx.core.float16",
+      "kv_a_proj_with_mqa_weight": "mlx.core.float16",
+      "kv_a_layernorm_weight": "mlx.core.float16",
+      "kv_b_proj_weight": "mlx.core.float16",
+      "compressed_kv_pre_norm": "mlx.core.float16",
+      "kv_low_BEFORE_rms_norm": "mlx.core.float16",
+      "kv_low_AFTER_rms_norm": "mlx.core.float32",
+      "k_rot_slice_of_compressed_kv_never_normalized": "mlx.core.float16",
+      "expanded_kv_after_kv_b_proj_matmul": "mlx.core.float32",
+      "k_pass_nope_half_of_key": "mlx.core.float32",
+      "value": "mlx.core.float32",
+      "key_after_concat_k_pass_and_k_rot": "mlx.core.float32",
+      "promotion_root_cause": "kda.rms_norm() unconditionally does `x.astype(mx.float32)` then multiplies by the (float16) norm weight. In MLX, float32 * float16 promotes to float32, so rms_norm ALWAYS returns float32 regardless of input/weight dtype. kv_low_normed (float32) @ kv_b_proj (float16) is a mixed-dtype matmul that MLX also promotes to float32, so expanded_kv / k_pass / value are float32 from that point on. key = concatenate(k_pass[float32], k_rot[float16]) promotes the WHOLE key to float32 too (k_rot itself never touches rms_norm and would be float16 alone, but concatenation with the float32 k_pass forces float32)."
+    },
+    "per_step_measured": [
+      {
+        "tokens": 1,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          1,
+          192
+        ],
+        "values_shape": [
+          96,
+          1,
+          128
+        ],
+        "keys_nbytes": 73728,
+        "values_nbytes": 49152,
+        "total_nbytes": 122880,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 2,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          2,
+          192
+        ],
+        "values_shape": [
+          96,
+          2,
+          128
+        ],
+        "keys_nbytes": 147456,
+        "values_nbytes": 98304,
+        "total_nbytes": 245760,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 3,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          3,
+          192
+        ],
+        "values_shape": [
+          96,
+          3,
+          128
+        ],
+        "keys_nbytes": 221184,
+        "values_nbytes": 147456,
+        "total_nbytes": 368640,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 4,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          4,
+          192
+        ],
+        "values_shape": [
+          96,
+          4,
+          128
+        ],
+        "keys_nbytes": 294912,
+        "values_nbytes": 196608,
+        "total_nbytes": 491520,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 5,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          5,
+          192
+        ],
+        "values_shape": [
+          96,
+          5,
+          128
+        ],
+        "keys_nbytes": 368640,
+        "values_nbytes": 245760,
+        "total_nbytes": 614400,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 6,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          6,
+          192
+        ],
+        "values_shape": [
+          96,
+          6,
+          128
+        ],
+        "keys_nbytes": 442368,
+        "values_nbytes": 294912,
+        "total_nbytes": 737280,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 7,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          7,
+          192
+        ],
+        "values_shape": [
+          96,
+          7,
+          128
+        ],
+        "keys_nbytes": 516096,
+        "values_nbytes": 344064,
+        "total_nbytes": 860160,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 8,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          8,
+          192
+        ],
+        "values_shape": [
+          96,
+          8,
+          128
+        ],
+        "keys_nbytes": 589824,
+        "values_nbytes": 393216,
+        "total_nbytes": 983040,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 9,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          9,
+          192
+        ],
+        "values_shape": [
+          96,
+          9,
+          128
+        ],
+        "keys_nbytes": 663552,
+        "values_nbytes": 442368,
+        "total_nbytes": 1105920,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 10,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          10,
+          192
+        ],
+        "values_shape": [
+          96,
+          10,
+          128
+        ],
+        "keys_nbytes": 737280,
+        "values_nbytes": 491520,
+        "total_nbytes": 1228800,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 11,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          11,
+          192
+        ],
+        "values_shape": [
+          96,
+          11,
+          128
+        ],
+        "keys_nbytes": 811008,
+        "values_nbytes": 540672,
+        "total_nbytes": 1351680,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 12,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          12,
+          192
+        ],
+        "values_shape": [
+          96,
+          12,
+          128
+        ],
+        "keys_nbytes": 884736,
+        "values_nbytes": 589824,
+        "total_nbytes": 1474560,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 13,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          13,
+          192
+        ],
+        "values_shape": [
+          96,
+          13,
+          128
+        ],
+        "keys_nbytes": 958464,
+        "values_nbytes": 638976,
+        "total_nbytes": 1597440,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 14,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          14,
+          192
+        ],
+        "values_shape": [
+          96,
+          14,
+          128
+        ],
+        "keys_nbytes": 1032192,
+        "values_nbytes": 688128,
+        "total_nbytes": 1720320,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 15,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          15,
+          192
+        ],
+        "values_shape": [
+          96,
+          15,
+          128
+        ],
+        "keys_nbytes": 1105920,
+        "values_nbytes": 737280,
+        "total_nbytes": 1843200,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      },
+      {
+        "tokens": 16,
+        "keys_dtype": "mlx.core.float32",
+        "values_dtype": "mlx.core.float32",
+        "keys_shape": [
+          96,
+          16,
+          192
+        ],
+        "values_shape": [
+          96,
+          16,
+          128
+        ],
+        "keys_nbytes": 1179648,
+        "values_nbytes": 786432,
+        "total_nbytes": 1966080,
+        "bytes_per_token_per_layer_so_far": 122880.0
+      }
+    ],
+    "measured_bytes_per_token_per_layer_at_max_tokens": 122880.0,
+    "marginal_bytes_last_token": 122880,
+    "claimed_budget_bytes_per_token_per_layer": 61440,
+    "mla_latent_cache_2026-07-27_prior_claim": {
+      "tokens": 16,
+      "eager_reconstructed_bytes": 983040,
+      "latent_bytes": 18432,
+      "absorbed_bytes": 18432,
+      "compression_ratio": 53.333333333333336
+    },
+    "mla_latent_cache_formula_bug": "mla_latent.py line ~290 computes `oracle_bytes = oracle_state.keys.size * 2 + oracle_state.values.size * 2` -- a HARDCODED '* 2' (float16-bytes assumption) instead of `.nbytes` / actual itemsize. It never reads state.keys.dtype. Its reported 'eager_reconstructed_bytes': 983040 at tokens=16 is therefore a float16-assumption FORMULA, not a measurement, and is 2x too small versus what this script measures directly from the real (float32) mla_step cache.",
+    "verdict": "Measured: state.keys and state.values are mlx.core.float32 (NOT float16, despite MLAState.empty() declaring dtype=mx.float16). Promotion happens inside kda.rms_norm (unconditional astype(float32)) applied to kv_low, which then contaminates every downstream array (kv_b_proj matmul, k_pass, value, the k_pass/k_rot concat, and the state.keys/state.values concat) via MLX's float32-wins promotion rule. True bytes/token/layer = 122880, i.e. 2.00x the 61,440 assumed in benchmark_results/attention_state_budget_2026-07-27.json. Agent B was right about the mechanism (rms_norm upcast -> mx.concatenate promotes the whole cache to float32) and right about the true per-token cost (122,880 bytes/token/layer). Agent A's 61,440 bytes/token/layer (float16) is the cache's DECLARED dtype, not its ACTUAL dtype -- wrong by 2x. The 983,040-bytes coincidence between the two agents' reports is because 96*(192+128)*2*16 == 96*(192+128)*4*8 == 983040 -- same total, different (tokens, bytes/token) factorizations; it is not evidence either agent was self-consistent."
+  }
+}

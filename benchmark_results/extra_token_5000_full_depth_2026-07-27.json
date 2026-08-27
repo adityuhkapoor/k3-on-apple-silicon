@@ -1,0 +1,114 @@
+{
+  "note": "Full 93-layer forward pass executed; this is a valid model prediction.",
+  "valid_prediction": true,
+  "full_depth": true,
+  "token_id_in": 5000,
+  "layers_executed": 93,
+  "last_layer_executed": 92,
+  "total_layers": 93,
+  "quantization": {
+    "mode": "off",
+    "bits": null,
+    "group_size": null,
+    "scope": null
+  },
+  "top_k": 16,
+  "exit_path": {
+    "final_norm_name": "language_model.model.norm.weight",
+    "final_norm_shape": [
+      7168
+    ],
+    "output_attn_res_norm_name": "language_model.model.output_attn_res_norm.weight",
+    "output_attn_res_norm_shape": [
+      7168
+    ],
+    "output_attn_res_proj_name": "language_model.model.output_attn_res_proj.weight",
+    "output_attn_res_proj_shape": [
+      1,
+      7168
+    ],
+    "lm_head_name": "language_model.lm_head.weight",
+    "lm_head_shape": [
+      163840,
+      7168
+    ],
+    "lm_head_dtype": "BF16",
+    "lm_head_tied_to_embedding": false,
+    "block_residual_entries_folded_in": 8,
+    "weight_load_ms": 1121.4896250000095,
+    "attention_residual_fold_and_norm_ms": 1.1937499999987722,
+    "lm_head_project_ms": 159.8518329999905,
+    "final_hidden_l2": 63.13590621948242,
+    "logits_length": 163840,
+    "logits_finite": true
+  },
+  "vocab_size": 163840,
+  "top_candidates": [
+    {
+      "token_id": 276,
+      "logit": 8.803839683532715,
+      "probability": 0.02528157902459741,
+      "text": " the"
+    },
+    {
+      "token_id": 11,
+      "logit": 8.748313903808594,
+      "probability": 0.02391606117723689,
+      "text": ","
+    },
+    {
+      "token_id": 318,
+      "logit": 8.584407806396484,
+      "probability": 0.02030047229636389,
+      "text": " of"
+    },
+    {
+      "token_id": 308,
+      "logit": 8.30455493927002,
+      "probability": 0.01534502449692587,
+      "text": " to"
+    },
+    {
+      "token_id": 13,
+      "logit": 8.216772079467773,
+      "probability": 0.014055424753024423,
+      "text": "."
+    },
+    {
+      "token_id": 198,
+      "logit": 8.082931518554688,
+      "probability": 0.012294694941447958,
+      "text": "\n"
+    },
+    {
+      "token_id": 1304,
+      "logit": 7.994121551513672,
+      "probability": 0.011249884891428011,
+      "text": ".com"
+    },
+    {
+      "token_id": 473,
+      "logit": 7.905475616455078,
+      "probability": 0.010295552044917297,
+      "text": " that"
+    },
+    {
+      "token_id": 261,
+      "logit": 7.829751968383789,
+      "probability": 0.009544721828557786,
+      "text": " a"
+    },
+    {
+      "token_id": 220,
+      "logit": 7.709484100341797,
+      "probability": 0.00846314154371761,
+      "text": " "
+    }
+  ],
+  "final_hidden_l2": 76.18779754638672,
+  "wall_time_ms": 79797.754333,
+  "metal_memory_mib": {
+    "active": 0.8750076293945312,
+    "peak": 6720.9785232543945
+  }
+}

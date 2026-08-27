@@ -1,0 +1,19 @@
+{
+  "schema": "k3.whole_shard_mmap_full_layer.v1",
+  "scope": "five real model layers, complete expert retrieval plus MLX MXFP4 calculation",
+  "isolated_evidence": {
+    "real_cases": 12,
+    "exact": true,
+    "no_copy_views": true,
+    "median_speedup": 6.86748071777898,
+    "source": "mmap_scalar_12cases_none_2026-07-29.json"
+  },
+  "full_layer_candidate": {
+    "exact_outputs_finite": true,
+    "wall_time_ms": 23903.49654199963,
+    "peak_metal_memory_mib": 86879.3123664856,
+    "moe_compute_ms_by_layer": [2446.130042000732, 4007.5893750035902, 4037.778124999022, 4475.475541999913, 6126.811708003515]
+  },
+  "decision": "reject",
+  "reason": "random page faults from whole-shard mmap dominate full-layer consumption; isolated retrieval speed does not generalize to production execution"
+}

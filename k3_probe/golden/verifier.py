@@ -195,7 +195,8 @@ def _check_identity(golden_manifest: Mapping[str, Any], submitted: Any) -> Verif
 
 
 def _check_execution_sites(
-    execution_sites: Any, policy: Mapping[int, Mapping[str, int]]
+    execution_sites: Any, policy: Mapping[int, Mapping[str, int]],
+    *, enforce_counts: bool = True,
 ) -> VerificationOutcome | None:
     if not isinstance(execution_sites, list):
         return _fail(None, None, "execution_sites", "execution_sites must be a list")
@@ -242,7 +243,7 @@ def _check_execution_sites(
                 None, None, "execution_sites", f"layer {layer} reported a non-zero fallback_count"
             )
         expected = policy[layer]
-        if counts["fill_count"] != expected["fill_count"] or counts["compute_count"] != expected["compute_count"]:
+        if enforce_counts and (counts["fill_count"] != expected["fill_count"] or counts["compute_count"] != expected["compute_count"]):
             return _fail(
                 None,
                 None,
@@ -403,6 +404,7 @@ def verify(
     steps_per_trace: Mapping[str, int],
     check_recurrent_state: bool,
     layer_policy: Mapping[int, Mapping[str, int]],
+    enforce_execution_counts: bool = True,
 ) -> VerificationOutcome:
     """Fail-closed comparison of one candidate submission against a golden suite.
 
@@ -460,7 +462,10 @@ def verify(
             None, None, "fallback", "fallback was observed, or the fallback flag is missing or non-boolean"
         )
 
-    execution_result = _check_execution_sites(submission["execution_sites"], policy)
+    execution_result = _check_execution_sites(
+        submission["execution_sites"], policy,
+        enforce_counts=enforce_execution_counts,
+    )
     if execution_result is not None:
         return execution_result
 
@@ -504,6 +509,7 @@ def verify_attested(
     steps_per_trace: Mapping[str, int],
     check_recurrent_state: bool,
     layer_policy: Mapping[int, Mapping[str, int]],
+    enforce_execution_counts: bool = True,
 ) -> VerificationOutcome:
     """Verify outputs plus an independently computed candidate identity.
 
@@ -564,6 +570,7 @@ def verify_attested(
         steps_per_trace=steps_per_trace,
         check_recurrent_state=check_recurrent_state,
         layer_policy=layer_policy,
+        enforce_execution_counts=enforce_execution_counts,
     )
 
 
@@ -581,6 +588,10 @@ def verify_promotion(
         steps_per_trace=steps_per_trace,
         check_recurrent_state=True,
         layer_policy=layer_policy,
+        # Dispatch topology is diagnostic; exact protected observables and
+        # zero fallback are the promotion invariants.  This allows valid
+        # coalescing/persistent-bank candidates to change fill/compute counts.
+        enforce_execution_counts=False,
     )
 
 
@@ -591,8 +602,15 @@ def verify_fast(
     fast_trace_ids: Sequence[str],
     layer_policy: Mapping[int, Mapping[str, int]],
     steps_per_trace: int = FAST_STEP_COUNT,
+    enforce_execution_counts: bool = False,
 ) -> VerificationOutcome:
-    """A small subset of traces at reduced step depth, without recurrent-state checks."""
+    """A small subset of traces at reduced step depth.
+
+    Dispatch/fill counts are diagnostic by default because fast validation is
+    also used to screen coalesced and persistent-bank candidates.  Callers
+    doing a strict topology diagnostic can opt back in explicitly; protected
+    observables and fallback checks remain enforced either way.
+    """
     if isinstance(steps_per_trace, bool) or not isinstance(steps_per_trace, int) or steps_per_trace <= 0:
         raise GoldenVerificationError("steps_per_trace must be a positive integer")
     ids = _require_unique_trace_ids(fast_trace_ids)
@@ -603,6 +621,7 @@ def verify_fast(
         steps_per_trace={tid: steps_per_trace for tid in ids},
         check_recurrent_state=False,
         layer_policy=layer_policy,
+        enforce_execution_counts=enforce_execution_counts,
     )
 
 

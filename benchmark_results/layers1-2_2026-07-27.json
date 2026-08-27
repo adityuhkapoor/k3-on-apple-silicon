@@ -1,0 +1,69 @@
+{
+  "scope": "Consecutive official layers with deterministic synthetic Layer 1 input and a synthetic saved earlier Attention Residual prefix",
+  "first_layer": 1,
+  "last_layer": 2,
+  "layers": [
+    {
+      "layer": 1,
+      "attention": "kda",
+      "chosen_experts": [
+        640,
+        348,
+        645,
+        298,
+        18,
+        565,
+        575,
+        296,
+        831,
+        197,
+        672,
+        548,
+        790,
+        837,
+        282,
+        244
+      ],
+      "nonexpert_load_ms": 553.938125,
+      "expert_load_ms": 44.75450000000003,
+      "attention_ms": 53.38170800000008,
+      "router_ms": 1.9078339999999416,
+      "moe_compute_ms": 23.429416999999898,
+      "output_l2": 83.81285095214844,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 2,
+      "attention": "kda",
+      "chosen_experts": [
+        23,
+        52,
+        680,
+        261,
+        871,
+        101,
+        634,
+        246,
+        564,
+        531,
+        240,
+        339,
+        402,
+        474,
+        818,
+        195
+      ],
+      "nonexpert_load_ms": 498.90895800000004,
+      "expert_load_ms": 31.978416999999926,
+      "attention_ms": 11.107500000000048,
+      "router_ms": 0.46283300000005134,
+      "moe_compute_ms": 8.903708000000066,
+      "output_l2": 83.80331420898438,
+      "output_finite": true,
+      "block_residual_count": 1
+    }
+  ],
+  "final_output_l2": 83.80331420898438,
+  "all_finite": true
+}

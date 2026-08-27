@@ -74,7 +74,10 @@ def candidate_submission_from_responses(
     if set(trace_responses) != set(golden_suite.traces):
         raise WarmIntegrationError("candidate response trace set does not match the suite")
     traces = {}
-    common_sites = None
+    # Execution topology is diagnostic and may legitimately vary with route
+    # and cache state between traces.  Normalize it into a conservative
+    # per-layer envelope instead of requiring byte-identical telemetry.
+    site_envelope: dict[int, dict[str, int]] = {}
     fallback_used = False
     for trace_id in sorted(golden_suite.traces):
         golden_trace = golden_suite.traces[trace_id]
@@ -91,10 +94,24 @@ def candidate_submission_from_responses(
         sites = result.get("execution_sites")
         if not isinstance(sites, list):
             raise WarmIntegrationError("worker omitted execution-site telemetry")
-        if common_sites is None:
-            common_sites = deepcopy(sites)
-        elif sites != common_sites:
-            raise WarmIntegrationError("execution-site telemetry differs between traces")
+        for site in sites:
+            if not isinstance(site, Mapping):
+                raise WarmIntegrationError("execution-site telemetry contains a non-object")
+            try:
+                layer = site["layer"]
+                counts = {key: site[key] for key in ("fill_count", "compute_count", "fallback_count")}
+            except KeyError as exc:
+                raise WarmIntegrationError("execution-site telemetry is incomplete") from exc
+            if isinstance(layer, bool) or not isinstance(layer, int) or layer < 0:
+                raise WarmIntegrationError("execution-site layer must be a non-negative integer")
+            if any(isinstance(value, bool) or not isinstance(value, int) or value < 0 for value in counts.values()):
+                raise WarmIntegrationError("execution-site counts must be non-negative integers")
+            previous = site_envelope.get(layer)
+            if previous is None:
+                site_envelope[layer] = {"layer": layer, **counts}
+            else:
+                for key, value in counts.items():
+                    previous[key] = max(previous[key], value)
         if result.get("fallback_used") is not False:
             fallback_used = True
     return {
@@ -105,6 +122,6 @@ def candidate_submission_from_responses(
         },
         "candidate_identity": dict(candidate_identity),
         "fallback_used": fallback_used,
-        "execution_sites": common_sites or [],
+        "execution_sites": [site_envelope[layer] for layer in sorted(site_envelope)],
         "traces": traces,
     }

@@ -198,6 +198,7 @@ class ResidentWeightCache:
         self._quantized: dict[str, tuple[mx.array, mx.array, mx.array, object]] = {}
         self._plain: dict[str, mx.array] = {}
         self._attention_kind: dict[str, str] = {}
+        self._fused_kda_attention: set[str] = set()
         self.stats = {
             "quantized_tensors": 0,
             "plain_tensors": 0,
@@ -300,11 +301,22 @@ class ResidentWeightCache:
         return self._store(name, value)
 
     def get_attention(
-        self, shard: SafeTensorShard, layer_prefix: str
+        self, shard: SafeTensorShard, layer_prefix: str, *,
+        fuse_kda_qkv: bool = False,
     ) -> tuple[str, dict[str, mx.array | tuple]]:
         attention_prefix = f"{layer_prefix}.self_attn"
         kind = self._attention_kind.get(attention_prefix)
         if kind is not None:
+            if fuse_kda_qkv and kind == "kda" and attention_prefix not in self._fused_kda_attention:
+                raise ResidentMemoryError(
+                    "cannot switch an already-resident layer to fused QKV; "
+                    "start a new warm process"
+                )
+            if not fuse_kda_qkv and attention_prefix in self._fused_kda_attention:
+                raise ResidentMemoryError(
+                    "fused QKV is resident; start a new warm process for the "
+                    "unfused control"
+                )
             suffixes = (
                 _KDA_ATTENTION_SUFFIXES if kind == "kda" else _MLA_ATTENTION_SUFFIXES
             )
@@ -312,19 +324,32 @@ class ResidentWeightCache:
                 suffix.removesuffix(".weight"): f"{attention_prefix}.{suffix}"
                 for suffix in suffixes
             }
-            if all(
-                full_name in self._quantized or full_name in self._plain
-                for full_name in full_names.values()
-            ):
+            if fuse_kda_qkv and kind == "kda":
+                fused_name = f"{attention_prefix}.qkv_proj.weight"
+                available_names = [
+                    fused_name,
+                    *[
+                        full_name for key, full_name in full_names.items()
+                        if key not in {"q_proj", "k_proj", "v_proj"}
+                    ],
+                ]
+            else:
+                available_names = list(full_names.values())
+            if all(name in self._quantized or name in self._plain for name in available_names):
                 self.stats["hits"] += len(full_names)
-                arrays = {
-                    key: (
+                if fuse_kda_qkv and kind == "kda":
+                    arrays = {"qkv_proj": self._quantized_tuple(fused_name)}
+                    keys = [key for key in full_names if key not in {"q_proj", "k_proj", "v_proj"}]
+                else:
+                    arrays = {}
+                    keys = list(full_names)
+                for key in keys:
+                    full_name = full_names[key]
+                    arrays[key] = (
                         self._quantized_tuple(full_name)
                         if full_name in self._quantized
                         else self._plain[full_name]
                     )
-                    for key, full_name in full_names.items()
-                }
                 return kind, arrays
 
         self.stats["misses"] += 1
@@ -335,6 +360,30 @@ class ResidentWeightCache:
             for suffix in suffixes
         }
         self._attention_kind[attention_prefix] = kind
+        if fuse_kda_qkv and kind == "kda":
+            qkv = mx.concatenate(
+                [arrays["q_proj"], arrays["k_proj"], arrays["v_proj"]], axis=0
+            )
+            mx.eval(qkv)
+            quantized, scales, biases = mx.quantize(
+                qkv, group_size=self.group_size, bits=self.bits, mode=self.mode
+            )
+            mx.eval(quantized, scales, biases)
+            fused_name = f"{attention_prefix}.qkv_proj.weight"
+            actual_bytes = quantized.nbytes + scales.nbytes + biases.nbytes
+            self._enforce_ceiling(actual_bytes, fused_name)
+            self._quantized[fused_name] = (
+                quantized, scales, biases, arrays["q_proj"].dtype
+            )
+            self.stats["quantized_tensors"] += 1
+            self.stats["bytes_resident"] += actual_bytes
+            self._fused_kda_attention.add(attention_prefix)
+            stored = {"qkv_proj": self._quantized_tuple(fused_name)}
+            for key, value in arrays.items():
+                if key in {"q_proj", "k_proj", "v_proj"}:
+                    continue
+                stored[key] = self._store(full_names[key], value)
+            return kind, stored
         stored = {
             key: self._store(full_names[key], value)
             for key, value in arrays.items()
@@ -355,9 +404,11 @@ def install_residency_patches(cache: ResidentWeightCache) -> None:
         return cache.get_bf16(shard, name)
 
     def attention_patch(
-        shard: SafeTensorShard, layer_prefix: str
+        shard: SafeTensorShard, layer_prefix: str, *, fuse_kda_qkv: bool = False
     ) -> tuple[str, dict[str, mx.array]]:
-        return cache.get_attention(shard, layer_prefix)
+        return cache.get_attention(
+            shard, layer_prefix, fuse_kda_qkv=fuse_kda_qkv
+        )
 
     benchmark_token_window.load_bf16 = bf16_patch
     benchmark_multilayer.load_bf16 = bf16_patch

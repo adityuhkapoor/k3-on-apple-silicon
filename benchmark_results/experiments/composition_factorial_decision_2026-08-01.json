@@ -1,0 +1,43 @@
+{
+  "schema": "k3.composition_factorial_decision.v1",
+  "status": "hardware_deferred_clean_state_required",
+  "baseline": {
+    "name": "direct_grouped",
+    "source": "direct_grouped_sequence64_fresh_2026-07-30.json",
+    "sustained_autoregressive": true,
+    "exact": true
+  },
+  "arms": [
+    {
+      "name": "direct_grouped_plus_double_buffered",
+      "source": "double_buffered_grouped_full_depth_rejection_2026-08-01.json",
+      "exact": true,
+      "tokens": 4,
+      "measured_steady_state_speedup": 1.007127362168898,
+      "classification": "composable_only",
+      "decision": "no_solid_improvement"
+    },
+    {
+      "name": "direct_grouped_plus_double_buffered_plus_persistent_workers",
+      "code_seam_test": "test_double_grouped_buffers_can_use_persistent_workers_without_model_work",
+      "exact_model_output": null,
+      "measured_sustained_speedup": null,
+      "classification": "not_run",
+      "decision": "defer_until_clean_swap_baseline"
+    }
+  ],
+  "derived_projection": {
+    "description": "Multiplication of independent isolated fill and double-buffer medians, not an end-to-end claim",
+    "value": 1.014851514113053,
+    "eligible_for_promotion": false
+  },
+  "required_next_run": {
+    "order": ["A", "A+B", "A+B+C", "A+B", "A"],
+    "A": "direct_grouped",
+    "B": "double_buffered_grouped",
+    "C": "persistent_grouped_workers",
+    "minimum_tokens": 16,
+    "promotion_tokens": 64,
+    "gates": ["token_ids", "logits", "hidden", "routes", "route_weights", "kda", "mla", "fallback=false", "swap_growth=0"]
+  }
+}

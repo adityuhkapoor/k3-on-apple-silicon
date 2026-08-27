@@ -1,0 +1,50 @@
+{
+  "schema": "k3.cross_tokenizer_speculative.v1",
+  "model_id": "Qwen/Qwen3-0.6B-Base",
+  "width": 2,
+  "steps": 4,
+  "repeats": 2,
+  "decision": "reject",
+  "exact_token_ids": true,
+  "baseline_token_ids_by_repeat": [
+    [
+      36394,
+      1837,
+      3564,
+      145799
+    ],
+    [
+      36394,
+      1837,
+      3564,
+      145799
+    ]
+  ],
+  "speculative_token_ids_by_repeat": [
+    [
+      36394,
+      1837,
+      3564,
+      145799
+    ],
+    [
+      36394,
+      1837,
+      3564,
+      145799
+    ]
+  ],
+  "acceptance": {
+    "accepted_draft_tokens": [
+      0,
+      0
+    ]
+  },
+  "proposal_latency_ms_median": 84.21752099820878,
+  "baseline_median_ms": 6525.961708503019,
+  "speculative_median_ms": 12995.106791997387,
+  "baseline_tok_s": 0.6129364802720478,
+  "speculative_tok_s": 0.30780816687580204,
+  "proposal_latency_included": true,
+  "draft_device": "mps"
+}

@@ -1,0 +1,37 @@
+{
+  "layer": 3,
+  "attention": "mla",
+  "shard": "model-00004-of-000096.safetensors",
+  "weight_load_ms": 175.254041,
+  "first_ms": 14.81808400000001,
+  "steady_ms": {
+    "median": 3.1203540000000194,
+    "p10": 3.044587500000029,
+    "p90": 3.324770900000007,
+    "iterations": 100
+  },
+  "output_shape": [
+    7168
+  ],
+  "output_finite": true,
+  "second_token_finite": true,
+  "second_token_change_l2": 14.593548774719238,
+  "history_effect_l2": 9.914904594421387,
+  "first_token_oracle_max_abs_error": 0.0,
+  "state_shapes": [
+    [
+      96,
+      2,
+      192
+    ],
+    [
+      96,
+      2,
+      128
+    ]
+  ],
+  "metal_memory_mib": {
+    "active": 443.84680938720703,
+    "peak": 1428.7467346191406
+  }
+}

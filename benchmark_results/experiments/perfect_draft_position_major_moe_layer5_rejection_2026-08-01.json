@@ -1,0 +1,21 @@
+{
+  "schema": "k3.perfect_draft_layer_major.v1",
+  "scope": "fair shallow live gate; two real target positions; five layers; position-major routed-MoE candidate",
+  "token_ids": [163584, 220],
+  "last_layer": 5,
+  "repeats": 2,
+  "coalesced_router_scoring": true,
+  "position_major_moe": true,
+  "exact": true,
+  "state_checks": {
+    "kda_state_root_sha256": true,
+    "mla_state_root_sha256": true
+  },
+  "baseline_median_ms": 132.14420849544695,
+  "candidate_median_ms": 418.4979999990901,
+  "speedup": 0.3157582795992675,
+  "baseline_tokens_per_second": 15.134980357984515,
+  "candidate_tokens_per_second": 4.778995359605896,
+  "decision": "reject",
+  "reason": "exact but slower than the direct-grouped production path; ordinary packed loading and mx.stack overhead dominate"
+}

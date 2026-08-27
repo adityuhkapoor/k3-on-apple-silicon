@@ -1,0 +1,54 @@
+{
+  "schema": "k3.perfect_draft_layer_major.v1",
+  "scope": "perfect-draft upper bound; genuine layer-major target execution; per-position batched-MXFP4 expert candidate",
+  "token_ids": [
+    36394,
+    1837
+  ],
+  "last_layer": 47,
+  "repeats": 1,
+  "coalesced_router_scoring": false,
+  "results": {
+    "2": {
+      "exact": true,
+      "checks": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "state_checks": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      },
+      "baseline": {
+        "median_ms": 6126.13458398846,
+        "minimum_ms": 6126.13458398846,
+        "maximum_ms": 6126.13458398846,
+        "mean_ms": 6126.13458398846
+      },
+      "layer_major": {
+        "median_ms": 1797.1748330019182,
+        "minimum_ms": 1797.1748330019182,
+        "maximum_ms": 1797.1748330019182,
+        "mean_ms": 1797.1748330019182
+      },
+      "speedup": 3.408758275206673,
+      "baseline_tokens_per_second": 0.32647013750355564,
+      "candidate_tokens_per_second": 1.1128577828231057
+    }
+  },
+  "decision": "reject"
+}

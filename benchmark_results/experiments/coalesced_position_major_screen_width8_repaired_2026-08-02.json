@@ -1,0 +1,24 @@
+{
+  "schema": "k3.coalesced_position_major_screen.v1",
+  "status": "complete",
+  "decision": "reject_below_10_percent",
+  "scope": "full-depth width-8 perfect-draft diagnostic",
+  "coalesced_router_scoring": true,
+  "position_major_moe": true,
+  "exact": true,
+  "fallback_used": false,
+  "checks": {
+    "token": true,
+    "hidden": true,
+    "logits": true,
+    "routes": true,
+    "kda": true,
+    "mla": true
+  },
+  "baseline_median_ms": 32574.809208500028,
+  "candidate_median_ms": 32257.543937499577,
+  "speedup": 1.0098353821237962,
+  "baseline_positions_per_second": 0.24558854508693456,
+  "candidate_positions_per_second": 0.2480040022730917,
+  "interpretation": "Exact, but position-major MoE overhead cancels the coalesced-router gain; diagnostic only."
+}

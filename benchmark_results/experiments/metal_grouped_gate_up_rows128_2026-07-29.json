@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "captured_source_fingerprint": "ca23c46389ef07b0c26c60e2310a5fe86337ce0d6e4934051d36e5ba0549833e",
+    "case_hashes": [
+      "4d3608b5984cf1d4b775295f827c9a1e5bbc71092b0e500eba7c10c7c9b90e24"
+    ],
+    "checkpoint_fingerprint": "c911c8f06313a3781672aa9e872b30ccce80ea4fab30fbf41e1d5ab8d4fd15a2",
+    "hardware": "Apple M5 Max",
+    "macos_version": "26.5.2",
+    "mlx_version": "unknown",
+    "source_commit": "c44b64214eb04d532732d2d41f4da3ba98007bc4"
+  },
+  "operator": "routed_experts",
+  "results": [
+    {
+      "correctness": [
+        {
+          "buffer_stable": true,
+          "deterministic": true,
+          "dtype_ok": true,
+          "exact": false,
+          "expert_order_ok": true,
+          "fallback_used": false,
+          "finite": true,
+          "max_abs": 4.76837158203125e-07,
+          "max_rel": 0.0021726140622382677,
+          "output_hash": "b3456059528ce1bf8627722e1c13c4125302e6e2138a66000174430e0146124d",
+          "passed": false,
+          "reason": "exactness",
+          "reference_hash": "c697cf2a0381738805124710699ae7564899efd005356ad761f4f7896967767f",
+          "shape_ok": true
+        }
+      ],
+      "decision": "Reject",
+      "fallback_used": false,
+      "name": "metal_grouped_gate_up",
+      "reference": false,
+      "second_clean_session": false,
+      "settings": {
+        "rows_per_group": 128
+      },
+      "status": "failed"
+    }
+  ],
+  "schema_version": 1,
+  "settings": {
+    "repeats": 3,
+    "require_exact": true,
+    "warmups": 1
+  }
+}

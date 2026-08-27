@@ -1,0 +1,188 @@
+{
+  "schema": "k3.router_coalesced_full_ab.v1",
+  "scope": "paired layer-major real KDA/MLA state; identical arithmetic",
+  "token_ids": [
+    163584,
+    220
+  ],
+  "last_layer": 47,
+  "pairs": 3,
+  "checks": [
+    {
+      "pair": 0,
+      "mode": "sequential",
+      "exact": true,
+      "steps": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "states": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      }
+    },
+    {
+      "pair": 0,
+      "mode": "coalesced",
+      "exact": true,
+      "steps": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "states": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      }
+    },
+    {
+      "pair": 1,
+      "mode": "coalesced",
+      "exact": true,
+      "steps": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "states": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      }
+    },
+    {
+      "pair": 1,
+      "mode": "sequential",
+      "exact": true,
+      "steps": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "states": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "sequential",
+      "exact": true,
+      "steps": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "states": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "coalesced",
+      "exact": true,
+      "steps": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "states": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      }
+    }
+  ],
+  "sequential": {
+    "median_ms": 701.255542007857,
+    "minimum_ms": 692.5176669901703,
+    "maximum_ms": 955.5042499996489,
+    "mean_ms": 783.0924863325587
+  },
+  "coalesced": {
+    "median_ms": 686.6113330033841,
+    "minimum_ms": 677.8708749916404,
+    "maximum_ms": 688.3916669903556,
+    "mean_ms": 684.2912916617934
+  },
+  "median_speedup": 1.0213282366610759,
+  "decision": "reject"
+}

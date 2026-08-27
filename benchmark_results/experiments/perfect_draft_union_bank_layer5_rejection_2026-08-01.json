@@ -1,0 +1,30 @@
+{
+  "schema": "k3.perfect_draft_union_bank.rejection.v1",
+  "scope": "two-position, five-layer exact live gate with requested layers prewarmed; no full-depth throughput claim",
+  "exact": true,
+  "protected_observables": {
+    "token_ids": true,
+    "logits": true,
+    "final_hidden": true,
+    "routes": true,
+    "kda_state": true,
+    "mla_state": true
+  },
+  "baseline_median_ms": 127.25137500092387,
+  "candidate_median_ms": 146.71616600389825,
+  "speedup": 0.8673302913159741,
+  "baseline_tok_per_s": 15.71692250858177,
+  "candidate_tok_per_s": 13.631762977958816,
+  "native_ingestion": {
+    "positions": 2,
+    "fill_calls": 5,
+    "source_records": 160,
+    "unique_source_records": 154,
+    "bytes_read": 2702278656,
+    "bytes_copied": 2807562240,
+    "allocated_bytes": 561512448,
+    "scratch_bytes": 280756224
+  },
+  "decision": "reject_read_dedup_not_zero_copy_and_slower",
+  "production_default_changed": false
+}

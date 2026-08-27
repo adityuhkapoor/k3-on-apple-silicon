@@ -1,0 +1,17 @@
+{
+  "schema": "k3.perfect_draft_union_bank.inconclusive.v1",
+  "candidate": "unique_grouped_ingestion",
+  "scope": "default-off exact multi-position union bank wired into layer-major verifier",
+  "command": "benchmark_perfect_draft.py --widths 2 --token-ids 163584,220 --last-layer 1 --repeats 1 --coalesced-router-scoring --unique-grouped-ingestion",
+  "result": "inconclusive",
+  "reason": "The single hardware process was terminated by the host during resident model loading under existing swap pressure; no output or timing claim was produced.",
+  "swap_used_gib_before": 9.08,
+  "exactness": "unmeasured",
+  "throughput": "unmeasured",
+  "production_default_changed": false,
+  "unit_tests": {
+    "focused": "7 passed",
+    "full_repository": "686 passed, 32 skipped"
+  },
+  "next_action": "Repeat after a clean resident-model session with no competing process and zero additional swap growth."
+}

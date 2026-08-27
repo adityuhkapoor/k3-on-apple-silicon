@@ -32,7 +32,7 @@ def test_affine_round_trip_relative_l2_within_generous_band(bits, group_size):
 
     relative_l2 = _relative_l2(dequantized, weight)
     # 8-bit affine should stay well under 1% relative L2; 4-bit is coarser
-    # but per METHODOLOGY.md's Layer 0 quantization sweep should stay well under
+    # but per HANDOFF.md's Layer 0 quantization sweep should stay well under
     # 15%. Both bands are deliberately generous guardrails, not tight
     # correctness bounds.
     band = 0.01 if bits == 8 else 0.15

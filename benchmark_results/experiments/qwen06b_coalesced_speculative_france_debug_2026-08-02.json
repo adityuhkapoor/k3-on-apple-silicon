@@ -1,0 +1,22 @@
+{
+  "schema": "k3.cross_tokenizer_speculative.v1",
+  "status": "complete",
+  "decision": "reject_no_acceptance_and_slower",
+  "scope": "real end-to-end cross-tokenizer speculative decode with coalesced-router verifier",
+  "model_id": "Qwen/Qwen3-0.6B-Base",
+  "context_token_ids": [17374, 13, 646, 5243, 387],
+  "width": 2,
+  "steps": 2,
+  "repeats": 1,
+  "exact_token_ids": true,
+  "accepted_draft_tokens": 0,
+  "baseline_median_ms": 6267.239999999219,
+  "speculative_median_ms": 12162.035166998976,
+  "baseline_tok_s": 0.3191197401089234,
+  "speculative_tok_s": 0.16444616156240788,
+  "proposal_latency_ms_median": 286.17537500031176,
+  "proposal_latency_included": true,
+  "coalesced_router_scoring": true,
+  "fallback_used": false,
+  "interpretation": "Exact target IDs, but this drafter had zero accepted tokens and doubled end-to-end latency; diagnostic rejection."
+}

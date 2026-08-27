@@ -1,0 +1,33 @@
+{
+  "schema": "k3.coalesced_router_screen.v1",
+  "status": "complete",
+  "decision": "advance_to_position_major_moe",
+  "scope": "full-depth width-8 perfect-draft layer-major screen; coalesced router only; default-off",
+  "coordinator": {
+    "run_id": "8c3600a68e41476dac2112a3c3ac1b10",
+    "result_path": "/tmp/k3-coalesced-router-screen-width8.json",
+    "pageout_allowance": 10000,
+    "swap_growth_allowance_bytes": 536870912
+  },
+  "exact": true,
+  "checks": {
+    "token": true,
+    "logits": true,
+    "routes": true,
+    "kda": true,
+    "mla": true
+  },
+  "fallback_used": false,
+  "baseline_median_ms": 32162.605603999964,
+  "candidate_median_ms": 17816.007562499635,
+  "speedup": 1.8052644786533454,
+  "candidate_positions_per_second": 0.4490343850571187,
+  "telemetry": {
+    "layers": 93,
+    "window_length": 8,
+    "recurrent_steps_per_layer": 8,
+    "execution_order": "layer_major_position_router_coalesced",
+    "unique_grouped_ingestion": false
+  },
+  "interpretation": "Exact and substantially faster as a perfect-draft layer-major primitive, but not sustained autoregressive throughput and not yet a production promotion. The next decisive test is position-major MoE with a direct/no-copy ingestion path."
+}

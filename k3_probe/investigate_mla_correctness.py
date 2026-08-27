@@ -28,7 +28,7 @@ from mla import MLAState, mla_step
 from safetensor_reader import SafeTensorShard
 
 
-CONFIG_PATH = (Path.home() / "Library" / "Caches" / "kimi-k3-probe" / "config.json")
+CONFIG_PATH = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe" / "config.json"
 
 
 # ---------------------------------------------------------------------------

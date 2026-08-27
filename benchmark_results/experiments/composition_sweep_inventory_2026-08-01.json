@@ -1,0 +1,30 @@
+{
+  "schema": "k3.composition_inventory.v1",
+  "created": "2026-08-01",
+  "source_artifacts": [
+    "router_coalesced_layer47_width2_paired_2026-07-30.json",
+    "double_buffered_grouped_full_depth_rejection_2026-08-01.json",
+    "grouped_graph_overlap_sequence8_ab_2026-07-29.json",
+    "grouped_persistent_workers_fill_ab_2026-07-29.json",
+    "allocator_cache_policy_ab_2026-07-29.json",
+    "external_async_full_depth_session2_2026-07-29.json",
+    "union_direct_arrays_2026-08-01.json"
+  ],
+  "candidates": [
+    {"name": "router_coalescing", "speedup": 1.0213282366610759, "exact": true, "scope": "layer47_width2_replay", "classification": "diagnostic_only"},
+    {"name": "double_buffered_grouped", "speedup": 1.007127362168898, "exact": true, "scope": "four_consecutive_full_depth_tokens", "classification": "composable_only_pending_clean_rerun"},
+    {"name": "graph_build_overlap", "speedup": 1.0046080184340216, "exact": true, "scope": "width8_perfect_draft", "classification": "diagnostic_only"},
+    {"name": "persistent_fill_workers", "speedup": 1.0076692628635284, "exact": true, "scope": "expert_fill_boundary", "classification": "diagnostic_only"},
+    {"name": "allocator_cache_policy", "speedup": 0.9809954838896661, "exact": true, "scope": "full_depth_sequence", "classification": "rejected"},
+    {"name": "external_async_layer_eval", "speedup": 0.9892406773573381, "exact": true, "scope": "full_depth_session2", "classification": "rejected"},
+    {"name": "union_direct_arrays", "speedup": 1.117253748909764, "exact": true, "scope": "width3_noncausal_replay", "classification": "rejected_diagnostic_only"}
+  ],
+  "factorial": {
+    "baseline": "direct_grouped",
+    "candidate_a": "direct_grouped",
+    "candidate_b": "double_buffered_grouped",
+    "candidate_ab": "direct_grouped_plus_double_buffered_grouped",
+    "required": ["exact_protected_observables", "no_fallback", "zero_swap_growth", "sustained_autoregressive"]
+  },
+  "hardware_run": {"status": "deferred", "reason": "existing encrypted swap use was approximately 9.7 GiB; no clean baseline"}
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "k3.coordinator.process_scan_fix.v1",
+  "false_positive_source": "agent prompt substring matching",
+  "fix": "argv-token parsing with explicit executable/script recognition",
+  "tests_passed": 13,
+  "hardware_run": {
+    "status": "invalid_incomplete",
+    "swap_before_gib": 8.6,
+    "swap_peak_gib": 15.4,
+    "throughput_claim": null,
+    "exactness_claim": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "k3.unique_union_screen.v1",
+  "status": "complete",
+  "decision": "reject_read_dedup_not_zero_copy",
+  "scope": "full-depth width-8 perfect-draft layer-major screen; default-off",
+  "coordinator": {
+    "run_id": "e5051b43e002499c9a3992535d5e75bc",
+    "result_path": "/tmp/k3-unique-union-screen-width8.json",
+    "pageout_allowance": 5000,
+    "swap_growth_allowance_bytes": 536870912
+  },
+  "exact": true,
+  "checks": {
+    "token": true,
+    "logits": true,
+    "routes": true,
+    "kda": true,
+    "mla": true
+  },
+  "fallback_used": false,
+  "baseline_median_ms": 33845.31956250021,
+  "candidate_median_ms": 27857.04212499968,
+  "speedup": 1.2149645827661828,
+  "candidate_positions_per_second": 0.28718052563163476,
+  "union_ingestion": {
+    "unique_source_records": 6664,
+    "read_calls": 6664,
+    "bytes_read": 116934967296,
+    "bytes_copied": 206636580864,
+    "scratch_bytes": 280756224,
+    "fill_calls": 92
+  },
+  "interpretation": "Exact and faster in the perfect-draft screen, but rejected because internal scratch/materialization copies violate the zero-copy contract. This is not sustained autoregressive throughput."
+}

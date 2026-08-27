@@ -1,0 +1,43 @@
+{
+  "layer": 0,
+  "component": "dense_mlp",
+  "quantization": "MLX affine bits=8 group_size=64 down_bits=4",
+  "quantize_ms": {
+    "gate_proj": 14.507958999999987,
+    "up_proj": 9.582166000000003,
+    "down_proj": 9.589791000000014
+  },
+  "activation_dtype": "float16",
+  "bits_per_projection": {
+    "gate_proj": 8,
+    "up_proj": 8,
+    "down_proj": 4
+  },
+  "original_fp16_bytes": 1453326336,
+  "packed_mxfp4_bytes": 650969088,
+  "compression_ratio": 2.2325581395348837,
+  "steady_ms": {
+    "median": 1.3345420000000219,
+    "p10": 1.2998455000000075,
+    "p90": 1.4330124999999971,
+    "iterations": 100
+  },
+  "fp16_steady_ms": {
+    "median": 2.9193540000000406,
+    "p10": 2.798745299999983,
+    "p90": 3.444307999999985,
+    "iterations": 100
+  },
+  "quantized_speedup": 2.1875325017871248,
+  "correctness": {
+    "max_abs_error": 5.734375,
+    "mean_abs_error": 1.2308225631713867,
+    "relative_l2": 0.07015053927898407,
+    "reference_l2": 1869.08447265625,
+    "output_finite": true
+  },
+  "metal_memory_mib": {
+    "active": 2006.8984451293945,
+    "peak": 2338.9023513793945
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "k3.indexed_expert_ingestion.rejection.v1",
+  "scope": "two-token, five-layer live A/B with no full-depth resident warmup",
+  "exact_token_chain": true,
+  "token_chain": [163584, 122427, 650],
+  "grouped_median_ms_excluding_cold_first": 69.69295800081454,
+  "indexed_median_ms_excluding_cold_first": 200.03675000043586,
+  "speedup": 0.3484061853076394,
+  "grouped_stages_token2_ms": {
+    "expert_load_ms": 19.609957998909522,
+    "moe_compute_ms": 6.314500998996664
+  },
+  "indexed_stages_token2_ms": {
+    "expert_load_ms": 50.15549999370705,
+    "moe_compute_ms": 106.83041699667228
+  },
+  "decision": "reject_indexed_zero_copy_slower",
+  "production_default_changed": false
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "k3.a3.indexed_expert_bank.v1",
+  "positions": 3,
+  "repeats": 12,
+  "grouped_median_ms": 12.250021,
+  "indexed_median_ms": 1.537604,
+  "speedup": 7.966954430399505,
+  "bytes_copied": 0,
+  "unique_source_records": 16,
+  "exact": true,
+  "scope": "synthetic ingestion/consumer gate; not full-model throughput"
+}

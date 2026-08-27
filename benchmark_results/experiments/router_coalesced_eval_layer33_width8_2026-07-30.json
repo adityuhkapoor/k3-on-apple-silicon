@@ -1,0 +1,22 @@
+{
+  "schema": "k3.router_coalesced_eval.v1",
+  "layer": 33,
+  "positions": 8,
+  "warmups": 20,
+  "repeats": 200,
+  "score_bytes_exact": true,
+  "sequential": {
+    "median_ms": 2.07425,
+    "mean_ms": 2.08257914,
+    "minimum_ms": 1.85775,
+    "maximum_ms": 2.354
+  },
+  "coalesced": {
+    "median_ms": 1.0165834999999999,
+    "mean_ms": 1.017472495,
+    "minimum_ms": 0.952666,
+    "maximum_ms": 1.26675
+  },
+  "speedup": 2.040412814097416,
+  "decision": "advance"
+}

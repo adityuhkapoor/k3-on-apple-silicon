@@ -372,3 +372,84 @@ class ExpertPrefetcher:
             "gate_load_ms_total": self.stats["gate_load_ms_total"],
             "per_layer": per_layer,
         }
+
+
+class RouteReusePagePrefetcher:
+    """Warm the OS page cache using exact routes from the previous token.
+
+    This is deliberately a timing-only hint.  The current token's router
+    remains authoritative and the production loader still reads the exact
+    selected experts.  Workers discard the bytes after reading them, so no
+    alternate arrays or arithmetic path can affect outputs.  A small pending
+    bound prevents a sequence from retaining one layer's payloads per token.
+    """
+
+    def __init__(self, cache_dir: Path, max_workers: int = 2, max_pending: int = 3):
+        self.cache_dir = Path(cache_dir)
+        self.max_pending = max(1, int(max_pending))
+        self._executor = ThreadPoolExecutor(
+            max_workers=max_workers, thread_name_prefix="route-reuse-prefetch"
+        )
+        self._pending: dict[int, Future] = {}
+        self.stats = {
+            "batches_issued": 0,
+            "batches_completed": 0,
+            "batches_skipped_pending": 0,
+            "bytes_touched": 0,
+            "errors": 0,
+            "issue_ms": 0.0,
+            "completed_ms": 0.0,
+        }
+
+    @staticmethod
+    def _touch_worker(path: Path, names: list[str]) -> int:
+        shard = SafeTensorShard(path)
+        try:
+            # read_many coalesces adjacent tensor spans and returns temporary
+            # bytes; returning only the byte count ensures they are released
+            # before the Future is retained by the caller.
+            raw = shard.read_many(names)
+            return sum(len(value) for value in raw.values())
+        finally:
+            shard.close()
+
+    def _reap(self) -> None:
+        for layer, future in list(self._pending.items()):
+            if not future.done():
+                continue
+            self._pending.pop(layer, None)
+            try:
+                self.stats["bytes_touched"] += int(future.result())
+                self.stats["batches_completed"] += 1
+            except Exception:
+                self.stats["errors"] += 1
+
+    def issue(self, layer: int, expert_ids: list[int] | tuple[int, ...]) -> bool:
+        """Issue one bounded, best-effort read for exact prior-token IDs."""
+        started = time.perf_counter()
+        self._reap()
+        layer = int(layer)
+        if layer in self._pending:
+            self.stats["batches_skipped_pending"] += 1
+            return False
+        if len(self._pending) >= self.max_pending:
+            return False
+        ids = list(dict.fromkeys(int(value) for value in expert_ids))
+        if not ids:
+            return False
+        path = _shard_path(self.cache_dir, layer)
+        if not path.exists():
+            return False
+        names = _expert_tensor_names(layer, ids)
+        self._pending[layer] = self._executor.submit(self._touch_worker, path, names)
+        self.stats["batches_issued"] += 1
+        self.stats["issue_ms"] += (time.perf_counter() - started) * 1000
+        return True
+
+    def summary(self) -> dict:
+        self._reap()
+        return {**self.stats, "pending": len(self._pending)}
+
+    def shutdown(self) -> None:
+        self._executor.shutdown(wait=True)
+        self._reap()

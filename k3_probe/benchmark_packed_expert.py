@@ -76,7 +76,7 @@ def main() -> None:
     parser.add_argument(
         "--shard",
         type=Path,
-        default=(Path.home() / "Library" / "Caches" / "kimi-k3-probe" / "model-00002-of-000096.safetensors"),
+        default=Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe" / "model-00002-of-000096.safetensors",
     )
     args = parser.parse_args()
     mx.set_default_device(mx.gpu)

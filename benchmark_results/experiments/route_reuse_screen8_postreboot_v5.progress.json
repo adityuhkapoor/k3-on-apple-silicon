@@ -1,0 +1,8 @@
+{
+  "benchmark": "route_reuse_screen8_postreboot_v5",
+  "elapsed_seconds": 300.900514959,
+  "result": "benchmark_results/experiments/route_reuse_screen8_postreboot_v5.json",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "complete",
+  "updated_at": "2026-08-02T00:23:07.577018+00:00"
+}

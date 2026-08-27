@@ -17,7 +17,7 @@ from safetensor_reader import SafeTensorShard
 EXPERT_BYTES = 17_547_264
 OFFSETS = (0, 5_505_024, 5_849_088, 11_354_112, 11_698_176, 17_203_200)
 LENGTHS = (5_505_024, 344_064, 5_505_024, 344_064, 5_505_024, 344_064)
-REAL_SHARD = (Path.home() / "Library" / "Caches" / "kimi-k3-probe" / "model-00034-of-000096.safetensors")
+REAL_SHARD = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe" / "model-00034-of-000096.safetensors"
 
 
 def _native():

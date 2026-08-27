@@ -16,5 +16,5 @@ if __name__ == "__main__":
         packages=["external_expert_reader"],
         package_data={"external_expert_reader": ["*.so", "*.dylib"]},
         zip_safe=False,
-        python_requires=">=3.12",
+        python_requires=">=3.10",
     )

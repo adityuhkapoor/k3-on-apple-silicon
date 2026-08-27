@@ -1,7 +1,7 @@
 #!/bin/bash
 # Safety net: if overnight_pipeline.py never armed, still produce a first-token
 # attempt after the download finishes. Defers to the real pipeline if present.
-PROJ="${K3_PROJECT_ROOT:-$HOME/dev/projects/kimi-k3-mac}"
+PROJ="${K3_REPO_ROOT:-$(pwd)}"
 cd "$PROJ" || exit 1
 LOG="$PROJ/logs/overnight_fallback.log"
 say () { echo "[$(date '+%H:%M:%S')] $*" >> "$LOG"; }
@@ -29,7 +29,7 @@ say "download finished (or timed out) after ${waited}s of waiting"
 
 say "verifying shards"
 .venv312/bin/python k3_probe/verify_shards.py \
-  "$HOME/Library/Caches/kimi-k3-probe" \
+  "${K3_CACHE_DIR:-$HOME/Library/Caches/kimi-k3-probe}" \
   --json benchmark_results/shard_status_final.json >> "$LOG" 2>&1
 
 COMPLETE=$(.venv312/bin/python -c "

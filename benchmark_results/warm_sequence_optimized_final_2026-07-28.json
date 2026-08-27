@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "run_index": 1,
+  "server_load_time_s": 130.2,
+  "resident_gib": 55.53728199005127,
+  "num_tokens": 4,
+  "token_chain": [
+    163584,
+    220,
+    41325,
+    378,
+    375
+  ],
+  "decoded_text": "[BOS] \u5982\u56fe\uff0c\u5728",
+  "wall_time_ms_total": 29920.837585006666,
+  "step_wall_time_ms": [
+    6903.480042004958,
+    12410.765959000855,
+    7650.691167000332,
+    2955.900417000521
+  ],
+  "expert_read_ms_total": 12400.442127029237,
+  "step_expert_read_ms": [
+    1009.7163339960389,
+    8362.613791992771,
+    1802.1667120046914,
+    1225.9452890357352
+  ],
+  "active_memory_gib_final": 55.995285511016846,
+  "all_full_depth_layers": true,
+  "production_flags": {
+    "parallel_expert_read_workers": 16,
+    "cache_layer_bundle": true,
+    "coalesce_parallel_expert_reads": true,
+    "cache_expert_read_plans": true,
+    "overlap_static_moe": true
+  }
+}

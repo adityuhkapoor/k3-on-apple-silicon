@@ -19,7 +19,7 @@ from quantized_linear import linear as _quantized_linear
 from safetensor_reader import SafeTensorShard
 
 
-SHARD = (Path.home() / "Library" / "Caches" / "kimi-k3-probe" / "model-00002-of-000096.safetensors")
+SHARD = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe" / "model-00002-of-000096.safetensors"
 EXPERTS = f"{BLOCK}.experts"
 
 
@@ -192,6 +192,142 @@ def routed_experts_batched(
     up = projection(inputs, "w3")
     outputs = projection(situ(gate, up), "w2")[:, 0, :]
     return mx.sum(outputs * mx.array(weights, dtype=mx.float32)[:, None], axis=0)
+
+
+def routed_experts_position_major(
+    latents: mx.array,
+    stacked_experts: dict[str, mx.array],
+    weights: np.ndarray,
+) -> mx.array:
+    """Exact position-major routed-MoE arithmetic for a verified window.
+
+    ``stacked_experts`` contains six arrays shaped ``[positions, 16, ...]``
+    and ``weights`` is ``[positions, 16]``.  The route dimension remains in
+    the original per-position order; only independent positions share the
+    three quantized projection dispatches.  This is the same arithmetic as
+    the validated real-route position-major oracle, exposed as a reusable
+    operator so a staged verifier can protect its intermediate recurrent
+    states separately from its MoE calculation.
+
+    The caller owns the bank and must keep it alive until the returned MLX
+    graph is evaluated.  No route sorting or reduction reordering occurs here.
+    """
+    required = {
+        "w1_packed", "w1_scale", "w2_packed", "w2_scale",
+        "w3_packed", "w3_scale",
+    }
+    if set(stacked_experts) != required:
+        raise ValueError("position-major expert bank must contain exactly six arrays")
+    if not isinstance(weights, np.ndarray) or weights.ndim != 2:
+        raise ValueError("position-major route weights must have shape [positions, 16]")
+    if weights.shape[1] != 16:
+        raise ValueError("position-major route weights must contain 16 routes")
+    if latents.ndim == 3 and latents.shape[1] == 1:
+        latent32 = latents[:, 0, :]
+    elif latents.ndim == 2:
+        latent32 = latents
+    else:
+        raise ValueError("position-major latents must have shape [positions, hidden]")
+    positions = int(latent32.shape[0])
+    if weights.shape[0] != positions:
+        raise ValueError("position-major latent and route position counts differ")
+    for name, value in stacked_experts.items():
+        if value.shape[0] != positions or value.shape[1] != 16:
+            raise ValueError(f"{name} does not have shape [positions, 16, ...]")
+
+    latent32 = latent32 if latent32.dtype == mx.float32 else latent32.astype(mx.float32)
+    inputs = mx.broadcast_to(
+        latent32[:, None, None, :],
+        (positions, 16, 1, latent32.shape[-1]),
+    )
+
+    def projection(value: mx.array, name: str) -> mx.array:
+        packed = stacked_experts[f"{name}_packed"]
+        if packed.dtype != mx.uint32:
+            packed = packed.view(mx.uint32)
+        scales = stacked_experts[f"{name}_scale"]
+        return mx.quantized_matmul(
+            value,
+            packed,
+            scales,
+            transpose=True,
+            group_size=32,
+            bits=4,
+            mode="mxfp4",
+        )
+
+    gate = projection(inputs, "w1")
+    up = projection(inputs, "w3")
+    outputs = projection(situ(gate, up), "w2")[:, :, 0, :]
+    return mx.sum(
+        outputs * mx.array(weights, dtype=mx.float32)[:, :, None],
+        axis=1,
+    )
+
+
+def routed_experts_sparse_position_major(
+    latents: mx.array,
+    experts_by_id: dict[int, dict[str, mx.array]],
+    expert_ids: np.ndarray,
+    weights: np.ndarray,
+) -> mx.array:
+    """Compute a position window grouped by unique expert, preserving order.
+
+    Each expert's selected positions share one weight reference and one set
+    of three quantized dispatches.  Unlike a dense ``[positions,16,...]``
+    stack, this does not materialize duplicate expert weights.  Contributions
+    are placed back into their original position/route slots and reduced in
+    the same left-to-right route order as ``routed_experts``.
+    """
+    if expert_ids.ndim != 2 or weights.shape != expert_ids.shape:
+        raise ValueError("expert IDs and weights must have shape [positions, 16]")
+    if latents.ndim == 3 and latents.shape[1] == 1:
+        latents = latents[:, 0, :]
+    if latents.ndim != 2 or latents.shape[0] != expert_ids.shape[0]:
+        raise ValueError("latents must have shape [positions, hidden]")
+    latent32 = latents if latents.dtype == mx.float32 else latents.astype(mx.float32)
+    positions = int(expert_ids.shape[0])
+    contributions: list[list[mx.array | None]] = [
+        [None] * int(expert_ids.shape[1]) for _ in range(positions)
+    ]
+    for expert_id in dict.fromkeys(int(value) for value in expert_ids.reshape(-1)):
+        if expert_id not in experts_by_id:
+            raise ValueError(f"missing expert {expert_id}")
+        slots = [
+            (position, slot)
+            for position in range(positions)
+            for slot in range(int(expert_ids.shape[1]))
+            if int(expert_ids[position, slot]) == expert_id
+        ]
+        inputs = mx.stack([latent32[position] for position, _slot in slots])[:, None, :]
+        arrays = experts_by_id[expert_id]
+
+        def projection(value: mx.array, name: str) -> mx.array:
+            packed = arrays[f"{name}_packed"]
+            if packed.dtype != mx.uint32:
+                packed = packed.view(mx.uint32)
+            return mx.quantized_matmul(
+                value,
+                packed,
+                arrays[f"{name}_scale"],
+                transpose=True,
+                group_size=32,
+                bits=4,
+                mode="mxfp4",
+            )
+
+        activated = situ(projection(inputs, "w1"), projection(inputs, "w3"))
+        outputs = projection(activated, "w2")
+        for index, (position, slot) in enumerate(slots):
+            contributions[position][slot] = outputs[index] * float(weights[position, slot])
+    rows = []
+    for row in contributions:
+        if any(value is None for value in row):
+            raise RuntimeError("sparse position-major reduction has an empty slot")
+        # Match routed_experts exactly: stack route contributions, then let
+        # the same MLX reduction kernel perform the ordered route reduction.
+        rows.append(mx.sum(mx.stack(row), axis=0))
+    return mx.concatenate(rows, axis=0)
 
 
 def routed_experts_grouped(

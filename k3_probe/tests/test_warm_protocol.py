@@ -27,7 +27,7 @@ import warm_server
 @pytest.fixture
 def socket_path():
     """A short-enough path for AF_UNIX (macOS caps sun_path around 104 bytes,
-    well under pytest's tmp_path, which lives deep under /private/var)."""
+    well under pytest's temporary directory)."""
     path = Path(f"/tmp/warm_test_{uuid.uuid4().hex[:8]}.sock")
     yield path
     if path.exists():
@@ -196,6 +196,25 @@ def test_sequence_forwards_allocator_cache_policy_to_every_step(
     ] == [expected_policy, expected_policy]
 
 
+def test_sequence_forwards_grouped_composition_flags_to_every_step() -> None:
+    ctx = _RecordingTokenContext()
+    warm_handlers._cmd_sequence(
+        ctx,
+        {
+            "cmd": "sequence",
+            "num_tokens": 2,
+            "direct_grouped_expert_ingestion": True,
+            "persistent_grouped_workers": True,
+            "double_buffered_grouped": True,
+        },
+    )
+    assert len(ctx.calls) == 2
+    for call in ctx.calls:
+        assert call["kwargs"]["direct_grouped_expert_ingestion"] is True
+        assert call["kwargs"]["persistent_grouped_workers"] is True
+        assert call["kwargs"]["double_buffered_grouped"] is True
+
+
 def test_invalid_allocator_cache_policy_is_rejected_before_token_execution() -> None:
     ctx = _RecordingTokenContext()
 
@@ -275,6 +294,23 @@ def test_client_build_params_forwards_direct_grouped_ingestion() -> None:
     assert warm_client._build_params(args) == {
         "direct_grouped_expert_ingestion": True
     }
+
+
+def test_double_grouped_buffers_can_use_persistent_workers_without_model_work() -> None:
+    """The composition seam must configure both alternating native buffers."""
+    context = warm_handlers.WarmContext.__new__(warm_handlers.WarmContext)
+    context.grouped_expert_batches = None
+    context.grouped_expert_batch = None
+    context._grouped_expert_batch_workers = None
+    context._grouped_expert_batches_workers = None
+    batches = context._get_grouped_expert_batches(2, persistent_workers=True)
+    try:
+        assert len(batches) == 2
+        assert all(batch.stats()["persistent_workers"] is True for batch in batches)
+    finally:
+        context.grouped_expert_batches = None
+        context.grouped_expert_batch = None
+        del batches
 
 
 @pytest.mark.parametrize(

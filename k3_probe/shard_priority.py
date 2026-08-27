@@ -23,7 +23,7 @@ from pathlib import Path
 
 import requests
 
-DEFAULT_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+DEFAULT_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 DEFAULT_HEADERS = Path("/tmp/k3-headers")
 FALLBACK_INDEX = Path("/tmp/kimi-k3-model.index.json")
 INDEX_URL = "https://huggingface.co/moonshotai/Kimi-K3/resolve/main/model.safetensors.index.json"

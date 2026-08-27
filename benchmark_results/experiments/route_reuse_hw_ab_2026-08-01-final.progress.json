@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_hw_ab_2026-08-01-final",
+  "elapsed_seconds": 0.0017049159941961989,
+  "exit_code": 10,
+  "reason": "benchmark lock held: {\"acquired_at\": \"2026-08-01T22:23:53.567230+00:00\", \"command\": [\"/usr/bin/sandbox-exec\", \"-f\", \"/private/tmp/k3-persistent-controller/benchmark.sb\", \"${K3_PROJECT_ROOT}/.venv312/bin/python\", \"/private/tmp/k3-persistent-controller/experiments/ab_cache48_schema_parity_14/source/driver_ab.py\", \"capture\", \"--out\", \"/private/tmp/k3-persistent-controller/experiments/ab_cache48_schema_parity_14/source/cache48_ab.json\", \"--prefixes\", \"code\", \"--lengths\", \"16,64\", \"--instrument\", \"--arms\", \"A,B\", \"--ab\", \"--backend\", \"real\"], \"name\": \"ab_cache48_schema_parity_14_hw_ab_code16_64\", \"parent_pid\": 60011, \"pid\": 60310, \"process_start_time\": 1785623033.5666811, \"repository_root\": \"${K3_PROJECT_ROOT}\", \"schema\": \"k3.benchmark.lock.v1\"}",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-01T22:24:05.446543+00:00"
+}

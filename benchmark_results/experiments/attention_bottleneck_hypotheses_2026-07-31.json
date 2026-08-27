@@ -1,0 +1,10 @@
+{
+  "date": "2026-07-31",
+  "candidates": [
+    {"name":"static_moe_overlap_existing","full_depth_exact":true,"baseline_median_ms":1937.0,"candidate_median_ms":1797.0,"speedup":1.078,"decision":"retain"},
+    {"name":"forced_concurrent_moe","kda_baseline_ms":3.708,"kda_candidate_ms":4.386,"mla_baseline_ms":3.332,"mla_candidate_ms":4.014,"exact":true,"decision":"reject"},
+    {"name":"per_projection_profile_barriers","kda_baseline_ms":3.359,"kda_candidate_ms":5.785,"mla_baseline_ms":3.079,"mla_candidate_ms":5.215,"exact":true,"decision":"diagnostic_only"},
+    {"name":"row_concatenated_packed_projections","exact":true,"kda_qkv_unpaired_speedup":1.012,"kda_qkvg_speedup":0.977,"mla_effect":"neutral","decision":"reject_no_e2e"},
+    {"name":"boundary_synchronization","exact":true,"baseline_median_ms":8619.0,"candidate_median_ms":9200.5,"speedup":0.937,"decision":"diagnostic_only"}
+  ]
+}

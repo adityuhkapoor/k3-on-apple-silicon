@@ -1,0 +1,126 @@
+{
+  "shard": "$K3_CACHE_DIR/model-00002-of-000096.safetensors",
+  "experts": [
+    645,
+    109,
+    672,
+    682,
+    894,
+    743,
+    565,
+    427,
+    691,
+    553,
+    607,
+    366,
+    617,
+    647,
+    501,
+    806
+  ],
+  "tensor_reads": 96,
+  "bytes_per_route": 280756224,
+  "note": "F_NOCACHE is macOS cache-bypass behavior, not a guarantee that the physical SSD was cold. True cold-cache eviction requires privileged system-wide cache control.",
+  "results": [
+    {
+      "workers": 1,
+      "no_cache": false,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 19.645374999999994,
+      "p10_ms": 19.101087199999988,
+      "p90_ms": 21.6422253,
+      "effective_gib_per_s": 13.309728593880244
+    },
+    {
+      "workers": 2,
+      "no_cache": false,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 21.061646000000017,
+      "p10_ms": 20.63986690000003,
+      "p90_ms": 22.072308299999975,
+      "effective_gib_per_s": 12.414728144941748
+    },
+    {
+      "workers": 4,
+      "no_cache": false,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 17.03474999999999,
+      "p10_ms": 15.92027080000007,
+      "p90_ms": 18.043641399999988,
+      "effective_gib_per_s": 15.349483225465605
+    },
+    {
+      "workers": 8,
+      "no_cache": false,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 11.888291500000037,
+      "p10_ms": 11.530825000000034,
+      "p90_ms": 12.101600000000067,
+      "effective_gib_per_s": 21.99429660477279
+    },
+    {
+      "workers": 16,
+      "no_cache": false,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 9.526146000000013,
+      "p10_ms": 9.225941900000013,
+      "p90_ms": 9.942503500000067,
+      "effective_gib_per_s": 27.448100141967135
+    },
+    {
+      "workers": 1,
+      "no_cache": true,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 20.238250000000015,
+      "p10_ms": 20.012962499999823,
+      "p90_ms": 20.610659000000044,
+      "effective_gib_per_s": 12.919823076352936
+    },
+    {
+      "workers": 2,
+      "no_cache": true,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 21.90495850000007,
+      "p10_ms": 21.751950599999994,
+      "p90_ms": 22.466008000000116,
+      "effective_gib_per_s": 11.936777208457125
+    },
+    {
+      "workers": 4,
+      "no_cache": true,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 17.20931250000013,
+      "p10_ms": 16.100804100000055,
+      "p90_ms": 18.646183300000096,
+      "effective_gib_per_s": 15.19378588627512
+    },
+    {
+      "workers": 8,
+      "no_cache": true,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 12.884895500000049,
+      "p10_ms": 12.535504200000092,
+      "p90_ms": 13.196229099999846,
+      "effective_gib_per_s": 20.29311059410602
+    },
+    {
+      "workers": 16,
+      "no_cache": true,
+      "bytes": 280756224,
+      "iterations": 10,
+      "median_ms": 10.298374999999972,
+      "p10_ms": 9.679167199999995,
+      "p90_ms": 10.643666399999896,
+      "effective_gib_per_s": 25.389890091883498
+    }
+  ]
+}

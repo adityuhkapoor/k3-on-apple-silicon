@@ -1,0 +1,12 @@
+{
+  "totals": {
+    "complete": 0,
+    "partial": 0,
+    "invalid": 0,
+    "missing": 0,
+    "actual_bytes": 0,
+    "expected_bytes": 0,
+    "remaining_bytes": 0
+  },
+  "shards": []
+}

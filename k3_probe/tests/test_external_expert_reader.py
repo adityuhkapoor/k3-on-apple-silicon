@@ -79,10 +79,10 @@ except ImportError:
     _native_module = None
 
 
-REAL_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+REAL_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 PAGE_SIZE = 16 * 1024
 RECORD_BYTES = 17_547_264
-NUM_ROUTED_EXPERTS = 896  # per DIRECT_MLX_INGESTION_SPEC.md / METHODOLOGY.md
+NUM_ROUTED_EXPERTS = 896  # per DIRECT_MLX_INGESTION_SPEC.md / HANDOFF.md
 HIDDEN_LATENT_SIZE = 3584  # routed latent size, matches DIRECT_MLX_INGESTION_SPEC.md
 
 # (region key, safetensors dtype, shape, exact byte count) -- the checkpoint

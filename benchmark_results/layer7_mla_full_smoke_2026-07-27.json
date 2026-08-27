@@ -1,0 +1,44 @@
+{
+  "scope": "Consecutive official layers with deterministic synthetic Layer 7 input and a synthetic saved earlier Attention Residual prefix",
+  "first_layer": 7,
+  "last_layer": 7,
+  "layers": [
+    {
+      "layer": 7,
+      "attention": "mla",
+      "chosen_experts": [
+        50,
+        80,
+        87,
+        662,
+        359,
+        706,
+        491,
+        548,
+        25,
+        99,
+        699,
+        411,
+        141,
+        203,
+        592,
+        485
+      ],
+      "nonexpert_load_ms": 148.28145800000001,
+      "expert_load_ms": 46.155625000000036,
+      "attention_ms": 25.639124999999986,
+      "router_ms": 1.2732500000000035,
+      "moe_compute_ms": 20.01908400000002,
+      "output_l2": 90.82836151123047,
+      "output_finite": true,
+      "block_residual_count": 1
+    }
+  ],
+  "final_output_l2": 90.82836151123047,
+  "all_finite": true,
+  "wall_time_ms": 249.66875000000002,
+  "metal_memory_mib": {
+    "active": 0.06055450439453125,
+    "peak": 1774.674674987793
+  }
+}

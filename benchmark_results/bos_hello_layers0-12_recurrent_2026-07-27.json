@@ -1,0 +1,920 @@
+{
+  "scope": "Official BOS then EOS embedding through dense Layer 0 and MoE Layers 1-12, preserving every attention state",
+  "first_token_id": 163584,
+  "second_token_id": 19180,
+  "last_layer": 12,
+  "first_layers": [
+    {
+      "layer": 0,
+      "attention": "kda",
+      "weight_load_ms": 287.842333,
+      "attention_ms": 36.38625000000001,
+      "dense_mlp_ms": 70.60204200000003,
+      "output_l2": 3.153214454650879,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 1,
+      "attention": "kda",
+      "chosen_experts": [
+        148,
+        498,
+        334,
+        866,
+        809,
+        457,
+        295,
+        293,
+        472,
+        103,
+        419,
+        596,
+        85,
+        203,
+        162,
+        873
+      ],
+      "nonexpert_load_ms": 174.34416700000006,
+      "expert_load_ms": 36.13245899999995,
+      "attention_ms": 40.693957999999974,
+      "router_ms": 1.2579999999999814,
+      "moe_compute_ms": 17.643583000000017,
+      "output_l2": 3.3501009941101074,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 2,
+      "attention": "kda",
+      "chosen_experts": [
+        87,
+        641,
+        736,
+        34,
+        246,
+        61,
+        205,
+        44,
+        559,
+        141,
+        388,
+        444,
+        892,
+        734,
+        71,
+        58
+      ],
+      "nonexpert_load_ms": 170.678333,
+      "expert_load_ms": 35.09033399999994,
+      "attention_ms": 41.10208399999993,
+      "router_ms": 1.087750000000054,
+      "moe_compute_ms": 12.238916000000044,
+      "output_l2": 16.15460968017578,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 3,
+      "attention": "mla",
+      "chosen_experts": [
+        632,
+        611,
+        629,
+        830,
+        765,
+        199,
+        686,
+        855,
+        337,
+        396,
+        481,
+        43,
+        841,
+        870,
+        165,
+        335
+      ],
+      "nonexpert_load_ms": 111.14433400000001,
+      "expert_load_ms": 40.318542000000065,
+      "attention_ms": 21.541374999999974,
+      "router_ms": 0.9796250000000395,
+      "moe_compute_ms": 16.03733399999996,
+      "output_l2": 31.490489959716797,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 4,
+      "attention": "kda",
+      "chosen_experts": [
+        466,
+        8,
+        797,
+        578,
+        445,
+        521,
+        1,
+        72,
+        696,
+        697,
+        423,
+        435,
+        702,
+        520,
+        807,
+        648
+      ],
+      "nonexpert_load_ms": 173.0787089999999,
+      "expert_load_ms": 35.53712499999983,
+      "attention_ms": 40.870208000000076,
+      "router_ms": 0.8455000000000545,
+      "moe_compute_ms": 12.311667000000082,
+      "output_l2": 33.675376892089844,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 5,
+      "attention": "kda",
+      "chosen_experts": [
+        595,
+        385,
+        648,
+        710,
+        621,
+        177,
+        528,
+        186,
+        123,
+        27,
+        247,
+        556,
+        11,
+        841,
+        181,
+        147
+      ],
+      "nonexpert_load_ms": 158.78683400000006,
+      "expert_load_ms": 36.61929200000014,
+      "attention_ms": 42.432833000000116,
+      "router_ms": 1.5085839999999795,
+      "moe_compute_ms": 16.73533299999996,
+      "output_l2": 36.128028869628906,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 6,
+      "attention": "kda",
+      "chosen_experts": [
+        715,
+        20,
+        530,
+        296,
+        884,
+        744,
+        167,
+        565,
+        489,
+        749,
+        601,
+        430,
+        450,
+        610,
+        128,
+        344
+      ],
+      "nonexpert_load_ms": 150.9043750000001,
+      "expert_load_ms": 37.476334000000165,
+      "attention_ms": 39.48733400000015,
+      "router_ms": 0.7687499999999847,
+      "moe_compute_ms": 12.1659999999999,
+      "output_l2": 126.0113525390625,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 7,
+      "attention": "mla",
+      "chosen_experts": [
+        654,
+        397,
+        720,
+        218,
+        362,
+        833,
+        423,
+        832,
+        775,
+        114,
+        863,
+        383,
+        164,
+        316,
+        275,
+        683
+      ],
+      "nonexpert_load_ms": 114.55045800000008,
+      "expert_load_ms": 39.33162499999998,
+      "attention_ms": 23.83720800000022,
+      "router_ms": 1.1217919999997328,
+      "moe_compute_ms": 16.277167000000148,
+      "output_l2": 131.42840576171875,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 8,
+      "attention": "kda",
+      "chosen_experts": [
+        745,
+        369,
+        405,
+        148,
+        98,
+        568,
+        146,
+        158,
+        733,
+        196,
+        737,
+        542,
+        450,
+        266,
+        268,
+        769
+      ],
+      "nonexpert_load_ms": 157.5096249999999,
+      "expert_load_ms": 36.91895900000031,
+      "attention_ms": 40.53162499999985,
+      "router_ms": 1.1628329999999742,
+      "moe_compute_ms": 17.273542000000308,
+      "output_l2": 155.11648559570312,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 9,
+      "attention": "kda",
+      "chosen_experts": [
+        871,
+        320,
+        47,
+        420,
+        214,
+        337,
+        357,
+        566,
+        489,
+        759,
+        513,
+        26,
+        283,
+        419,
+        406,
+        877
+      ],
+      "nonexpert_load_ms": 156.71754100000035,
+      "expert_load_ms": 42.16158299999995,
+      "attention_ms": 42.53504099999983,
+      "router_ms": 1.1804999999998067,
+      "moe_compute_ms": 16.289291000000095,
+      "output_l2": 169.8616485595703,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 10,
+      "attention": "kda",
+      "chosen_experts": [
+        44,
+        590,
+        31,
+        322,
+        783,
+        25,
+        317,
+        256,
+        273,
+        788,
+        343,
+        823,
+        366,
+        473,
+        305,
+        528
+      ],
+      "nonexpert_load_ms": 162.74608300000006,
+      "expert_load_ms": 37.7347079999999,
+      "attention_ms": 40.87229099999989,
+      "router_ms": 1.1042919999999512,
+      "moe_compute_ms": 13.97137500000012,
+      "output_l2": 190.78515625,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 11,
+      "attention": "mla",
+      "chosen_experts": [
+        788,
+        785,
+        51,
+        360,
+        752,
+        396,
+        383,
+        692,
+        97,
+        503,
+        554,
+        166,
+        6,
+        245,
+        552,
+        158
+      ],
+      "nonexpert_load_ms": 118.23649999999964,
+      "expert_load_ms": 41.40387499999987,
+      "attention_ms": 21.722458000000167,
+      "router_ms": 0.9728749999999842,
+      "moe_compute_ms": 17.24641600000032,
+      "output_l2": 299.0523986816406,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 12,
+      "attention": "kda",
+      "chosen_experts": [
+        727,
+        264,
+        327,
+        87,
+        600,
+        561,
+        842,
+        8,
+        366,
+        160,
+        151,
+        406,
+        855,
+        778,
+        582,
+        805
+      ],
+      "nonexpert_load_ms": 164.77366699999996,
+      "expert_load_ms": 37.33312499999997,
+      "attention_ms": 41.0550409999999,
+      "router_ms": 0.8380419999998168,
+      "moe_compute_ms": 12.95462500000033,
+      "output_l2": 13.427528381347656,
+      "output_finite": true,
+      "block_residual_count": 2
+    }
+  ],
+  "second_layers": [
+    {
+      "layer": 0,
+      "attention": "kda",
+      "weight_load_ms": 267.71612499999975,
+      "attention_ms": 37.861874999999934,
+      "dense_mlp_ms": 52.3028339999998,
+      "output_l2": 0.9864163398742676,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 1,
+      "attention": "kda",
+      "chosen_experts": [
+        686,
+        209,
+        538,
+        322,
+        692,
+        26,
+        511,
+        506,
+        475,
+        472,
+        334,
+        335,
+        796,
+        169,
+        649,
+        362
+      ],
+      "nonexpert_load_ms": 175.177417,
+      "expert_load_ms": 35.311709000000135,
+      "attention_ms": 41.70587500000078,
+      "router_ms": 1.8554169999998038,
+      "moe_compute_ms": 16.534250000000306,
+      "output_l2": 1.962068796157837,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 2,
+      "attention": "kda",
+      "chosen_experts": [
+        793,
+        43,
+        743,
+        71,
+        19,
+        72,
+        384,
+        298,
+        290,
+        636,
+        639,
+        825,
+        193,
+        661,
+        173,
+        388
+      ],
+      "nonexpert_load_ms": 171.89387500000032,
+      "expert_load_ms": 39.30216699999978,
+      "attention_ms": 41.96604100000023,
+      "router_ms": 1.0036659999999031,
+      "moe_compute_ms": 14.132124999999718,
+      "output_l2": 3.8774847984313965,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 3,
+      "attention": "mla",
+      "chosen_experts": [
+        515,
+        683,
+        13,
+        704,
+        573,
+        599,
+        464,
+        657,
+        263,
+        635,
+        165,
+        71,
+        723,
+        870,
+        65,
+        477
+      ],
+      "nonexpert_load_ms": 116.2734160000003,
+      "expert_load_ms": 36.985833000000135,
+      "attention_ms": 24.250000000000327,
+      "router_ms": 1.8613339999999923,
+      "moe_compute_ms": 17.03791700000057,
+      "output_l2": 5.264692783355713,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 4,
+      "attention": "kda",
+      "chosen_experts": [
+        253,
+        869,
+        565,
+        735,
+        218,
+        136,
+        797,
+        104,
+        435,
+        889,
+        807,
+        685,
+        589,
+        230,
+        754,
+        764
+      ],
+      "nonexpert_load_ms": 156.8732500000003,
+      "expert_load_ms": 37.98212500000009,
+      "attention_ms": 40.5409170000004,
+      "router_ms": 1.058999999999699,
+      "moe_compute_ms": 13.758790999999881,
+      "output_l2": 9.716734886169434,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 5,
+      "attention": "kda",
+      "chosen_experts": [
+        91,
+        97,
+        349,
+        564,
+        12,
+        517,
+        631,
+        96,
+        696,
+        635,
+        528,
+        569,
+        181,
+        237,
+        296,
+        847
+      ],
+      "nonexpert_load_ms": 167.83141700000039,
+      "expert_load_ms": 36.37729200000006,
+      "attention_ms": 41.34429200000067,
+      "router_ms": 0.850040999999635,
+      "moe_compute_ms": 13.881624999999786,
+      "output_l2": 16.46236801147461,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 6,
+      "attention": "kda",
+      "chosen_experts": [
+        472,
+        102,
+        591,
+        554,
+        118,
+        664,
+        160,
+        368,
+        531,
+        169,
+        390,
+        520,
+        167,
+        507,
+        688,
+        781
+      ],
+      "nonexpert_load_ms": 166.14008400000023,
+      "expert_load_ms": 37.374332999999815,
+      "attention_ms": 42.74483400000051,
+      "router_ms": 0.9923750000000453,
+      "moe_compute_ms": 12.555791000000482,
+      "output_l2": 30.857175827026367,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 7,
+      "attention": "mla",
+      "chosen_experts": [
+        22,
+        667,
+        796,
+        184,
+        351,
+        199,
+        456,
+        320,
+        235,
+        660,
+        548,
+        808,
+        386,
+        253,
+        867,
+        404
+      ],
+      "nonexpert_load_ms": 125.57054100000009,
+      "expert_load_ms": 36.363208000000036,
+      "attention_ms": 22.709917000000246,
+      "router_ms": 1.8099579999999449,
+      "moe_compute_ms": 16.330082999999718,
+      "output_l2": 39.04248809814453,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 8,
+      "attention": "kda",
+      "chosen_experts": [
+        77,
+        693,
+        299,
+        197,
+        882,
+        679,
+        713,
+        682,
+        180,
+        141,
+        117,
+        870,
+        306,
+        573,
+        14,
+        52
+      ],
+      "nonexpert_load_ms": 162.79195800000056,
+      "expert_load_ms": 37.002790999999924,
+      "attention_ms": 42.64416699999973,
+      "router_ms": 1.5390420000001015,
+      "moe_compute_ms": 16.549333000000388,
+      "output_l2": 53.72425079345703,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 9,
+      "attention": "kda",
+      "chosen_experts": [
+        155,
+        765,
+        322,
+        162,
+        618,
+        553,
+        458,
+        254,
+        91,
+        557,
+        599,
+        230,
+        25,
+        795,
+        237,
+        283
+      ],
+      "nonexpert_load_ms": 178.33729200000016,
+      "expert_load_ms": 41.084665999999714,
+      "attention_ms": 44.829250000000265,
+      "router_ms": 0.9482920000003503,
+      "moe_compute_ms": 13.141584000000428,
+      "output_l2": 69.4888916015625,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 10,
+      "attention": "kda",
+      "chosen_experts": [
+        713,
+        85,
+        885,
+        544,
+        409,
+        416,
+        869,
+        281,
+        159,
+        415,
+        59,
+        440,
+        596,
+        201,
+        500,
+        551
+      ],
+      "nonexpert_load_ms": 171.35812500000026,
+      "expert_load_ms": 41.164500000000714,
+      "attention_ms": 43.128582999999665,
+      "router_ms": 1.417958000000219,
+      "moe_compute_ms": 16.942457999999938,
+      "output_l2": 114.90064239501953,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 11,
+      "attention": "mla",
+      "chosen_experts": [
+        194,
+        251,
+        316,
+        14,
+        204,
+        301,
+        387,
+        589,
+        848,
+        18,
+        771,
+        877,
+        800,
+        374,
+        503,
+        452
+      ],
+      "nonexpert_load_ms": 126.59020900000061,
+      "expert_load_ms": 47.038125000000264,
+      "attention_ms": 22.12499999999995,
+      "router_ms": 1.0625419999996666,
+      "moe_compute_ms": 17.521999999999593,
+      "output_l2": 135.06011962890625,
+      "output_finite": true,
+      "block_residual_count": 1
+    },
+    {
+      "layer": 12,
+      "attention": "kda",
+      "chosen_experts": [
+        334,
+        594,
+        672,
+        717,
+        229,
+        349,
+        805,
+        796,
+        688,
+        718,
+        665,
+        608,
+        114,
+        140,
+        36,
+        160
+      ],
+      "nonexpert_load_ms": 172.98816600000055,
+      "expert_load_ms": 42.76724999999981,
+      "attention_ms": 41.70937499999994,
+      "router_ms": 1.4322499999996907,
+      "moe_compute_ms": 15.766709000000212,
+      "output_l2": 6.863644123077393,
+      "output_finite": true,
+      "block_residual_count": 2
+    }
+  ],
+  "first_output_finite": true,
+  "second_output_finite": true,
+  "second_history_effect_l2": 3.8372907638549805,
+  "first_to_second_change_l2": 8.861485481262207,
+  "state_shapes_after_second_token": [
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "mla",
+      "keys": [
+        96,
+        2,
+        192
+      ],
+      "values": [
+        96,
+        2,
+        128
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "mla",
+      "keys": [
+        96,
+        2,
+        192
+      ],
+      "values": [
+        96,
+        2,
+        128
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    },
+    {
+      "kind": "mla",
+      "keys": [
+        96,
+        2,
+        192
+      ],
+      "values": [
+        96,
+        2,
+        128
+      ]
+    },
+    {
+      "kind": "kda",
+      "recurrent": [
+        96,
+        128,
+        128
+      ],
+      "conv_history": [
+        3,
+        12288
+      ]
+    }
+  ],
+  "wall_time_ms_including_stateless_oracle": 10430.358666,
+  "metal_memory_mib": {
+    "active": 132.46875762939453,
+    "peak": 5151.599187850952
+  }
+}

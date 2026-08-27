@@ -10,6 +10,9 @@ from ._external_expert_reader import pread_expert, reset_stats, stats
 try:
     from ._external_expert_reader import (
         GroupedExpertBatch,
+        IndexedExpertBank,
+        UnionGroupedExpertBatch,
+        VirtualExpertBank,
         mmap_expert_record,
         mmap_shard_u8,
         u8_data_address,
@@ -20,9 +23,15 @@ except ImportError:
     mmap_expert_record = None
     u8_data_address = None
     GroupedExpertBatch = None
+    IndexedExpertBank = None
+    UnionGroupedExpertBatch = None
+    VirtualExpertBank = None
 
 __all__ = [
     "GroupedExpertBatch",
+    "IndexedExpertBank",
+    "UnionGroupedExpertBatch",
+    "VirtualExpertBank",
     "mmap_shard_u8",
     "mmap_expert_record",
     "pread_expert",

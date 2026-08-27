@@ -1,0 +1,182 @@
+{
+  "status": "complete",
+  "note": "Measure the CURRENT steady-state K3 token's per-operation time breakdown.\n\nWHY THIS SCRIPT EXISTS (superseding profile_token_path.py's \"profile\" mode):\nprofile_token_path.py's `--mode profile` always calls\n`benchmark_token_window.run_window(..., quantize_mode=\"off\", ...)` with NO\nresident-weight patching installed, so it measures the OLD cold-read path\nwhere every non-expert weight is re-read from disk on every layer of every\ntoken (the 72-80s / 15.3s regime). It also has its own module-local\n`load_bf16` override that forces a fresh disk read for the LM head\nspecifically, so even if residency were installed elsewhere, the exit path\nwould still bypass it. Neither reflects the current path:\n  1. Non-expert weights are quantized to affine 8-bit group-64 and kept\n     resident (resident_weights.py) -- read from disk once, then served from\n     a GPU-resident dict for the rest of the process.\n  2. Matmuls against those resident weights call mx.quantized_matmul directly\n     (quantized_linear.py) -- no dequantize round-trip.\nThis script installs the real residency patches (resident_weights.py) and\ninstruments the REAL call path (benchmark_multilayer.run_layer /\nbenchmark_token_window.run_layer0 / generate_token.apply_exit_path), so\nevery timer reflects what actually executes today.\n\nMETHOD:\n  Token 1 (any seed token, e.g. BOS): run uninstrumented. This is the COLD\n  pass -- every resident weight is read from disk and quantized for the\n  first time (~100s). Its own timing is reported separately and EXCLUDED\n  from the steady-state breakdown, per the task's requirement.\n\n  Token S (\"steady state token\") = the top-1 token predicted by token 1 --\n  i.e. the token a real greedy-decode would actually produce next, so the\n  router's expert selection reflects genuine autoregressive continuation\n  rather than an artificially repeated input. Run three times:\n    Pass A: UNINSTRUMENTED (resident_weights.run_full_pass), first touch\n            of token S's specific weights/experts this process.\n    Pass B: INSTRUMENTED (this file's instrumented_run_layer /\n            instrumented_run_layer0 / instrumented_exit_path) -- the\n            reported categorized breakdown. Same token S, so its resident\n            weights are cache-hits and most of its routed experts are\n            already OS-page-cache-warm from Pass A.\n    Pass C: UNINSTRUMENTED again, same token S. By now everything Pass B\n            touched is warm on equal footing with Pass B (both ran after\n            Pass A). Comparing B vs C isolates the cost of this script's\n            extra mx.eval() boundaries (instrumentation perturbation)\n            without conflating it with cache-warmth differences. Comparing\n            A vs C (both uninstrumented, same timer) bounds the cold-vs-warm\n            swing on the SSD read timer specifically.\n\n  A dedicated micro-probe (cold_vs_warm_expert_probe) additionally times a\n  genuinely-never-touched expert's first read against an immediate re-read\n  of the identical bytes, at a handful of layers spread across the depth --\n  this isolates disk-vs-page-cache latency directly, independent of any\n  cross-token routing overlap noise in A/B/C.\n\nEvery instrumented timer wraps the exact same function calls already used\nby the unmodified benchmark_multilayer.run_layer / benchmark_token_window.\nrun_layer0 / generate_token.apply_exit_path (choose_experts,\nsort_and_truncate_route, load_packed_expert, routed_experts,\nquantized_linear.linear, kda_step, mla_step, apply_attention_residual,\nrms_norm) in the identical order -- this file only adds perf_counter/mx.eval\nboundaries to split existing combined timers into finer categories. No\nmodel numerics change.\n",
+  "max_resident_gib_ceiling": 70.0,
+  "token1_cold": {
+    "token_id": 163584,
+    "wall_time_ms": 146494.4376250005,
+    "active_memory_gib_after": 55.540202140808105,
+    "peak_memory_gib_after": 58.752482414245605,
+    "resident_cache_stats": {
+      "quantized_tensors": 1160,
+      "plain_tensors": 1205,
+      "hits": 0,
+      "misses": 1300,
+      "quantize_ms_total": 4146.252354979879,
+      "bytes_resident": 59632702464
+    },
+    "resident_bytes_gib": 55.53728199005127,
+    "predicted_next_token_id": 220,
+    "predicted_next_token_text": " ",
+    "top5_token_ids": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ]
+  },
+  "numerical_consistency": {
+    "top5_A": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_B": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "top5_C": [
+      16,
+      15,
+      17,
+      18,
+      19
+    ],
+    "A_B_C_top5_all_match": true,
+    "final_hidden_l2_A": 95.74699401855469,
+    "final_hidden_l2_B": 95.74699401855469,
+    "final_hidden_l2_C": 95.74699401855469
+  },
+  "steady_state_token": {
+    "token_id": 220,
+    "wall_time_ms": 6266.454832999443,
+    "categories_ms": {
+      "a_routed_expert_read_ssd_ms": 3149.98107998872,
+      "b_expert_compute_ms": 1035.5434649991366,
+      "c_shared_expert_compute_ms": 266.534626007342,
+      "d_attention_kda_compute_ms": 671.4990830041643,
+      "e_attention_mla_compute_ms": 142.04241599873058,
+      "f_router_scoring_topk_ms": 95.77187500326545,
+      "g_lm_head_projection_ms": 22.466667000117013,
+      "h_layer0_dense_ffn_compute_ms": 12.887041999420035,
+      "i_residual_norm_other_ms": 182.68595499466755,
+      "j_weight_cache_lookup_ms": 4.728917996544624,
+      "k_embedding_read_ms": 0.3088749999733409,
+      "z_unattributed_ms": 682.0048310073616
+    },
+    "categories_pct": {
+      "a_routed_expert_read_ssd_pct": 50.2673547314308,
+      "b_expert_compute_pct": 16.525188365611708,
+      "c_shared_expert_compute_pct": 4.253355894368827,
+      "d_attention_kda_compute_pct": 10.715773126904526,
+      "e_attention_mla_compute_pct": 2.266710920036136,
+      "f_router_scoring_topk_pct": 1.528326263502711,
+      "g_lm_head_projection_pct": 0.3585227628515967,
+      "h_layer0_dense_ffn_compute_pct": 0.20565123890395365,
+      "i_residual_norm_other_pct": 2.9152999560873685,
+      "j_weight_cache_lookup_pct": 0.07546400832001407,
+      "k_embedding_read_pct": 0.00492902299952424,
+      "z_unattributed_pct": 10.883423708982827
+    },
+    "accounted_ms": 5584.4500019920815,
+    "expert_compute_breakdown_ms": {
+      "down_project_total_ms": 172.41254700820718,
+      "mxfp4_expert_kernel_total_ms": 780.5293760047789,
+      "norm_and_up_project_total_ms": 82.60154198615055
+    },
+    "attention_layer_counts": {
+      "kda": 69,
+      "mla": 24
+    },
+    "num_moe_layers": 92,
+    "per_layer_averages_ms": {
+      "expert_read_ssd_per_moe_layer": 34.23892478248609,
+      "expert_compute_per_moe_layer": 11.255907228251486,
+      "expert_compute_mxfp4_kernel_only_per_moe_layer": 8.484014956573684,
+      "total_gpu_compute_per_moe_layer_all_categories": 25.890495521806493
+    },
+    "prefetch_feasibility_ratio": {
+      "definition": "per-layer expert-read-from-SSD ms divided by per-layer total GPU compute ms (attention + router + expert compute + shared expert compute + norm/residual/combine for that layer). If this ratio is <= 1.0, layer N's compute alone is long enough to fully hide layer N+1's expert prefetch; if > 1.0, prefetch can hide at most 1/ratio of the read behind one layer's compute and I/O would still bottleneck.",
+      "ratio_vs_total_layer_compute": 1.3224515055591755,
+      "ratio_vs_expert_compute_only": 3.041862738220598,
+      "ratio_vs_mxfp4_kernel_only": 4.035698305312001
+    }
+  },
+  "instrumentation_perturbation": {
+    "pass_B_instrumented_wall_ms": 6266.454832999443,
+    "pass_C_uninstrumented_wall_ms": 5494.116792000568,
+    "pass_A_uninstrumented_first_touch_wall_ms": 16930.431917000533,
+    "B_minus_C_ms": 772.3380409988749,
+    "B_minus_C_pct_of_C": 14.057546831246812
+  },
+  "expert_read_cold_vs_warm_from_A_C": {
+    "note": "Pass A is token S's FIRST touch of its routed experts in this process (may already be partially warm if token 1's routing overlapped token S's at some layers -- see mean_expert_overlap_fraction_token_S_vs_token1 below). Pass C is the same token's THIRD touch (after A and B both read it), guaranteed page-cache warm. The A-vs-C delta is a lower bound on cold-disk cost, not a clean upper bound, because of that possible overlap -- see the dedicated cold_vs_warm_expert_probe for an overlap-free measurement.",
+    "total_expert_read_ms_pass_A_first_touch": 4563.4465829934925,
+    "total_expert_read_ms_pass_C_third_touch_warm": 2782.6388330013287,
+    "delta_ms": 1780.8077499921637,
+    "delta_pct_of_A": 39.023306564574796,
+    "mean_expert_overlap_fraction_token_S_vs_token1": 0.47622282608695654
+  },
+  "expert_read_cold_vs_warm_probe": {
+    "note": "Each row: FIRST read this whole process has ever done of that specific (layer, expert) -- genuinely cold w.r.t. this process's OS page-cache footprint -- versus an IMMEDIATE re-read of the identical bytes (guaranteed page-cache warm). Experts were chosen to exclude anything token 1 or token S's real router selected at that layer, so this is not reachable by routing overlap in the A/B/C passes above.",
+    "probe_layers": [
+      1,
+      19,
+      37,
+      55,
+      73,
+      92
+    ],
+    "details": [
+      {
+        "layer": 1,
+        "expert": 0,
+        "cold_first_read_ms": 3.7204580003162846,
+        "warm_reread_ms": 0.9042090005095815
+      },
+      {
+        "layer": 19,
+        "expert": 0,
+        "cold_first_read_ms": 2.543958000387647,
+        "warm_reread_ms": 0.8982500003185123
+      },
+      {
+        "layer": 37,
+        "expert": 0,
+        "cold_first_read_ms": 2.2853340014989953,
+        "warm_reread_ms": 0.9099160015466623
+      },
+      {
+        "layer": 55,
+        "expert": 0,
+        "cold_first_read_ms": 2.4707079992367653,
+        "warm_reread_ms": 0.940166999498615
+      },
+      {
+        "layer": 73,
+        "expert": 0,
+        "cold_first_read_ms": 1.5010419992904644,
+        "warm_reread_ms": 0.9957500005839393
+      },
+      {
+        "layer": 92,
+        "expert": 0,
+        "cold_first_read_ms": 2.4167909996322123,
+        "warm_reread_ms": 0.950041001487989
+      }
+    ],
+    "median_cold_first_read_ms": 2.443749499434489,
+    "median_warm_reread_ms": 0.9250415005226387,
+    "cold_over_warm_ratio": 2.641772826466484
+  },
+  "metal_memory_mib_final": {
+    "active": 56874.8857421875,
+    "peak": 60162.5419921875
+  }
+}

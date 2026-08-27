@@ -74,7 +74,7 @@ from huggingface_hub import HfApi, hf_hub_url
 
 REPO_ID = "moonshotai/Kimi-K3"
 REVISION = "main"
-DEFAULT_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+DEFAULT_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 DEFAULT_CHUNK_BYTES = 64 * 1024 * 1024
 READ_BYTES = 1024 * 1024  # granularity of iter_content reads within a chunk
 REPORT_INTERVAL_S = 30.0

@@ -1,0 +1,249 @@
+{
+  "configuration": {
+    "layers": [
+      1
+    ],
+    "iterations": 5,
+    "warmup": 2,
+    "output": "benchmark_results/router_atomic_smoke.json"
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "gate_shape": [
+        896,
+        7168
+      ],
+      "gate_fp16_bytes": 12845056,
+      "gate_fp32_bytes": 25690112,
+      "cached_gate32_exact": true,
+      "gpu_argpartition_same_selected_set": true,
+      "gpu_argpartition_same_order": false,
+      "cast_each_time": {
+        "graph_construction_ms": {
+          "median_ms": 0.005125,
+          "mean_ms": 0.0049582,
+          "min_ms": 0.002875,
+          "max_ms": 0.007792,
+          "samples_ms": [
+            0.007792,
+            0.002875,
+            0.005708,
+            0.003291,
+            0.005125
+          ]
+        },
+        "gate_matmul_sigmoid_eval_ms": {
+          "median_ms": 0.811792,
+          "mean_ms": 0.7296252,
+          "min_ms": 0.488834,
+          "max_ms": 0.923291,
+          "samples_ms": [
+            0.923291,
+            0.811792,
+            0.871584,
+            0.552625,
+            0.488834
+          ]
+        },
+        "scores_readback_ms": {
+          "median_ms": 0.001958,
+          "mean_ms": 0.0021832,
+          "min_ms": 0.000708,
+          "max_ms": 0.004333,
+          "samples_ms": [
+            0.001167,
+            0.001958,
+            0.00275,
+            0.004333,
+            0.000708
+          ]
+        },
+        "correction_add_ms": {
+          "median_ms": 0.003375,
+          "mean_ms": 0.0029918,
+          "min_ms": 0.001417,
+          "max_ms": 0.004667,
+          "samples_ms": [
+            0.00375,
+            0.00175,
+            0.003375,
+            0.004667,
+            0.001417
+          ]
+        },
+        "numpy_argpartition_ms": {
+          "median_ms": 0.006459,
+          "mean_ms": 0.015167,
+          "min_ms": 0.004792,
+          "max_ms": 0.044042,
+          "samples_ms": [
+            0.00575,
+            0.006459,
+            0.014792,
+            0.044042,
+            0.004792
+          ]
+        },
+        "gather_normalize_ms": {
+          "median_ms": 0.002292,
+          "mean_ms": 0.0036168,
+          "min_ms": 0.001584,
+          "max_ms": 0.007,
+          "samples_ms": [
+            0.002041,
+            0.002292,
+            0.005167,
+            0.007,
+            0.001584
+          ]
+        },
+        "report_sort_ms": {
+          "median_ms": 0.003542,
+          "mean_ms": 0.0040834,
+          "min_ms": 0.002375,
+          "max_ms": 0.007333,
+          "samples_ms": [
+            0.003042,
+            0.003542,
+            0.007333,
+            0.004125,
+            0.002375
+          ]
+        },
+        "total_ms": {
+          "median_ms": 0.830668,
+          "mean_ms": 0.7626256,
+          "min_ms": 0.504835,
+          "max_ms": 0.9468329999999999,
+          "samples_ms": [
+            0.9468329999999999,
+            0.830668,
+            0.910709,
+            0.620083,
+            0.504835
+          ]
+        }
+      },
+      "cached_gate32": {
+        "graph_construction_ms": {
+          "median_ms": 0.001833,
+          "mean_ms": 0.0026334,
+          "min_ms": 0.00175,
+          "max_ms": 0.005625,
+          "samples_ms": [
+            0.001792,
+            0.002167,
+            0.005625,
+            0.00175,
+            0.001833
+          ]
+        },
+        "gate_matmul_sigmoid_eval_ms": {
+          "median_ms": 0.813541,
+          "mean_ms": 0.727375,
+          "min_ms": 0.3765,
+          "max_ms": 1.212167,
+          "samples_ms": [
+            0.813541,
+            1.212167,
+            0.848709,
+            0.385958,
+            0.3765
+          ]
+        },
+        "scores_readback_ms": {
+          "median_ms": 0.003875,
+          "mean_ms": 0.0037668,
+          "min_ms": 0.000917,
+          "max_ms": 0.007667,
+          "samples_ms": [
+            0.003875,
+            0.005,
+            0.007667,
+            0.001375,
+            0.000917
+          ]
+        },
+        "correction_add_ms": {
+          "median_ms": 0.003667,
+          "mean_ms": 0.0037416,
+          "min_ms": 0.000958,
+          "max_ms": 0.006875,
+          "samples_ms": [
+            0.003667,
+            0.005833,
+            0.006875,
+            0.001375,
+            0.000958
+          ]
+        },
+        "numpy_argpartition_ms": {
+          "median_ms": 0.016333,
+          "mean_ms": 0.019183600000000002,
+          "min_ms": 0.004625,
+          "max_ms": 0.037709,
+          "samples_ms": [
+            0.016333,
+            0.024459,
+            0.037709,
+            0.012792,
+            0.004625
+          ]
+        },
+        "gather_normalize_ms": {
+          "median_ms": 0.003125,
+          "mean_ms": 0.00355,
+          "min_ms": 0.001458,
+          "max_ms": 0.006959,
+          "samples_ms": [
+            0.004375,
+            0.006959,
+            0.003125,
+            0.001833,
+            0.001458
+          ]
+        },
+        "report_sort_ms": {
+          "median_ms": 0.0045,
+          "mean_ms": 0.004891599999999999,
+          "min_ms": 0.002125,
+          "max_ms": 0.009541,
+          "samples_ms": [
+            0.005375,
+            0.009541,
+            0.0045,
+            0.002917,
+            0.002125
+          ]
+        },
+        "total_ms": {
+          "median_ms": 0.848958,
+          "mean_ms": 0.765142,
+          "min_ms": 0.388416,
+          "max_ms": 1.266126,
+          "samples_ms": [
+            0.848958,
+            1.266126,
+            0.9142100000000001,
+            0.40800000000000003,
+            0.388416
+          ]
+        }
+      },
+      "gpu_argpartition_total": {
+        "median_ms": 0.75975,
+        "mean_ms": 0.6714418,
+        "min_ms": 0.462833,
+        "max_ms": 0.905917,
+        "samples_ms": [
+          0.762959,
+          0.905917,
+          0.75975,
+          0.462833,
+          0.46575
+        ]
+      }
+    }
+  ]
+}

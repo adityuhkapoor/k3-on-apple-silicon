@@ -19,7 +19,7 @@ def main() -> None:
         "shard",
         nargs="?",
         type=Path,
-        default=(Path.home() / "Library" / "Caches" / "kimi-k3-probe" / "model-00002-of-000096.safetensors"),
+        default=Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe" / "model-00002-of-000096.safetensors",
     )
     args = parser.parse_args()
     shard = SafeTensorShard(args.shard)

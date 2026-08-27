@@ -1,0 +1,38 @@
+{
+  "mode": "baseline_sequential",
+  "output_tokens_requested": 8,
+  "token_ids": [
+    220,
+    41325,
+    378,
+    375,
+    4068,
+    59,
+    136129,
+    39793
+  ],
+  "wall_time_s": 27.28171524999925,
+  "tok_per_s": 0.2932366944926683,
+  "logits_sha256": [
+    "10cdde81e2e784f762d6bb67754be9f37c448f7d81b3e70985e632b45e38bd9f",
+    "3a4d9580aedf220e18f0d0610d75e81d0d461f6c3010b4182dc10ffdd22aa489",
+    "510f5ef3eb618a5fd036596c44ca74b361b6cf341fb2c857c0748ff0ec2f9096",
+    "b289c43d6e45efc7ff905b87d46aed201f76938ae72d3d92f27affb2f2e4c51f",
+    "2984cb3eced122a59b164a14870c0d4ffb566c2246f4de37b853692fa1d174d8",
+    "bb8949070665a8ba493e0c2768af76a9bf5186f3e1e53ef64f83d59b2a98037f",
+    "16cd27db11e3d23c21ddb788e5b940dbd2609938eeef7a322335c4929c0735b7",
+    "20af38c1e59c533ccbf1153a5faab40948e60a4c18749fcd286b1aedda48633a"
+  ],
+  "hidden_sha256": [
+    "12a6fd48f989c8b9e40c22bf271a3ede906db3c0143fc43e629d882928ca10d7",
+    "0fa32a56c6c8d5c093429cf2b60ada04b50139fc1b34bd38931d131742f8da63",
+    "e9c8582844d0d781e1b54827d25d442da82808f2481a7a3248fffa6274e96938",
+    "7c5c129cd7f3cd06047c6af6ea0f3ff210e2c3944fe4a657646b5e8526a1537f",
+    "114bdcbaa75bf6bee7e0528ab8d07c7a014fd7ffe848697425a8ed731b4664cf",
+    "b74bc7a9eb1a7a820b8a26482a50fbfe0ae7339792a510e95794cb27c4e9d970",
+    "220bbb6ade37d11b246daf1faed2d7eb77e2c645c45f771039c3f2c311993b1b",
+    "93ca2d53223db8e37ba1321552b2fe478fb6392ae824ad1bb95e39983c8e3b89"
+  ],
+  "checkpoint": "${HOME}/Library/Caches/kimi-k3-probe",
+  "draft": "${HOME}/Library/Caches/k3-draft-models/kimi-k3-dspark-radix"
+}

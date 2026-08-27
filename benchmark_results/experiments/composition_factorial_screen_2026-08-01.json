@@ -1,0 +1,52 @@
+{
+  "schema": "k3.composition_factorial_screen.v1",
+  "status": "screen_complete_not_promotion",
+  "scope": "one resident warm process, two consecutive tokens per arm, two interleaved rounds",
+  "socket": "/tmp/k3_composition_20260801_d.sock",
+  "orders": [
+    ["baseline", "A_direct_grouped", "B_direct_grouped_persistent", "AB_direct_grouped_double_persistent"],
+    ["AB_direct_grouped_double_persistent", "B_direct_grouped_persistent", "A_direct_grouped", "baseline"]
+  ],
+  "protected_comparisons": {
+    "token_ids": true,
+    "logits_sha256": true,
+    "final_hidden_sha256": true,
+    "ordered_routes": true,
+    "top5": true,
+    "hidden_norms": true,
+    "kda_state_roots": "not_returned_by_screen_endpoint",
+    "mla_state_roots": "not_returned_by_screen_endpoint",
+    "fallback_used": false
+  },
+  "swap": {
+    "before_used_gib": 8.92819,
+    "after_used_gib": 8.90419,
+    "growth_gib": -0.024,
+    "clean_growth_gate": true
+  },
+  "arms": {
+    "baseline": {"samples_ms": [11705.06849999947, 9966.922876003082], "median_ms": 10835.995688001276, "exact": true},
+    "A_direct_grouped": {"samples_ms": [8456.352791996324, 8822.617958001501], "median_ms": 8639.485374998912, "exact": true},
+    "B_direct_grouped_persistent": {"samples_ms": [8356.583000000683, 8892.143917000794], "median_ms": 8624.363458500738, "exact": true},
+    "AB_direct_grouped_double_persistent": {"samples_ms": [8510.967832997267, 8456.673124994268], "median_ms": 8483.820478995767, "exact": true}
+  },
+  "speedups": {
+    "A_over_baseline": 1.254236891372698,
+    "B_over_baseline": 1.256428622311356,
+    "AB_over_baseline": 1.277454818268238,
+    "AB_over_A_incremental": 1.018349960817374,
+    "AB_over_B_incremental": 1.016572194729021
+  },
+  "classification": {
+    "A": "standalone_promotable_already_validated_elsewhere",
+    "B": "composable_only",
+    "AB": "composable_only",
+    "promotion_decision": "defer_full_64_token_three_session_gate",
+    "reason": "screen is two tokens and endpoint did not emit KDA/MLA roots; no production change"
+  },
+  "source_code_gate": {
+    "handler_flags_forwarded": true,
+    "persistent_workers_configured_on_both_buffers": true,
+    "model_free_tests": "passed"
+  }
+}

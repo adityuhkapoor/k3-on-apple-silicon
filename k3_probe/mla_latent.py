@@ -257,7 +257,7 @@ def main() -> None:
     parser.add_argument("--tokens", type=int, default=16)
     parser.add_argument("--seed", type=int, default=20260727)
     parser.add_argument(
-        "--cache", type=Path, default=(Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+        "--cache", type=Path, default=Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
     )
     parser.add_argument(
         "--json",

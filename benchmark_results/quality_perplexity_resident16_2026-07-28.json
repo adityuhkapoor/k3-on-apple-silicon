@@ -27,7 +27,7 @@
     "total_layers": 93,
     "full_depth": true,
     "vocab_size": 163840,
-    "cache_dir": "$HOME/Library/Caches/kimi-k3-probe",
+    "cache_dir": "$K3_CACHE_DIR",
     "max_resident_gib": 62.0,
     "active_memory_abort_gib": 64.0
   },

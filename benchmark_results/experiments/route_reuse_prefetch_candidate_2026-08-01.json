@@ -1,0 +1,32 @@
+{
+  "candidate": "route_reuse_page_prefetch",
+  "status": "rejected_hardware_slower",
+  "lossless_contract": {
+    "router_authoritative": true,
+    "arrays_returned_to_numerical_path": false,
+    "arithmetic_changed": false,
+    "reduction_order_changed": false,
+    "fallback_allowed": false
+  },
+  "measured_input": {
+    "artifact": "benchmark_results/experiments/route_reuse_analysis_2026-08-01.json",
+    "transitions": 15,
+    "layers_per_transition": 92,
+    "mean_previous_route_recall": 0.4426177536,
+    "median_previous_route_recall": 0.4375
+  },
+  "model_free_validation": {
+    "tests": "k3_probe/tests/test_expert_prefetch.py::test_route_reuse_prefetch_is_bounded_and_timing_only",
+    "passed": true
+  },
+  "hardware": {
+    "status": "complete",
+    "artifact": "benchmark_results/experiments/route_reuse_screen8_postreboot_v5.json",
+    "exact": true,
+    "A_median_ms": 31638.94775050005,
+    "B_median_ms": 54428.233063000225,
+    "speedup": 0.5812966170310587,
+    "decision": "reject_slower",
+    "protected_scope_caveat": "preliminary sequence screen did not expose KDA/MLA roots; no promotion claim"
+  }
+}

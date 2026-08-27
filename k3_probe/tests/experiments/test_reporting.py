@@ -9,6 +9,7 @@ def valid():
         "fallback_used": False, "timing": {"median_ms": 8, "p90_ms": 9, "memory_bytes": 1024},
         "reference_timing": {"median_ms": 10, "p90_ms": 10},
         "second_clean_session": True,
+        "clean_sessions": {"count": 2, "independent": True, "attested": True},
     }
 
 
@@ -16,6 +17,7 @@ def test_promotion_rules_and_table():
     result = valid()
     assert promotion_decision(result) == "Promote"
     result["second_clean_session"] = False
+    result["clean_sessions"] = {"count": 1, "independent": True, "attested": True}
     assert promotion_decision(result) == "Validate"
     result["fallback_used"] = True
     assert promotion_decision(result) == "Reject"
@@ -34,3 +36,12 @@ def test_table_marks_unavailable_memory_explicitly():
     result["timing"]["memory_bytes"] = None
     result["decision"] = "Validate"
     assert "| — | Validate |" in markdown_table([result])
+
+
+def test_nonfinite_timing_cannot_promote():
+    result = valid()
+    result["timing"]["median_ms"] = float("nan")
+    assert promotion_decision(result) == "Reject"
+    result = valid()
+    result["reference_timing"]["p90_ms"] = float("inf")
+    assert promotion_decision(result) == "Reject"

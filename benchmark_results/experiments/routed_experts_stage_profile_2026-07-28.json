@@ -1,0 +1,243 @@
+{
+  "layers": [
+    33,
+    44,
+    47,
+    61
+  ],
+  "profiles": [
+    {
+      "activation_ms": 0.4105829939362593,
+      "barrier_total_ms": 4.478833994653542,
+      "combine_ms": 0.20116700034122914,
+      "down_ms": 1.3069170017843135,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 2.354750002268702,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 33,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.2054169963230379,
+      "sequence_index": 0
+    },
+    {
+      "activation_ms": 0.43641700176522136,
+      "barrier_total_ms": 4.585666007187683,
+      "combine_ms": 0.21949999791104347,
+      "down_ms": 1.2254160028533079,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 2.4600000033387914,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 44,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.244333001319319,
+      "sequence_index": 0
+    },
+    {
+      "activation_ms": 0.410917004046496,
+      "barrier_total_ms": 4.412876005517319,
+      "combine_ms": 0.21408400061773136,
+      "down_ms": 0.9852079965639859,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 2.5251670012949035,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 47,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.2775000029942021,
+      "sequence_index": 0
+    },
+    {
+      "activation_ms": 0.45204099296825007,
+      "barrier_total_ms": 4.427083993505221,
+      "combine_ms": 0.2323340013390407,
+      "down_ms": 1.0667090027709492,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 2.4791249961708672,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 61,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.1968750002561137,
+      "sequence_index": 0
+    },
+    {
+      "activation_ms": 0.7363330005318858,
+      "barrier_total_ms": 5.938166010309942,
+      "combine_ms": 0.20854199829045683,
+      "down_ms": 1.3720000060857274,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 3.395791005459614,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 33,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.225499999942258,
+      "sequence_index": 1
+    },
+    {
+      "activation_ms": 1.0131250019185245,
+      "barrier_total_ms": 16.89825000357814,
+      "combine_ms": 0.23445900296792388,
+      "down_ms": 2.3235830012708902,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 13.09324999601813,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 44,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.23383300140267238,
+      "sequence_index": 1
+    },
+    {
+      "activation_ms": 0.9903329992084764,
+      "barrier_total_ms": 10.80983300198568,
+      "combine_ms": 0.8041660039452836,
+      "down_ms": 2.0548339962260798,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 6.123334002040792,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 47,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.8371660005650483,
+      "sequence_index": 1
+    },
+    {
+      "activation_ms": 1.1333329966873862,
+      "barrier_total_ms": 20.681749992945697,
+      "combine_ms": 0.19841700122924522,
+      "down_ms": 1.9909999973606318,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 16.55991699954029,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 61,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.7990829981281422,
+      "sequence_index": 1
+    },
+    {
+      "activation_ms": 0.8786249964032322,
+      "barrier_total_ms": 10.970416995405685,
+      "combine_ms": 0.243417001911439,
+      "down_ms": 1.929125006427057,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 7.170790995587595,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 33,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.748458995076362,
+      "sequence_index": 2
+    },
+    {
+      "activation_ms": 0.996292001218535,
+      "barrier_total_ms": 12.044208007864654,
+      "combine_ms": 0.2487920064595528,
+      "down_ms": 2.1783330012112856,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 8.314874998177402,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 44,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.30591600079787895,
+      "sequence_index": 2
+    },
+    {
+      "activation_ms": 0.7794579942128621,
+      "barrier_total_ms": 11.318791992380284,
+      "combine_ms": 0.3107090014964342,
+      "down_ms": 1.433416997315362,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 7.771707998472266,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 47,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 1.0235000008833595,
+      "sequence_index": 2
+    },
+    {
+      "activation_ms": 0.8460410026600584,
+      "barrier_total_ms": 18.74816600320628,
+      "combine_ms": 0.26895900373347104,
+      "down_ms": 1.552875000925269,
+      "down_quantized_matmul_ops": 16,
+      "expert_count": 16,
+      "gate_up_ms": 15.773040999192744,
+      "gate_up_quantized_matmul_ops": 32,
+      "layer": 61,
+      "quantized_matmul_ops": 48,
+      "route_weight_ms": 0.3072499966947362,
+      "sequence_index": 2
+    }
+  ],
+  "schema_version": 1,
+  "source_capture_run": "benchmark_results/experiments/routed_expert_capture_run_2026-07-28.json",
+  "summary": {
+    "barrier_total": {
+      "max_ms": 20.681749992945697,
+      "median_ms": 10.890124998695683,
+      "min_ms": 4.412876005517319,
+      "p10_ms": 4.432258993620053,
+      "p90_ms": 18.563174403243465
+    },
+    "case_count": 12,
+    "dispatch_count": {
+      "actual_metal_dispatches": null,
+      "available": false,
+      "reason": "MLX does not expose a dispatch counter; the installed Command Line Tools do not include xctrace for decoding a Metal capture."
+    },
+    "logical_operations_per_case": {
+      "down_quantized_matmul": 16,
+      "gate_up_quantized_matmul": 32,
+      "quantized_matmul": 48
+    },
+    "measurement_note": "Each stage is terminated with mx.eval. These medians isolate lazy work but are not additive with the unsynchronized production latency.",
+    "stages": {
+      "activation_ms": {
+        "max_ms": 1.1333329966873862,
+        "median_ms": 0.8127494984364603,
+        "min_ms": 0.4105829939362593,
+        "p10_ms": 0.41346700381836854,
+        "p90_ms": 1.0114417018485256,
+        "share_of_median_stage_sum_pct": 8.575059495549885
+      },
+      "combine_ms": {
+        "max_ms": 0.8041660039452836,
+        "median_ms": 0.2333965021534823,
+        "min_ms": 0.19841700122924522,
+        "p10_ms": 0.2019045001361519,
+        "p90_ms": 0.3065340017201379,
+        "share_of_median_stage_sum_pct": 2.4624916974658873
+      },
+      "down_ms": {
+        "max_ms": 2.3235830012708902,
+        "median_ms": 1.4931459991203155,
+        "min_ms": 0.9852079965639859,
+        "p10_ms": 1.082579702779185,
+        "p90_ms": 2.165983100712765,
+        "share_of_median_stage_sum_pct": 15.753704927078424
+      },
+      "gate_up_ms": {
+        "max_ms": 16.55991699954029,
+        "median_ms": 6.6470624988141935,
+        "min_ms": 2.354750002268702,
+        "p10_ms": 2.461912502621999,
+        "p90_ms": 15.505061898875285,
+        "share_of_median_stage_sum_pct": 70.13102623578709
+      },
+      "route_weight_ms": {
+        "max_ms": 1.0235000008833595,
+        "median_ms": 0.2917080018960405,
+        "min_ms": 0.1968750002561137,
+        "p10_ms": 0.2074252966849599,
+        "p90_ms": 0.8333577003213577,
+        "share_of_median_stage_sum_pct": 3.0777176441187106
+      }
+    }
+  }
+}

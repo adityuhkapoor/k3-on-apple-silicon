@@ -1,0 +1,39 @@
+{
+  "scope": "Consecutive official layers with deterministic synthetic Layer 1 input and synthetic saved Layer 0 Attention Residual prefix",
+  "first_layer": 1,
+  "last_layer": 1,
+  "layers": [
+    {
+      "layer": 1,
+      "attention": "kda",
+      "chosen_experts": [
+        640,
+        348,
+        645,
+        298,
+        18,
+        565,
+        575,
+        296,
+        831,
+        197,
+        672,
+        548,
+        790,
+        837,
+        282,
+        244
+      ],
+      "nonexpert_load_ms": 544.762625,
+      "expert_load_ms": 37.87041699999993,
+      "attention_ms": 43.48320900000002,
+      "router_ms": 1.3463329999999774,
+      "moe_compute_ms": 17.693750000000065,
+      "output_l2": 83.81285095214844,
+      "output_finite": true,
+      "block_residual_count": 1
+    }
+  ],
+  "final_output_l2": 83.81285095214844,
+  "all_finite": true
+}

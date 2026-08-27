@@ -1,0 +1,59 @@
+{
+  "date": "2026-07-28",
+  "shard": "model-00001-of-000096.safetensors",
+  "layer_prefix": "language_model.model.layers.0.",
+  "small_threshold_bytes": 65536,
+  "repeats": 7,
+  "max_gap_bytes": 4194304,
+  "full_layer_mixed": {
+    "label": "full_layer_mixed",
+    "num_tensors": 23,
+    "total_bytes": 2341213184,
+    "total_mib": 2232.7548828125,
+    "naive_open_close_per_tensor": {
+      "seconds": 0.11954275000061898,
+      "gib_per_s": 18.23970663411451,
+      "syscalls": 69
+    },
+    "persistent_fd_single_reads": {
+      "seconds": 0.11861433299964119,
+      "gib_per_s": 18.382472295765282,
+      "syscalls": 23
+    },
+    "persistent_fd_batched_coalesced": {
+      "seconds": 0.19233108400021592,
+      "gib_per_s": 11.33682941361748,
+      "syscalls": 1
+    },
+    "speedup_persistent_over_naive": 1.0078271906733278,
+    "speedup_batched_over_naive": 0.621546697051241,
+    "syscalls_saved_persistent_vs_naive": 46,
+    "syscalls_saved_batched_vs_naive": 68
+  },
+  "small_norms_biases_only": {
+    "label": "small_norms_biases_only",
+    "num_tensors": 9,
+    "total_bytes": 136192,
+    "total_mib": 0.1298828125,
+    "naive_open_close_per_tensor": {
+      "seconds": 6.458299958467251e-05,
+      "gib_per_s": 1.9639639672625844,
+      "syscalls": 27
+    },
+    "persistent_fd_single_reads": {
+      "seconds": 8.167000487446785e-06,
+      "gib_per_s": 15.530632608261824,
+      "syscalls": 9
+    },
+    "persistent_fd_batched_coalesced": {
+      "seconds": 2.2541000362252817e-05,
+      "gib_per_s": 5.6270210746473985,
+      "syscalls": 2
+    },
+    "speedup_persistent_over_naive": 7.907799158814893,
+    "speedup_batched_over_naive": 2.8651345790678957,
+    "syscalls_saved_persistent_vs_naive": 18,
+    "syscalls_saved_batched_vs_naive": 25
+  },
+  "note": "Measured on a warm page cache to isolate syscall/fd overhead from disk bandwidth. This shard is entirely layer 0's dense weights, so coalescing all 23 tensors merges them into one ~2.3 GiB group spanning nearly the whole file; splitting that oversized pread into 512 MiB chunks and reassembling costs more in memcpy than it saves in syscalls, so full_layer_mixed batching is a net loss here even though persistent-fd alone still wins. The small_norms_biases_only entry isolates the actual syscall-bound case from the storage characterization (KB-scale tensors): those 9 tensors cluster into 2 physically separate groups, so batching helps there without pulling in unrelated large tensors."
+}

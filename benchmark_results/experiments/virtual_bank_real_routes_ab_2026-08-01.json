@@ -1,0 +1,10 @@
+{
+  "schema": "k3.virtual_expert_bank_real_routes.v1",
+  "exact": false,
+  "decision": "reject",
+  "reason": "real expert record offsets are not page aligned; unsafe zero-copy virtual mapping unavailable",
+  "offset_remainders": [
+    4400,
+    6376
+  ]
+}

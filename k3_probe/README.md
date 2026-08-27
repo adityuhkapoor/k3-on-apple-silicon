@@ -6,7 +6,14 @@ official Kimi K3 weights. It intentionally starts with only model shards 1 and
 
 Weights are stored outside the repository at:
 
-`$HOME/Library/Caches/kimi-k3-probe`
+`$K3_CACHE_DIR`
+
+Set this to the local checkpoint directory before running real-weight
+experiments, for example:
+
+```bash
+export K3_CACHE_DIR="${K3_CACHE_DIR:-$HOME/Library/Caches/kimi-k3-probe}"
+```
 
 The first milestones are:
 
@@ -76,7 +83,7 @@ Consecutive-layer and checkpoint-integrity tools:
 
 ```bash
 .venv312/bin/python k3_probe/verify_shards.py \
-  $HOME/Library/Caches/kimi-k3-probe \
+  $K3_CACHE_DIR \
   --json benchmark_results/shard_status_2026-07-27.json
 
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/benchmark_multilayer.py \
@@ -109,7 +116,7 @@ mode (override with `--activation-dtype`). MLX 0.29.3's MXFP4 path returned
 garbage with float16 activations; this is fixed in MLX 0.29.4 and later, and
 the project now runs MLX 0.32.0 under `.venv312`, where it does not occur.
 The bfloat16 default is kept anyway since it costs nothing and remains
-correct either way — see METHODOLOGY.md's "MLX MXFP4/float16 trap" section for
+correct either way — see HANDOFF.md's "MLX MXFP4/float16 trap" section for
 the full history and the fix.
 
 `benchmark_token_window.py` runs a real token through dense Layer 0 and MoE
@@ -234,24 +241,24 @@ Start it, then drive it with `warm_client.py`:
 
 ```bash
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/warm_server.py \
-  --max-resident-gib 62 --socket /tmp/k3_warm.sock
+  --max-resident-gib 62 --socket $TMPDIR/k3_warm.sock
 ```
 
 ```bash
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/warm_client.py ping \
-  --socket /tmp/k3_warm.sock
+  --socket $TMPDIR/k3_warm.sock
 
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/warm_client.py generate \
-  --token-id 163584 --last-layer 92 --socket /tmp/k3_warm.sock
+  --token-id 163584 --last-layer 92 --socket $TMPDIR/k3_warm.sock
 
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/warm_client.py sequence \
-  --num-tokens 4 --compact --socket /tmp/k3_warm.sock
+  --num-tokens 4 --compact --socket $TMPDIR/k3_warm.sock
 
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/warm_client.py stats \
-  --socket /tmp/k3_warm.sock
+  --socket $TMPDIR/k3_warm.sock
 
 PYTHONPATH=k3_probe .venv312/bin/python k3_probe/warm_client.py shutdown \
-  --socket /tmp/k3_warm.sock
+  --socket $TMPDIR/k3_warm.sock
 ```
 
 Every response includes `run_index` and `config_run_count`. Requests are
@@ -317,7 +324,7 @@ forward pass through layers 0..K:
 
 ```bash
 .venv312/bin/python k3_probe/shard_priority.py \
-  --headers /tmp/k3-headers \
+  --headers $TMPDIR/k3-headers \
   --out benchmark_results/shard_priority_2026-07-27.json
 ```
 
@@ -329,7 +336,7 @@ active `download_shards.py`:
 
 ```bash
 .venv312/bin/python k3_probe/watch_integrity.py \
-  --headers /tmp/k3-headers \
+  --headers $TMPDIR/k3-headers \
   --out benchmark_results/integrity_status_2026-07-27.json
 ```
 

@@ -1,0 +1,145 @@
+{
+  "status": "complete",
+  "system": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "mlx": "0.32.0",
+    "device": "Device(gpu, 0)"
+  },
+  "configuration": {
+    "shard": "$K3_CACHE_DIR/model-00002-of-000096.safetensors",
+    "experts": [
+      4,
+      53,
+      101,
+      149,
+      198,
+      245,
+      293,
+      342,
+      389,
+      437,
+      485,
+      533,
+      581,
+      629,
+      678,
+      725
+    ],
+    "workers": 4,
+    "no_cache": true,
+    "warmup": 0,
+    "iterations": 1,
+    "bytes_per_expert": 17547264,
+    "bytes_per_layer_selection": 280756224,
+    "gib_per_full_92_layer_token": 24.0556640625
+  },
+  "production_six_array": {
+    "rows": [
+      {
+        "parallel_pread": {
+          "wall_ms": 23.040667,
+          "worker_service_sum_ms": 83.436417,
+          "worker_service_median_ms": 5.3426875,
+          "worker_service_max_ms": 7.9685,
+          "completion_order": [
+            53,
+            4,
+            101,
+            149,
+            293,
+            198,
+            245,
+            342,
+            389,
+            437,
+            485,
+            533,
+            581,
+            629,
+            678,
+            725
+          ]
+        },
+        "numpy_views_ms": 0.055459,
+        "mlx_construct_ms": 14.300791,
+        "mlx_eval_ms": 0.150833,
+        "first_compute_ms": 5.643542,
+        "repeated_compute_ms": 2.837834,
+        "sum_serial_stages_ms": 43.191292000000004
+      }
+    ],
+    "aggregate": {
+      "pread_wall": {
+        "samples_ms": [
+          23.040667
+        ],
+        "median_ms": 23.040667,
+        "min_ms": 23.040667,
+        "max_ms": 23.040667,
+        "mean_ms": 23.040667
+      },
+      "numpy_views": {
+        "samples_ms": [
+          0.055459
+        ],
+        "median_ms": 0.055459,
+        "min_ms": 0.055459,
+        "max_ms": 0.055459,
+        "mean_ms": 0.055459
+      },
+      "mlx_construct": {
+        "samples_ms": [
+          14.300791
+        ],
+        "median_ms": 14.300791,
+        "min_ms": 14.300791,
+        "max_ms": 14.300791,
+        "mean_ms": 14.300791
+      },
+      "mlx_eval": {
+        "samples_ms": [
+          0.150833
+        ],
+        "median_ms": 0.150833,
+        "min_ms": 0.150833,
+        "max_ms": 0.150833,
+        "mean_ms": 0.150833
+      },
+      "first_compute": {
+        "samples_ms": [
+          5.643542
+        ],
+        "median_ms": 5.643542,
+        "min_ms": 5.643542,
+        "max_ms": 5.643542,
+        "mean_ms": 5.643542
+      },
+      "repeated_compute": {
+        "samples_ms": [
+          2.837834
+        ],
+        "median_ms": 2.837834,
+        "min_ms": 2.837834,
+        "max_ms": 2.837834,
+        "mean_ms": 2.837834
+      },
+      "serial_sum": {
+        "samples_ms": [
+          43.191292000000004
+        ],
+        "median_ms": 43.191292000000004,
+        "min_ms": 43.191292000000004,
+        "max_ms": 43.191292000000004,
+        "mean_ms": 43.191292000000004
+      }
+    }
+  },
+  "fixed_record_arena": null,
+  "measurement_notes": [
+    "All stage timers begin after a completed MLX synchronization marker.",
+    "mx.array construction and the following mx.eval are reported separately.",
+    "F_NOCACHE bypasses normal caching for this descriptor but is not proof that already-resident system pages were absent.",
+    "Stage sums are isolated serial costs, not a prediction of production wall time where static MoE work overlaps expert loading."
+  ]
+}

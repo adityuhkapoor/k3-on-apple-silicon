@@ -1,0 +1,522 @@
+{
+ "schema": "k3.ws_boundary.v1",
+ "predictions_preregistered": {
+  "N1": "~1.4-1.5 tok/s (WS 24 GiB fits page cache)",
+  "N2": ">1.0 tok/s (WS ~41 GiB fits ~60 GiB cache)",
+  "N4": "collapse to ~0.3-0.5 tok/s (WS ~73 GiB exceeds cache)"
+ },
+ "config": {
+  "direct_grouped_expert_ingestion": true,
+  "top_k": 16,
+  "start_token": 163584,
+  "greedy": true,
+  "state_reset_between_passes": true,
+  "resident_gib": 55.53728199005127
+ },
+ "regimes": [
+  {
+   "num_tokens": 1,
+   "passes": [
+    {
+     "pass": 0,
+     "chain": [
+      220
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      7116.546667006332
+     ],
+     "expert_load_ms": [
+      615.126621996751
+     ],
+     "router_ms": [
+      4515.753293031594
+     ],
+     "moe_compute_ms": [
+      1757.5845850660698
+     ],
+     "wall_s_outer": 7.116916165992734
+    },
+    {
+     "pass": 1,
+     "chain": [
+      220
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      1084.2391670012148
+     ],
+     "expert_load_ms": [
+      376.54825289791916
+     ],
+     "router_ms": [
+      503.2632090878906
+     ],
+     "moe_compute_ms": [
+      158.93474404583685
+     ],
+     "wall_s_outer": 1.0844356250017881
+    },
+    {
+     "pass": 2,
+     "chain": [
+      220
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      674.663124998915
+     ],
+     "expert_load_ms": [
+      370.85649999789894
+     ],
+     "router_ms": [
+      143.71333192684688
+     ],
+     "moe_compute_ms": [
+      129.88428799144458
+     ],
+     "wall_s_outer": 0.6748515419894829
+    },
+    {
+     "pass": 3,
+     "chain": [
+      220
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      674.6953340043547
+     ],
+     "expert_load_ms": [
+      371.1132070311578
+     ],
+     "router_ms": [
+      141.7798300535651
+     ],
+     "moe_compute_ms": [
+      131.07995697646402
+     ],
+     "wall_s_outer": 0.6748705829959363
+    },
+    {
+     "pass": 4,
+     "chain": [
+      220
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      676.5718329988886
+     ],
+     "expert_load_ms": [
+      371.32080005540047
+     ],
+     "router_ms": [
+      142.2037151060067
+     ],
+     "moe_compute_ms": [
+      132.44945401675068
+     ],
+     "wall_s_outer": 0.6767531670047902
+    },
+    {
+     "pass": 5,
+     "chain": [
+      220
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      676.8694579950534
+     ],
+     "expert_load_ms": [
+      369.3514950427925
+     ],
+     "router_ms": [
+      142.37474802939687
+     ],
+     "moe_compute_ms": [
+      134.8090010578744
+     ],
+     "wall_s_outer": 0.6770489589980571
+    }
+   ],
+   "vm_stat_before": {
+    "Pages free": 2.6877593994140625,
+    "Pages active": 27.60931396484375,
+    "Pages inactive": 24.975051879882812,
+    "Pages speculative": 2.614715576171875,
+    "Pages throttled": 0.0,
+    "Pages wired down": 10.996658325195312,
+    "Pages purgeable": 0.000152587890625
+   },
+   "steady_median_ms_per_token": 675.6335835016216,
+   "steady_median_tok_s": 1.4800922044420544,
+   "steady_n": 4,
+   "vm_stat_after": {
+    "Pages free": 2.371978759765625,
+    "Pages active": 29.035354614257812,
+    "Pages inactive": 26.8634033203125,
+    "Pages speculative": 2.64398193359375,
+    "Pages throttled": 0.0,
+    "Pages wired down": 61.59446716308594,
+    "Pages purgeable": 0.242431640625
+   }
+  },
+  {
+   "num_tokens": 2,
+   "passes": [
+    {
+     "pass": 0,
+     "chain": [
+      220,
+      41325
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      683.8159170001745,
+      3518.0682920035906
+     ],
+     "expert_load_ms": [
+      370.0028399034636,
+      1859.475629084045
+     ],
+     "router_ms": [
+      145.82604086899664,
+      1083.5102159617236
+     ],
+     "moe_compute_ms": [
+      133.94154599518515,
+      371.6906220797682
+     ],
+     "wall_s_outer": 4.202294708011323
+    },
+    {
+     "pass": 1,
+     "chain": [
+      220,
+      41325
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4465.960749992519,
+      4182.004832997336
+     ],
+     "expert_load_ms": [
+      1844.007751904428,
+      1757.2201240400318
+     ],
+     "router_ms": [
+      1845.3323309804546,
+      1608.0111190967727
+     ],
+     "moe_compute_ms": [
+      594.3130859814119,
+      629.6816279209452
+     ],
+     "wall_s_outer": 8.64833016700868
+    },
+    {
+     "pass": 2,
+     "chain": [
+      220,
+      41325
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4182.447041996056,
+      4403.786958995624
+     ],
+     "expert_load_ms": [
+      1763.0198390688747,
+      1766.7761219490785
+     ],
+     "router_ms": [
+      1649.1942091233796,
+      1856.2932979984907
+     ],
+     "moe_compute_ms": [
+      694.9907940143021,
+      682.3052940162597
+     ],
+     "wall_s_outer": 8.586624374991516
+    },
+    {
+     "pass": 3,
+     "chain": [
+      220,
+      41325
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4276.774416997796,
+      4369.452667000587
+     ],
+     "expert_load_ms": [
+      1758.7402519857278,
+      1760.4094550042646
+     ],
+     "router_ms": [
+      1759.9166600120952,
+      1800.9257629746571
+     ],
+     "moe_compute_ms": [
+      657.4260449997382,
+      672.9511639859993
+     ],
+     "wall_s_outer": 8.646615750010824
+    },
+    {
+     "pass": 4,
+     "chain": [
+      220,
+      41325
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4327.2738750092685,
+      4356.701208991581
+     ],
+     "expert_load_ms": [
+      1756.1215369933052,
+      1759.6770370291779
+     ],
+     "router_ms": [
+      1713.8607999659143,
+      1830.2022049756488
+     ],
+     "moe_compute_ms": [
+      660.9431269753259,
+      653.1187869986752
+     ],
+     "wall_s_outer": 8.68436129100155
+    },
+    {
+     "pass": 5,
+     "chain": [
+      220,
+      41325
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4417.193667002721,
+      4409.500792011386
+     ],
+     "expert_load_ms": [
+      1770.4904979473213,
+      1763.163913085009
+     ],
+     "router_ms": [
+      1807.4510840378935,
+      1800.1949980680365
+     ],
+     "moe_compute_ms": [
+      715.8549210143974,
+      636.9625029765302
+     ],
+     "wall_s_outer": 8.827054791996488
+    }
+   ],
+   "vm_stat_before": {
+    "Pages free": 2.3713836669921875,
+    "Pages active": 29.035751342773438,
+    "Pages inactive": 26.863082885742188,
+    "Pages speculative": 2.64398193359375,
+    "Pages throttled": 0.0,
+    "Pages wired down": 61.59446716308594,
+    "Pages purgeable": 0.242431640625
+   },
+   "steady_median_ms_per_token": 4363.076937996084,
+   "steady_median_tok_s": 0.2291960499920246,
+   "steady_n": 8,
+   "vm_stat_after": {
+    "Pages free": 0.325958251953125,
+    "Pages active": 51.387176513671875,
+    "Pages inactive": 51.23291015625,
+    "Pages speculative": 0.3924102783203125,
+    "Pages throttled": 0.0,
+    "Pages wired down": 19.814315795898438,
+    "Pages purgeable": 0.000579833984375
+   }
+  },
+  {
+   "num_tokens": 4,
+   "passes": [
+    {
+     "pass": 0,
+     "chain": [
+      220,
+      41325,
+      378,
+      375
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4472.951207993901,
+      4559.900708991336,
+      4168.091667001136,
+      3216.2628340010997
+     ],
+     "expert_load_ms": [
+      1773.2806200219784,
+      1769.765747958445,
+      1580.4470409057103,
+      1026.4137530175503
+     ],
+     "router_ms": [
+      1960.381377080921,
+      1864.5713791338494,
+      1734.4233769545099,
+      1441.3879949133843
+     ],
+     "moe_compute_ms": [
+      608.8175349577796,
+      752.2250439942582,
+      697.1800820319913,
+      623.406248021638
+     ],
+     "wall_s_outer": 16.418008207998355
+    },
+    {
+     "pass": 1,
+     "chain": [
+      220,
+      41325,
+      378,
+      375
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4885.657333987183,
+      4365.205875001266,
+      4149.269624991575,
+      3240.4830409941496
+     ],
+     "expert_load_ms": [
+      1976.462246995652,
+      1774.4217910367297,
+      1560.2212450176012,
+      1035.1005040138261
+     ],
+     "router_ms": [
+      1972.342165056034,
+      1690.7420878560515,
+      1691.943052050192,
+      1342.7489140885882
+     ],
+     "moe_compute_ms": [
+      766.6959149792092,
+      754.8937879182631,
+      746.962170000188,
+      734.1647099965485
+     ],
+     "wall_s_outer": 16.64132941700518
+    },
+    {
+     "pass": 2,
+     "chain": [
+      220,
+      41325,
+      378,
+      375
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      4941.933207999682,
+      4534.153874992626,
+      4358.398415992269,
+      3285.4295410070335
+     ],
+     "expert_load_ms": [
+      1971.1927079915768,
+      1778.5857480630511,
+      1586.7929579981137,
+      1022.3299588978989
+     ],
+     "router_ms": [
+      2001.221997081302,
+      1927.4854140239768,
+      1838.252168992767,
+      1338.3221729600336
+     ],
+     "moe_compute_ms": [
+      838.2478300336516,
+      669.6849600120913,
+      776.8743370543234,
+      785.9154519392177
+     ],
+     "wall_s_outer": 17.1206670840038
+    },
+    {
+     "pass": 3,
+     "chain": [
+      220,
+      41325,
+      378,
+      375
+     ],
+     "exact_chain": true,
+     "logits_hash_stable": true,
+     "per_token_ms": [
+      5002.914333002991,
+      4526.5506249998,
+      4293.307291998644,
+      3466.27920899482
+     ],
+     "expert_load_ms": [
+      1970.1055000477936,
+      1762.9139210184803,
+      1574.7512400412234,
+      1046.8139210424852
+     ],
+     "router_ms": [
+      2190.519380979822,
+      1932.8862879337976,
+      1768.9039141114336,
+      1578.537038018112
+     ],
+     "moe_compute_ms": [
+      731.0644550307188,
+      661.7757901258301,
+      783.3369970176136,
+      699.6097950031981
+     ],
+     "wall_s_outer": 17.289785083994502
+    }
+   ],
+   "vm_stat_before": {
+    "Pages free": 0.328216552734375,
+    "Pages active": 51.38726806640625,
+    "Pages inactive": 51.23292541503906,
+    "Pages speculative": 0.392425537109375,
+    "Pages throttled": 0.0,
+    "Pages wired down": 19.814315795898438,
+    "Pages purgeable": 0.000579833984375
+   },
+   "steady_median_ms_per_token": 4442.4745204960345,
+   "steady_median_tok_s": 0.22509977162195244,
+   "steady_n": 8,
+   "vm_stat_after": {
+    "Pages free": 0.3297882080078125,
+    "Pages active": 47.18620300292969,
+    "Pages inactive": 48.078643798828125,
+    "Pages speculative": 0.24090576171875,
+    "Pages throttled": 0.0,
+    "Pages wired down": 27.665435791015625,
+    "Pages purgeable": 0.000640869140625
+   }
+  }
+ ]
+}

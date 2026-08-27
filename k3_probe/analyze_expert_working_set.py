@@ -340,7 +340,7 @@ def main() -> None:
         "--trace", type=Path, default=Path("benchmark_results/route_trace_2026-07-28.json")
     )
     parser.add_argument(
-        "--cache", type=Path, default=(Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+        "--cache", type=Path, default=Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
     )
     parser.add_argument(
         "--json", type=Path, default=Path("benchmark_results/expert_working_set_2026-07-28.json")

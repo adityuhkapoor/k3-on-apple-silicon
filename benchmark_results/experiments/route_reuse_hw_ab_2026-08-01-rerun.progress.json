@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_hw_ab_2026-08-01-rerun",
+  "elapsed_seconds": 141.54714320800122,
+  "exit_code": 16,
+  "reason": "undeclared competing K3 process(es): [60012]",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-01T22:22:23.872587+00:00"
+}

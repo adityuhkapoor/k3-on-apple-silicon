@@ -11,13 +11,18 @@ from __future__ import annotations
 
 import json
 import struct
+import threading
 from pathlib import Path
 
 import mlx.core as mx
 import numpy as np
 import pytest
 
-from expert_prefetch import ExpertPrefetcher, predict_topk_experts
+from expert_prefetch import (
+    ExpertPrefetcher,
+    RouteReusePagePrefetcher,
+    predict_topk_experts,
+)
 from safetensor_reader import SafeTensorShard
 
 
@@ -260,3 +265,36 @@ def test_predict_and_prefetch_is_idempotent_per_layer(tmp_path):
         assert prefetcher.stats["prefetch_batches_issued"] == 1
     finally:
         prefetcher.shutdown()
+
+
+def test_route_reuse_prefetch_is_bounded_and_timing_only(tmp_path, monkeypatch):
+    """Exact route hints schedule bounded reads and retain no expert arrays."""
+    rng = np.random.default_rng(20260801)
+    _make_two_layer_cache(tmp_path, rng)
+    touched = []
+    release = threading.Event()
+
+    def fake_touch(path, names):
+        touched.append((Path(path).name, tuple(names)))
+        release.wait(timeout=2)
+        return 123
+
+    monkeypatch.setattr(RouteReusePagePrefetcher, "_touch_worker", staticmethod(fake_touch))
+    prefetcher = RouteReusePagePrefetcher(tmp_path, max_workers=1, max_pending=1)
+    try:
+        assert prefetcher.issue(6, [3, 2, 3]) is True
+        # The same layer cannot be submitted twice while pending.
+        assert prefetcher.issue(6, [3, 2]) is False
+        release.set()
+        prefetcher.shutdown()
+        summary = prefetcher.summary()
+        assert summary["batches_issued"] == 1
+        assert summary["batches_completed"] == 1
+        assert summary["bytes_touched"] == 123
+        assert len(touched) == 1
+        assert len(touched[0][1]) == 2 * 3 * 2
+        assert summary["pending"] == 0
+    finally:
+        # shutdown is idempotent for the test's exception path only if the
+        # executor was not already closed; avoid a second call here.
+        pass

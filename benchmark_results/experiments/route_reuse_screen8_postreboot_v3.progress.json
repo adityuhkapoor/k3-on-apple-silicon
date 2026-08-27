@@ -1,0 +1,9 @@
+{
+  "benchmark": "route_reuse_screen8_postreboot_v3",
+  "elapsed_seconds": 274.61920458299994,
+  "exit_code": 15,
+  "reason": "exact: expected True, got {'token_id_in': True, 'predicted_next_token_id': True, 'logits_sha256': True, 'final_hidden_sha256': True, 'chosen_experts_by_layer': True, 'chain_digest': True}",
+  "schema": "k3.benchmark.progress.v1",
+  "state": "failed",
+  "updated_at": "2026-08-02T00:11:14.062769+00:00"
+}

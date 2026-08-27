@@ -1,0 +1,54 @@
+{
+  "schema": "k3.perfect_draft_layer_major.v1",
+  "scope": "perfect-draft upper bound; genuine layer-major target execution; per-position MoE remains sequential",
+  "token_ids": [
+    163584,
+    220
+  ],
+  "last_layer": 47,
+  "repeats": 1,
+  "coalesced_router_scoring": true,
+  "results": {
+    "2": {
+      "exact": true,
+      "checks": [
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        },
+        {
+          "token_id_in": true,
+          "predicted_next_token_id": true,
+          "final_hidden_sha256": true,
+          "logits_sha256": true,
+          "chosen_experts_by_layer": true,
+          "routes_sha256": true
+        }
+      ],
+      "state_checks": {
+        "kda_state_root_sha256": true,
+        "mla_state_root_sha256": true
+      },
+      "baseline": {
+        "median_ms": 5173.841874988284,
+        "minimum_ms": 5173.841874988284,
+        "maximum_ms": 5173.841874988284,
+        "mean_ms": 5173.841874988284
+      },
+      "layer_major": {
+        "median_ms": 802.648249999038,
+        "minimum_ms": 802.648249999038,
+        "maximum_ms": 802.648249999038,
+        "mean_ms": 802.648249999038
+      },
+      "speedup": 6.4459641879172915,
+      "baseline_tokens_per_second": 0.38655993907902897,
+      "candidate_tokens_per_second": 2.4917515237869106
+    }
+  },
+  "decision": "advance_to_position_major_moe"
+}

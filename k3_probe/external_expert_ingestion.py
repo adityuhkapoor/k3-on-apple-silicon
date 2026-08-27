@@ -35,6 +35,15 @@ else:
     _IMPORT_ERROR = None
 
 
+@lru_cache(maxsize=96)
+def _mapped_shard(path: str) -> mx.array:
+    """Map one complete shard and retain the MLX owner for zero-copy views."""
+    if _native is None or getattr(_native, "mmap_shard_u8", None) is None:
+        raise RuntimeError("whole-shard mmap ingestion is unavailable")
+    mapped, _mmap_base, _mlx_base, _file_size = _native.mmap_shard_u8(path)
+    return mapped
+
+
 class _Plan(NamedTuple):
     absolute_start: int
     absolute_end: int
@@ -101,6 +110,39 @@ def external_expert_arrays(
     for key in ("w1_packed", "w2_packed", "w3_packed"):
         arrays[key] = arrays[key].view(mx.uint32)
     return arrays
+
+
+def mmap_external_expert(
+    shard: SafeTensorShard,
+    expert: int,
+    experts_prefix: str,
+) -> dict[str, mx.array]:
+    """Return six exact no-copy tensor views into a whole-shard mmap.
+
+    K3's packed expert tensor spans are byte-aligned to the whole-shard U8
+    view.  ``reshape`` and ``view`` are metadata-only here; the mapped owner
+    is retained by the cached shard array for the lifetime of the process.
+    """
+    if _native is None or getattr(_native, "mmap_shard_u8", None) is None:
+        raise RuntimeError("whole-shard mmap ingestion is unavailable")
+    mapped = _mapped_shard(str(shard.path))
+    arrays: dict[str, mx.array] = {}
+    for projection in ("w1", "w2", "w3"):
+        for kind in ("packed", "scale"):
+            key = f"{projection}_{kind}"
+            info = shard.info(f"{experts_prefix}.{expert}.{projection}.weight_{kind}")
+            start = shard.data_start + info.start
+            end = shard.data_start + info.end
+            if start % 8 or end % 8:
+                raise ValueError(f"{key} is not aligned to the whole-shard U8 view")
+            raw = mx.reshape(mapped[start // 8 : end // 8], info.shape)
+            arrays[key] = raw.view(mx.uint32) if kind == "packed" else raw
+    return arrays
+
+
+def clear_mmap_cache() -> None:
+    """Release retained whole-shard mappings between benchmark sessions."""
+    _mapped_shard.cache_clear()
 
 
 def load_external_packed_expert(

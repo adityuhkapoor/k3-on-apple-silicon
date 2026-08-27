@@ -33,7 +33,7 @@ DEFAULT_CASE = Path(
     "benchmark_cases/routed_experts/real_2026-07-28/"
     "token_00_id_163584_layer_33.json"
 )
-DEFAULT_CHECKPOINT = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+DEFAULT_CHECKPOINT = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 PACKED_KEYS = frozenset(("w1_packed", "w2_packed", "w3_packed"))
 
 

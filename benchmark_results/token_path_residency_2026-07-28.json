@@ -1,0 +1,66 @@
+{
+  "note": "Residency experiment over layers 0-20 (21 of 93 total layers). The SAME BOS token is run through the SAME layer window twice in one process. Between the two passes, load_bf16/load_attention (non-expert weights) are memoized; load_packed_expert (routed experts) is left untouched and re-reads from disk both times, matching the fact that a real deployment would still pay per-token expert-read cost even with non-expert weights resident.",
+  "token_id_in": 163584,
+  "first_layer": 0,
+  "last_layer": 20,
+  "num_layers": 21,
+  "memory_cap_gib": 60.0,
+  "cold_pass": {
+    "wall_time_ms": 19686.131374999997,
+    "active_memory_gib_after": 23.822364814579487,
+    "aborted": false,
+    "layers_completed": 21,
+    "embedding_load_ms": 0.32562499999999606,
+    "nonexpert_weight_read_ms": 16674.846788000003,
+    "expert_byte_read_ms": 1259.4635399999986,
+    "attention_compute_ms": 930.0164160000008,
+    "router_compute_ms": 29.352375999997182,
+    "expert_dense_compute_ms": 539.6669599999988
+  },
+  "cache_stats_after_cold_pass": {
+    "bf16_hits": 0,
+    "bf16_misses": 267,
+    "attention_hits": 0,
+    "attention_misses": 21
+  },
+  "warm_pass": {
+    "wall_time_ms": 3214.8990839999988,
+    "active_memory_gib_after": 23.822471626102924,
+    "aborted": false,
+    "layers_completed": 21,
+    "embedding_load_ms": 0.3435000000031607,
+    "nonexpert_weight_read_ms": 1.5153769999969313,
+    "expert_byte_read_ms": 1000.7142089999948,
+    "attention_compute_ms": 1258.6031230000003,
+    "router_compute_ms": 27.776374999994857,
+    "expert_dense_compute_ms": 687.136419000005
+  },
+  "cache_stats_after_warm_pass": {
+    "bf16_hits": 267,
+    "bf16_misses": 267,
+    "attention_hits": 21,
+    "attention_misses": 21
+  },
+  "peak_memory_gib_both_passes": 26.54349190555513,
+  "numerical_consistency": {
+    "layers_compared": 21,
+    "all_output_l2_match": true,
+    "cold_final_output_l2": 407.9621887207031,
+    "warm_final_output_l2": 407.9621887207031
+  },
+  "measured_delta": {
+    "first_pass_minus_second_pass_wall_ms": 16471.232291,
+    "first_pass_minus_second_pass_wall_pct": 83.66921858459864,
+    "nonexpert_weight_read_drop_ms": 16673.331411000006
+  },
+  "extrapolation_to_93_layers": {
+    "method": "linear scaling of this subset's per-layer average non-expert-read time to all 93 layers -- an extrapolation, not a measurement of the full model",
+    "avg_nonexpert_read_ms_per_layer_cold": 794.0403232380953,
+    "avg_nonexpert_read_ms_per_layer_warm": 0.0721608095236634,
+    "extrapolated_full_93_layer_nonexpert_read_cold_ms": 73845.75006114287,
+    "extrapolated_full_93_layer_nonexpert_read_warm_ms": 6.710955285700696,
+    "extrapolated_full_93_layer_recoverable_ms": 73839.03910585717
+  },
+  "mode": "residency",
+  "status": "complete"
+}

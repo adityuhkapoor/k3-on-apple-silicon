@@ -18,7 +18,7 @@ from benchmark_multilayer import sort_and_truncate_route
 from safetensor_reader import SafeTensorShard
 
 
-CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 DEFAULT_OUTPUT = Path("benchmark_results/router_atomic_2026-07-28.json")
 
 

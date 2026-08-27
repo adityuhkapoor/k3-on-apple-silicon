@@ -42,6 +42,23 @@ The live digests are not committed as a golden oracle. Golden generation is
 an explicit trusted ceremony and must not happen implicitly during ordinary
 tests or candidate verification.
 
+### Compact confidence campaign
+
+Two independent fresh warm workers each executed four diverse teacher-forced
+prefixes—English explanation, Python code, multilingual text, and
+numbers/unusual punctuation—and generated three greedy tokens per trace.
+
+- 4 trace families;
+- 12 generated steps per session;
+- 24 traced generated-token executions total;
+- every token ID, full-logit record, final-hidden record, route root, KDA
+  root, and MLA root matched exactly between fresh processes;
+- zero fallbacks;
+- zero mismatches.
+
+Evidence:
+`benchmark_results/golden_trace_compact_campaign_2026-07-30.json`.
+
 ## Remaining deployment ceremony
 
 1. Select and freeze the reference commit and native extension.

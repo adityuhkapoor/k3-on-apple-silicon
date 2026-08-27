@@ -390,4 +390,91 @@ NB_MODULE(_external_expert_reader, module) {
             }
             return result;
           });
+
+  nb::class_<UnionGroupedExpertBatch>(module, "UnionGroupedExpertBatch")
+      .def(
+          nb::init<int>(),
+          "positions"_a,
+          "Create a default-off position-major expert window (1..8 positions).")
+      .def(
+          "arrays",
+          &UnionGroupedExpertBatch::arrays,
+          "Return six persistent U8 arrays shaped "
+          "[positions, 16, rows, columns] in w1-packed, w1-scale, "
+          "w2-packed, w2-scale, w3-packed, w3-scale order.")
+      .def(
+          "fill",
+          &UnionGroupedExpertBatch::fill,
+          "fds"_a,
+          "absolute_offsets"_a,
+          nb::call_guard<nb::gil_scoped_release>(),
+          "Read each unique (fd, offset) source exactly once into bounded "
+          "native scratch, then copy it to every requested final position-major "
+          "slot. Synchronize before refill and finish evaluating expressions "
+          "that consume these arrays before the next fill.")
+      .def(
+          "stats",
+          [](const UnionGroupedExpertBatch& self) {
+            const auto value = self.stats();
+            nb::dict result;
+            result["generation"] = value.generation;
+            result["fill_calls"] = value.fill_calls;
+            result["successful_fills"] = value.successful_fills;
+            result["failed_fills"] = value.failed_fills;
+            result["bytes_read"] = value.bytes_read;
+            result["bytes_copied"] = value.bytes_copied;
+            result["read_calls"] = value.read_calls;
+            result["short_reads"] = value.short_reads;
+            result["source_records"] = value.source_records;
+            result["unique_source_records"] = value.unique_source_records;
+            result["allocated_bytes"] = value.allocated_bytes;
+            result["live_bytes"] = value.allocated_bytes;
+            result["scratch_bytes"] = value.scratch_bytes;
+            result["worker_jobs"] = value.worker_jobs;
+            result["positions"] = self.positions();
+            return result;
+          })
+      .def("pointers", &UnionGroupedExpertBatch::pointers)
+      .def("positions", &UnionGroupedExpertBatch::positions);
+
+  nb::class_<IndexedExpertBank>(module, "IndexedExpertBank")
+      .def(nb::init<>())
+      .def("fill", &IndexedExpertBank::fill, "fds"_a, "absolute_offsets"_a,
+           nb::call_guard<nb::gil_scoped_release>())
+      .def("arrays", &IndexedExpertBank::arrays)
+      .def("indices", &IndexedExpertBank::indices)
+      .def("pointers", &IndexedExpertBank::pointers)
+      .def("unique_records", &IndexedExpertBank::unique_records)
+      .def("stats", [](const IndexedExpertBank& self) {
+        const auto value = self.stats();
+        nb::dict result;
+        result["generation"] = value.generation;
+        result["fill_calls"] = value.fill_calls;
+        result["successful_fills"] = value.successful_fills;
+        result["failed_fills"] = value.failed_fills;
+        result["source_records"] = value.source_records;
+        result["unique_source_records"] = value.unique_source_records;
+        result["mapped_bytes"] = value.mapped_bytes;
+        result["bytes_copied"] = value.bytes_copied;
+        result["map_calls"] = value.map_calls;
+        return result;
+      });
+
+  nb::class_<VirtualExpertBank>(module, "VirtualExpertBank")
+      .def(nb::init<>())
+      .def("fill", &VirtualExpertBank::fill, "positions"_a, "fds"_a,
+           "absolute_offsets"_a, nb::call_guard<nb::gil_scoped_release>())
+      .def("base", &VirtualExpertBank::base)
+      .def("pointers", &VirtualExpertBank::pointers)
+      .def("stats", [](const VirtualExpertBank& self) {
+        const auto value = self.stats();
+        nb::dict result;
+        result["generation"] = value.generation;
+        result["source_requests"] = value.source_requests;
+        result["unique_sources"] = value.unique_sources;
+        result["mapped_slots"] = value.mapped_slots;
+        result["bytes_copied"] = value.bytes_copied;
+        result["arena_bytes"] = value.arena_bytes;
+        return result;
+      });
 }

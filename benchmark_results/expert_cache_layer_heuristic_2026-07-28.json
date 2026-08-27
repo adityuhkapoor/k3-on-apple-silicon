@@ -1,0 +1,516 @@
+{
+  "status": "complete",
+  "capacities_gib": "7.52",
+  "load_s": 88.47306995899999,
+  "resident_gib": 55.53728199005127,
+  "resident_stats": {
+    "quantized_tensors": 1160,
+    "plain_tensors": 1205,
+    "hits": 0,
+    "misses": 1300,
+    "quantize_ms_total": 4620.297400946583,
+    "bytes_resident": 59632702464
+  },
+  "reference": {
+    "final_hidden_l2": 275.23406982421875,
+    "top5": [
+      220,
+      25,
+      12,
+      378,
+      382
+    ]
+  },
+  "rows": [
+    {
+      "capacity_gib": 7.52,
+      "off_median_ms": 5893.836084000213,
+      "on_median_ms": 6228.679874999216,
+      "speedup": 0.9462416117509901,
+      "bit_identical": true,
+      "cache_summary": {
+        "policy": "layer_heuristic",
+        "occupancy": {
+          "bytes": 8071741440,
+          "gib": 7.51739501953125,
+          "expert_count": 460,
+          "capacity_bytes": 8074538516,
+          "capacity_gib": 7.519999999552965,
+          "capacity_experts_per_layer": 5.001732634785685,
+          "layer_capacity_bytes": 87766723,
+          "layer_capacity_experts": 5.001732634785685
+        },
+        "hits": 30,
+        "misses": 5858,
+        "total_requests": 5888,
+        "hit_rate": 0.005095108695652174,
+        "bytes_served_from_cache": 526417920,
+        "bytes_read_from_disk": 102791872512,
+        "evictions": 5398,
+        "hit_rate_by_layer": {
+          "1": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "2": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "3": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "4": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "5": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "6": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "7": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "8": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "9": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "10": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "11": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "12": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "13": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "14": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "15": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "16": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "17": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "18": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "19": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "20": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "21": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "22": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "23": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "24": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "25": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "26": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "27": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "28": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "29": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "30": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "31": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "32": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "33": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "34": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "35": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "36": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "37": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "38": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "39": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "40": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "41": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "42": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "43": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "44": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "45": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "46": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "47": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "48": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "49": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "50": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "51": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "52": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "53": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "54": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "55": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "56": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "57": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "58": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "59": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "60": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "61": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "62": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "63": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "64": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "65": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "66": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "67": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "68": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "69": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "70": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "71": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "72": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "73": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "74": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "75": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "76": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "77": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "78": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "79": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "80": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "81": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "82": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "83": {
+            "requests": 64,
+            "hits": 9,
+            "hit_rate": 0.140625
+          },
+          "84": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "85": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "86": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "87": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "88": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "89": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "90": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          },
+          "91": {
+            "requests": 64,
+            "hits": 3,
+            "hit_rate": 0.046875
+          },
+          "92": {
+            "requests": 64,
+            "hits": 0,
+            "hit_rate": 0.0
+          }
+        }
+      },
+      "active_gib_after": 63.056864738464355
+    }
+  ]
+}

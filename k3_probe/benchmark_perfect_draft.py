@@ -96,6 +96,32 @@ def main() -> int:
     parser.add_argument("--last-layer", type=int, default=DEFAULT_LAST_LAYER)
     parser.add_argument("--repeats", type=int, default=2)
     parser.add_argument(
+        "--coalesced-router-scoring",
+        action="store_true",
+        help="default-off exact candidate: coalesce independent router barriers",
+    )
+    parser.add_argument(
+        "--batched-expert-compute",
+        action="store_true",
+        help="exact candidate using three batched MXFP4 dispatches per position; "
+        "disables direct grouped ingestion for this experiment",
+    )
+    parser.add_argument(
+        "--unique-grouped-ingestion",
+        action="store_true",
+        help="experimental exact multi-position union bank with deduplicated source reads",
+    )
+    parser.add_argument(
+        "--skip-warmup",
+        action="store_true",
+        help="diagnostic shallow-gate mode; do not preload all 93 layers",
+    )
+    parser.add_argument(
+        "--position-major-moe",
+        action="store_true",
+        help="default-off exact candidate: share routed projections across positions",
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=Path(
@@ -105,7 +131,7 @@ def main() -> int:
     args = parser.parse_args()
     widths = [int(value) for value in args.widths.split(",")]
     maximum = max(widths)
-    ctx = WarmContext(args.cache)
+    ctx = WarmContext(args.cache, warmup=not args.skip_warmup)
 
     # Produce a deterministic target sequence once.  A perfect drafter is an
     # upper-bound experiment: it proposes exactly these already-known target
@@ -119,6 +145,14 @@ def main() -> int:
         while len(token_ids) < maximum:
             previous, _ = _baseline(ctx, token_ids, args.last_layer)
             token_ids.append(int(previous[-1]["predicted_next_token_id"]))
+
+    # In no-warmup diagnostic mode, populate only the requested prefix's
+    # resident layer bundles before timing.  Otherwise the reference pays a
+    # cold disk/quantization cost while the candidate inherits those cached
+    # bundles, producing a false speedup.
+    if args.skip_warmup:
+        _baseline(ctx, token_ids[:maximum], args.last_layer)
+        ctx.reset()
 
     results = {}
     for width in widths:
@@ -134,6 +168,16 @@ def main() -> int:
                 ctx,
                 proposed,
                 last_layer=args.last_layer,
+                coalesced_router_scoring=args.coalesced_router_scoring,
+                unique_grouped_ingestion=args.unique_grouped_ingestion,
+                external_expert_ingestion=(
+                    not args.batched_expert_compute and not args.position_major_moe
+                ),
+                direct_grouped_expert_ingestion=(
+                    not args.batched_expert_compute and not args.position_major_moe
+                ),
+                batch_expert_compute=args.batched_expert_compute,
+                position_major_moe=args.position_major_moe,
             )
             candidate_times.append(candidate["wall_time_ms"])
             exact_checks, state_checks, exact = _exact(
@@ -161,6 +205,8 @@ def main() -> int:
             "candidate_tokens_per_second": (
                 1000 * width / candidate_summary["median_ms"]
             ),
+            "union_ingestion_stats": candidate.get("union_ingestion_stats"),
+            "telemetry": candidate.get("telemetry").__dict__ if candidate.get("telemetry") is not None else None,
         }
         print(f"width={width} exact speedup={results[str(width)]['speedup']:.4f}x")
 
@@ -168,16 +214,35 @@ def main() -> int:
         "schema": "k3.perfect_draft_layer_major.v1",
         "scope": (
             "perfect-draft upper bound; genuine layer-major target execution; "
-            "per-position MoE remains sequential"
+            + (
+                "per-position batched-MXFP4 expert candidate"
+                if args.batched_expert_compute
+                else "position-major routed-MoE candidate"
+                if args.position_major_moe
+                else "per-position MoE remains sequential"
+            )
         ),
         "token_ids": token_ids,
         "last_layer": args.last_layer,
         "repeats": args.repeats,
+        "coalesced_router_scoring": args.coalesced_router_scoring,
+        "unique_grouped_ingestion": args.unique_grouped_ingestion,
+        "position_major_moe": args.position_major_moe,
         "results": results,
         "decision": (
-            "advance_to_position_major_moe"
-            if all(row["exact"] for row in results.values())
-            else "reject"
+            "reject_read_dedup_not_zero_copy"
+            if args.unique_grouped_ingestion and any(
+                (row.get("union_ingestion_stats") or {}).get("bytes_copied", 0) > 0
+                for row in results.values()
+            )
+            else (
+                "advance_to_position_major_moe"
+                if all(
+                    row["exact"] and row["speedup"] >= 1.10
+                    for row in results.values()
+                )
+                else "reject"
+            )
         ),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

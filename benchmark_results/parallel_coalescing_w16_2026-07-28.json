@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "all_identical": true,
+  "split_median_ms": 1939.1843960002006,
+  "coalesced_median_ms": 1894.7649375004403,
+  "speedup": 1.0234432554775676,
+  "saved_ms": 44.41945849976037,
+  "rows": [
+    {
+      "pair": 0,
+      "split_ms": 7753.617582999141,
+      "coalesced_ms": 1762.0493750000605,
+      "identical": true
+    },
+    {
+      "pair": 1,
+      "split_ms": 1906.6295829979936,
+      "coalesced_ms": 1881.3673750009912,
+      "identical": true
+    },
+    {
+      "pair": 2,
+      "split_ms": 1955.6290420005098,
+      "coalesced_ms": 1908.1624999998894,
+      "identical": true
+    },
+    {
+      "pair": 3,
+      "split_ms": 1922.7397499998915,
+      "coalesced_ms": 1935.4165000004286,
+      "identical": true
+    }
+  ]
+}

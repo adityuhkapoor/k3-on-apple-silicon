@@ -10,7 +10,7 @@ from safetensor_reader import SafeTensorShard
 # A shard known-complete at the time this test was written (Layer 0, dense,
 # ~2.2 GiB). Only read, never written -- a live download is filling in the
 # rest of the cache concurrently.
-REAL_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+REAL_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 REAL_SHARD = REAL_CACHE / "model-00001-of-000096.safetensors"
 REAL_TENSOR = "language_model.model.layers.0.self_attn.A_log"
 

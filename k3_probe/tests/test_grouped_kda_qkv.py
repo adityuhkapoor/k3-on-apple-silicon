@@ -5,7 +5,7 @@ three independent quantized_linear.linear() calls (the original path, still
 the default) or, when `grouped_qkv=True` and the weights dict carries a real
 `quantized_linear.GroupedQuantizedWeight` under the "qkv_group" key, as one
 batched `mx.quantized_matmul` via `kda.grouped_kda_qkv` /
-`quantized_linear.grouped_linear`. METHODOLOGY.md and
+`quantized_linear.grouped_linear`. HANDOFF.md and
 benchmark_results/KDA_MLA_BOTTLENECK_ANALYSIS_2026-07-28.md identify these
 three projections (plus output-gate and output) as 55.4%/82.8% of KDA's
 internal diagnostic time and name "KDA Q/K/V projection launch fusion or

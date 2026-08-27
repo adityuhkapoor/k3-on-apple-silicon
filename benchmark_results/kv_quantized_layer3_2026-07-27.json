@@ -1,0 +1,342 @@
+{
+  "layer": 3,
+  "attention": "mla",
+  "shard": "model-00004-of-000096.safetensors",
+  "tokens": 8,
+  "requested": {
+    "kv_bits": 8,
+    "key_bits": 8,
+    "value_bits": 8,
+    "group_size": 64,
+    "asymmetric": false
+  },
+  "weight_load_ms": 73.119958,
+  "validation_vs_layer3_mla_json": {
+    "first_token_oracle_max_abs_error": 0.0,
+    "second_token_change_l2": 14.593548774719238,
+    "history_effect_l2": 9.914904594421387,
+    "output_finite": true,
+    "reference_layer3_mla_json": {
+      "note": "recorded from benchmark_results/layer3_mla_2026-07-27.json; only expected to match when --layer 3",
+      "second_token_change_l2": 14.593548774719238,
+      "history_effect_l2": 9.914904594421387,
+      "first_token_oracle_max_abs_error": 0.0
+    }
+  },
+  "baseline_16bit": {
+    "cache_bytes": 983040,
+    "cache_bytes_per_token": 122880.0,
+    "elapsed_ms": 35.49141700000003,
+    "matches_attention_state_budget_bytes_per_token_per_layer": false
+  },
+  "sweep": [
+    {
+      "kv_bits": 16,
+      "key_bits": 16,
+      "value_bits": 16,
+      "group_size": 64,
+      "elapsed_ms": 36.02100000000002,
+      "cache_bytes": 983040,
+      "cache_bytes_per_token": 122880.0,
+      "compression_ratio": 1.0,
+      "per_token": [
+        {
+          "token": 0,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 1,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 2,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 3,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 4,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 5,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 6,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        },
+        {
+          "token": 7,
+          "relative_l2": 0.0,
+          "max_abs_error": 0.0,
+          "finite": true
+        }
+      ],
+      "max_relative_l2": 0.0,
+      "max_abs_error": 0.0,
+      "all_finite": true
+    },
+    {
+      "kv_bits": 8,
+      "key_bits": 8,
+      "value_bits": 8,
+      "group_size": 64,
+      "elapsed_ms": 36.00979199999998,
+      "cache_bytes": 276480,
+      "cache_bytes_per_token": 34560.0,
+      "compression_ratio": 3.5555555555555554,
+      "per_token": [
+        {
+          "token": 0,
+          "relative_l2": 0.004714290611445904,
+          "max_abs_error": 0.003080219030380249,
+          "finite": true
+        },
+        {
+          "token": 1,
+          "relative_l2": 0.0055931867100298405,
+          "max_abs_error": 0.002747870981693268,
+          "finite": true
+        },
+        {
+          "token": 2,
+          "relative_l2": 0.005694262217730284,
+          "max_abs_error": 0.0024584531784057617,
+          "finite": true
+        },
+        {
+          "token": 3,
+          "relative_l2": 0.005478762090206146,
+          "max_abs_error": 0.002098456025123596,
+          "finite": true
+        },
+        {
+          "token": 4,
+          "relative_l2": 0.004920767154544592,
+          "max_abs_error": 0.0021276921033859253,
+          "finite": true
+        },
+        {
+          "token": 5,
+          "relative_l2": 0.004440084099769592,
+          "max_abs_error": 0.0018308907747268677,
+          "finite": true
+        },
+        {
+          "token": 6,
+          "relative_l2": 0.004455056972801685,
+          "max_abs_error": 0.0018567703664302826,
+          "finite": true
+        },
+        {
+          "token": 7,
+          "relative_l2": 0.003682884853333235,
+          "max_abs_error": 0.0017795190215110779,
+          "finite": true
+        }
+      ],
+      "max_relative_l2": 0.005694262217730284,
+      "max_abs_error": 0.003080219030380249,
+      "all_finite": true
+    },
+    {
+      "kv_bits": 4,
+      "key_bits": 4,
+      "value_bits": 4,
+      "group_size": 64,
+      "elapsed_ms": 36.17495899999995,
+      "cache_bytes": 153600,
+      "cache_bytes_per_token": 19200.0,
+      "compression_ratio": 6.4,
+      "per_token": [
+        {
+          "token": 0,
+          "relative_l2": 0.08037547022104263,
+          "max_abs_error": 0.051392294466495514,
+          "finite": true
+        },
+        {
+          "token": 1,
+          "relative_l2": 0.08961227536201477,
+          "max_abs_error": 0.047086186707019806,
+          "finite": true
+        },
+        {
+          "token": 2,
+          "relative_l2": 0.09765390306711197,
+          "max_abs_error": 0.04517257213592529,
+          "finite": true
+        },
+        {
+          "token": 3,
+          "relative_l2": 0.09128925949335098,
+          "max_abs_error": 0.03839677572250366,
+          "finite": true
+        },
+        {
+          "token": 4,
+          "relative_l2": 0.08133421838283539,
+          "max_abs_error": 0.032515812665224075,
+          "finite": true
+        },
+        {
+          "token": 5,
+          "relative_l2": 0.0723596066236496,
+          "max_abs_error": 0.03327856957912445,
+          "finite": true
+        },
+        {
+          "token": 6,
+          "relative_l2": 0.076621875166893,
+          "max_abs_error": 0.045741967856884,
+          "finite": true
+        },
+        {
+          "token": 7,
+          "relative_l2": 0.06186239421367645,
+          "max_abs_error": 0.031024925410747528,
+          "finite": true
+        }
+      ],
+      "max_relative_l2": 0.09765390306711197,
+      "max_abs_error": 0.051392294466495514,
+      "all_finite": true
+    }
+  ],
+  "asymmetric_result": null,
+  "headline_kv_bits": 8,
+  "extrapolation": {
+    "note": "PROJECTION, not measurement -- assumes the measured compression ratio (from an 8-token run of one layer) holds unchanged at scale and across all 24 MLA layers, and that only the MLA KV cache is quantized (the 69 KDA layers' fixed recurrent state is untouched).",
+    "assumptions": {
+      "non_expert_weights_gib_8bit": 57.0,
+      "active_route_gib": 24.06,
+      "memory_budget_gib": 128.0,
+      "kda_fixed_bytes_all_layers": 464633856,
+      "compression_ratios_used": {
+        "16": 1.0,
+        "8": 3.5555555555555554,
+        "4": 6.4
+      }
+    },
+    "as_instructed": {
+      "anchor": "documented 1.406 GiB/1024-token figure (attention_state_budget_2026-07-27.json), taken as the kv-bits=16 baseline literally as instructed -- this assumes an explicit float16 cast that mla.py's code does not currently perform",
+      "mla_kv_bytes_per_token_all_layers_16bit": 1474560,
+      "rows": [
+        {
+          "context_tokens": 4096,
+          "kv16_attention_state_gib": 6.0577239990234375,
+          "kv16_expert_cache_headroom_gib": 40.88227600097656,
+          "kv8_attention_state_gib": 2.0147552490234375,
+          "kv8_expert_cache_headroom_gib": 44.92524475097656,
+          "kv4_attention_state_gib": 1.3116302490234375,
+          "kv4_expert_cache_headroom_gib": 45.62836975097656
+        },
+        {
+          "context_tokens": 8192,
+          "kv16_attention_state_gib": 11.682723999023438,
+          "kv16_expert_cache_headroom_gib": 35.25727600097656,
+          "kv8_attention_state_gib": 3.5967864990234375,
+          "kv8_expert_cache_headroom_gib": 43.34321350097656,
+          "kv4_attention_state_gib": 2.1905364990234375,
+          "kv4_expert_cache_headroom_gib": 44.74946350097656
+        },
+        {
+          "context_tokens": 16384,
+          "kv16_attention_state_gib": 22.932723999023438,
+          "kv16_expert_cache_headroom_gib": 24.00727600097656,
+          "kv8_attention_state_gib": 6.7608489990234375,
+          "kv8_expert_cache_headroom_gib": 40.17915100097656,
+          "kv4_attention_state_gib": 3.9483489990234375,
+          "kv4_expert_cache_headroom_gib": 42.99165100097656
+        },
+        {
+          "context_tokens": 32768,
+          "kv16_attention_state_gib": 45.43272399902344,
+          "kv16_expert_cache_headroom_gib": 1.5072760009765602,
+          "kv8_attention_state_gib": 13.088973999023438,
+          "kv8_expert_cache_headroom_gib": 33.85102600097656,
+          "kv4_attention_state_gib": 7.4639739990234375,
+          "kv4_expert_cache_headroom_gib": 39.47602600097656
+        },
+        {
+          "context_tokens": 65536,
+          "kv16_attention_state_gib": 90.43272399902344,
+          "kv16_expert_cache_headroom_gib": -43.49272399902344,
+          "kv8_attention_state_gib": 25.745223999023438,
+          "kv8_expert_cache_headroom_gib": 21.19477600097656,
+          "kv4_attention_state_gib": 14.495223999023438,
+          "kv4_expert_cache_headroom_gib": 32.44477600097656
+        }
+      ]
+    },
+    "corrected_fp32_baseline": {
+      "anchor": "this run's measured float32 KV bytes/token/layer x 24 MLA layers -- what mla.py's current unquantized code actually allocates (2x the documented figure)",
+      "measured_fp32_bytes_per_token_per_layer": 122880.0,
+      "measured_fp32_bytes_per_token_all_layers": 2949120.0,
+      "rows": [
+        {
+          "context_tokens": 4096,
+          "kv16_attention_state_gib": 11.682723999023438,
+          "kv16_expert_cache_headroom_gib": 35.25727600097656,
+          "kv8_attention_state_gib": 3.5967864990234375,
+          "kv8_expert_cache_headroom_gib": 43.34321350097656,
+          "kv4_attention_state_gib": 2.1905364990234375,
+          "kv4_expert_cache_headroom_gib": 44.74946350097656
+        },
+        {
+          "context_tokens": 8192,
+          "kv16_attention_state_gib": 22.932723999023438,
+          "kv16_expert_cache_headroom_gib": 24.00727600097656,
+          "kv8_attention_state_gib": 6.7608489990234375,
+          "kv8_expert_cache_headroom_gib": 40.17915100097656,
+          "kv4_attention_state_gib": 3.9483489990234375,
+          "kv4_expert_cache_headroom_gib": 42.99165100097656
+        },
+        {
+          "context_tokens": 16384,
+          "kv16_attention_state_gib": 45.43272399902344,
+          "kv16_expert_cache_headroom_gib": 1.5072760009765602,
+          "kv8_attention_state_gib": 13.088973999023438,
+          "kv8_expert_cache_headroom_gib": 33.85102600097656,
+          "kv4_attention_state_gib": 7.4639739990234375,
+          "kv4_expert_cache_headroom_gib": 39.47602600097656
+        },
+        {
+          "context_tokens": 32768,
+          "kv16_attention_state_gib": 90.43272399902344,
+          "kv16_expert_cache_headroom_gib": -43.49272399902344,
+          "kv8_attention_state_gib": 25.745223999023438,
+          "kv8_expert_cache_headroom_gib": 21.19477600097656,
+          "kv4_attention_state_gib": 14.495223999023438,
+          "kv4_expert_cache_headroom_gib": 32.44477600097656
+        },
+        {
+          "context_tokens": 65536,
+          "kv16_attention_state_gib": 180.43272399902344,
+          "kv16_expert_cache_headroom_gib": -133.49272399902344,
+          "kv8_attention_state_gib": 51.05772399902344,
+          "kv8_expert_cache_headroom_gib": -4.11772399902344,
+          "kv4_attention_state_gib": 28.557723999023438,
+          "kv4_expert_cache_headroom_gib": 18.38227600097656
+        }
+      ]
+    }
+  }
+}

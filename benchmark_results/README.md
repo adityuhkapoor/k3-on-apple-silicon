@@ -1,14 +1,11 @@
 # Reproducible benchmark results
 
-This directory is a selected public evidence set, not the complete raw
-research archive. `CURRENT_STATE.json` references files included here and is
-the public machine-readable source of truth. Historical sections below also
-name some archive-only artifacts so the experimental progression and original
-evidence identifiers remain auditable; a filename is not a claim that the raw
-artifact is included unless it resolves in this repository.
-
 All measurements here used the official Layer 1 shard in
-`$HOME/Library/Caches/kimi-k3-probe` without copying it.
+`$K3_CACHE_DIR` without copying it.
+
+`K3_CACHE_DIR` is intentionally machine-local; set it to the checkpoint
+directory on the system running the benchmark. No model weights are stored in
+this repository.
 
 For the canonical current headline and update history, see
 `CURRENT_STATE.json` (machine-readable source of truth) and
@@ -169,7 +166,7 @@ original implementation. Moonshot's reference implementation was found
 inside the downloaded checkpoint cache, previously unread:
 `modeling_kimi_linear.py` (51 KB) is the text model; `modeling_kimi_k3.py`
 (53 KB) is the vision wrapper around it, both in
-`$HOME/Library/Caches/kimi-k3-probe`. An earlier agent, working
+`$K3_CACHE_DIR`. An earlier agent, working
 without the reference, wrongly assumed none existed and guessed at two
 tensors as a result; the audit below checks those guesses against the real
 reference.
@@ -284,7 +281,7 @@ not the full 48-per-layer path.
 **Why this was missed.** The custom kernel was written when MLX's mxfp4 path
 returned garbage for float16 activations (a real MLX bug, since fixed in
 0.29.4 — see "MLX MXFP4/float16 trap" below). After migrating to MLX 0.32.0
-(see METHODOLOGY.md, "Environment migration, July 28, 2026"), the workaround was
+(see HANDOFF.md, "Environment migration, July 28, 2026"), the workaround was
 never revisited until now.
 
 ## July 28, 2026: also recorded
@@ -623,7 +620,7 @@ from `.venv` (Python 3.9.6, MLX 0.29.3) to `.venv312` (Python 3.12.13, MLX
 environment to 0.000316 (correct) under the new one. Feeding float16
 activations into `mx.quantized_matmul(mode="mxfp4")` is no longer a trap in
 this project's current environment, though the regression test and the
-bfloat16-default workaround above remain in place. See METHODOLOGY.md,
+bfloat16-default workaround above remain in place. See HANDOFF.md,
 "Environment migration, July 28, 2026," for the full migration record.
 
 Interpretation, not measurement: applying these compression ratios to the
@@ -763,7 +760,7 @@ a reduced top-k anywhere.
 New source: `k3_probe/remote_safetensor_reader.py`. Fetches individual
 tensors directly from Hugging Face using HTTP Range requests against
 safetensors header offsets, caches headers under
-`$HOME/Library/Caches/kimi-k3-probe/.headers/`, coalesces near-contiguous
+`~/Library/Caches/kimi-k3-probe/.headers/`, coalesces near-contiguous
 tensors into single requests, and transparently falls back to a local
 `pread` when a shard is fully downloaded.
 

@@ -21,7 +21,7 @@ from pathlib import Path
 
 from verify_shards import expected_size, read_header
 
-DEFAULT_CACHE = (Path.home() / "Library" / "Caches" / "kimi-k3-probe")
+DEFAULT_CACHE = Path("~").expanduser() / "Library" / "Caches" / "kimi-k3-probe"
 DEFAULT_HEADERS = Path("/tmp/k3-headers")
 DEFAULT_OUT = Path("benchmark_results/integrity_status_2026-07-27.json")
 DEFAULT_INTERVAL_S = 120.0
